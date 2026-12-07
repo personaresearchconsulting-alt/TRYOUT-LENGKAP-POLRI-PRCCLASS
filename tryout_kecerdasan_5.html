@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="id" oncontextmenu="return false" onselectstart="return false">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>CAT KECERDASAN POLRI — 100 SOAL LATIHAN TERSTRUKTUR (SERI 5)</title>
+    
+    <!-- Fonts & Libraries -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        :root { 
+            --navy: #0b2340; 
+            --gold: #d4a017; 
+            --bg: #f8fafc; 
+            --gray: #f1f5f9; 
+            --danger: #c0392b; 
+            --btn-shadow: #cbd5e1; 
+        }
+        * { 
+            box-sizing: border-box; 
+            -webkit-user-select: none; 
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none; 
+        }
+        body { 
+            font-family: 'Inter', 'Segoe UI', sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            padding: 0; 
+            color: #1e293b; 
+        }
+
+        /* HEADER MASTER */
+        header { 
+            background: var(--navy); 
+            color: white; 
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 4px solid var(--gold); 
+        }
+        .header-title h1 { margin: 0; font-size: 18px; color: #fff; }
+        .header-title p { margin: 3px 0 0; font-size: 11px; color: var(--gold); font-weight: bold; }
+        .timer-badge { font-size: 20px; font-weight: bold; color: var(--gold); font-family: monospace; }
+
+        .container { max-width: 950px; margin: 20px auto; padding: 0 15px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+        /* INPUT / LOGIN SECTION */
+        .user-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; }
+        .user-card input { width: 80%; max-width: 400px; padding: 12px; font-size: 16px; border: 2px solid #cbd5e1; border-radius: 8px; text-align: center; margin-top: 15px; outline: none; display: block; margin-left: auto; margin-right: auto; }
+        
+        /* OPTION CARDS */
+        .opt { padding: 14px; margin: 8px 0; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.2s; background: #fff; text-align: left; line-height: 1.5; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+        .opt:hover { background: #f1f5f9; border-color: var(--navy); }
+        .opt.selected { background: #e0f2fe; border-color: var(--navy); font-weight: bold; }
+
+        /* NAVIGASI SOAL GRID */
+        .nav-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: 15px; }
+        .nav-item { height: 35px; display: flex; align-items: center; justify-content: center; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; }
+        .nav-item.filled { background: var(--navy); color: white; }
+        .nav-item.active { border: 2px solid var(--gold); }
+
+        /* BUTTONS */
+        .btn { background: var(--navy); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: bold; text-decoration: none; text-align: center; display: inline-block; }
+        .btn-gold { background: var(--gold); color: var(--navy); }
+        .btn-green { background: #27ae60; color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+
+        /* REKAP & RESULT AREA */
+        .final-box { background: var(--navy); color: #fff; padding: 25px; border-radius: 16px; text-align: center; margin-bottom: 25px; }
+        .final-val { font-size: 56px; font-weight: 900; color: var(--gold); margin: 10px 0; }
+
+        /* PEMBAHASAN CONTAINER */
+        .review-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
+        .review-item.correct { border-left: 6px solid #27ae60; }
+        .review-item.incorrect { border-left: 6px solid var(--danger); }
+        .pembahasan-box { background: #f1f5f9; padding: 12px; border-radius: 6px; margin-top: 10px; font-size: 13px; border-left: 3px solid var(--gold); line-height: 1.6; }
+
+        /* VISUAL ELEMENTS & TABLES */
+        .math-table { border-collapse: collapse; margin: 15px auto; }
+        .math-table td { border: 2px solid var(--navy); width: 52px; height: 52px; text-align: center; font-size: 18px; font-weight: bold; }
+        .svg-container { text-align: center; margin: 10px 0; }
+        .svg-opt-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+        .svg-opt-card { border: 2px solid #e2e8f0; border-radius: 8px; padding: 8px; cursor: pointer; text-align: center; background: #fff; }
+        .svg-opt-card:hover { border-color: var(--navy); background: #f8fafc; }
+        .svg-opt-card.selected { border-color: var(--navy); background: #e0f2fe; font-weight: bold; }
+
+        /* REKAP TABLE SUBTES */
+        .subtest-table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 25px; font-size: 13px; }
+        .subtest-table th, .subtest-table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+        .subtest-table th { background: var(--navy); color: white; }
+        .subtest-table tr:nth-child(even) { background: #f8fafc; }
+    </style>
+</head>
+<body>
+
+<div id="captureArea">
+    <!-- MASTER HEADER -->
+    <header id="masterHeader">
+        <div class="header-title">
+            <h1 id="headerMainTitle">CAT KECERDASAN POLRI</h1>
+            <p id="headerSubTitle">100 SOAL LATIHAN TERSTRUKTUR & HOTS (SERI 5)</p>
+        </div>
+        <div id="timer" class="timer-badge">90:00</div>
+    </header>
+
+    <div class="container">
+        <!-- SECTION 1: START / IDENTITAS -->
+        <div id="sec-start" class="user-card">
+            <h2 style="margin:0; color:var(--navy);">IDENTITAS PESERTA TES KECERDASAN (SERI 5)</h2>
+            <p style="font-size:14px; color:#64748b; margin-top:5px;">Simulasi CAT Kecerdasan Seleksi Polri & Psikotes Nasional — 100 Soal HOTS</p>
+            <input type="text" id="inputNama" placeholder="Masukkan Nama Lengkap Peserta..." autocomplete="off">
+            <br>
+            <button class="btn btn-gold" style="font-size: 18px; padding: 15px 40px;" onclick="startFullSimulation()">MULAI TES KECERDASAN</button>
+        </div>
+
+        <!-- SECTION 2: TES KECERDASAN -->
+        <div id="sec-kecerdasan" style="display:none;">
+            <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                <div style="flex:3; min-width:300px;">
+                    <div class="card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <div id="k-q-no" style="font-weight:bold; color:var(--navy);">Soal 1 dari 100</div>
+                            <span id="k-q-cat" style="background:#e0f2fe; color:var(--navy); padding:3px 8px; border-radius:4px; font-size:11px; font-weight:bold;">Kategori</span>
+                        </div>
+                        <div id="k-q-text" style="font-size:15px; line-height:1.6; margin-bottom:20px;"></div>
+                        <div id="k-options"></div>
+                        <div style="margin-top:25px; display:flex; justify-content:space-between; align-items:center;">
+                            <button class="btn" onclick="prevQ_Kecerdasan()" style="background:#64748b">Sebelumnya</button>
+                            <button class="btn btn-danger" onclick="confirmFinishKecerdasan()">Selesai & Kirim</button>
+                            <button class="btn" id="k-btn-next" onclick="nextQ_Kecerdasan()">Selanjutnya</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:1; min-width:250px;">
+                    <div class="card" style="padding:15px;">
+                        <div style="text-align:center; font-size:12px; font-weight:bold; margin-bottom:10px;">NAVIGASI SOAL</div>
+                        <div id="k-navGrid" class="nav-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: HASIL / REKAP AKHIR -->
+        <div id="sec-result" style="display:none;">
+            <div class="card">
+                <div style="text-align:center; border-bottom:2px solid #eee; padding-bottom:15px; margin-bottom:20px;">
+                    <h2 style="margin:0; color:var(--navy);">LAPORAN HASIL TES KECERDASAN POLRI</h2>
+                    <p style="margin:5px 0 0; color:var(--gold); font-weight:bold;">CAT KECERDASAN POLRI — 100 SOAL LATIHAN TERSTRUKTUR (SERI 5)</p>
+                </div>
+
+                <div id="resNamaPeserta" style="background:#eef6ff; padding:15px; border-radius:12px; margin-bottom:25px; font-weight:bold; font-size:18px; color:var(--navy); text-align:center;">
+                    NAMA PESERTA: -
+                </div>
+
+                <div class="final-box">
+                    <div>NILAI AKHIR KECERDASAN</div>
+                    <div class="final-val" id="resValKecerdasan">0</div>
+                    <div style="font-size: 14px; opacity: 0.9;" id="resDetailKecerdasan">Jawaban Benar: 0 / 100 Soal</div>
+                </div>
+
+                <h3 style="color:var(--navy); margin-bottom:10px;">Rincian Per-Subtes / Kategori</h3>
+                <div id="resSubtestTable"></div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+                    <button class="btn btn-gold" style="flex:1; padding:15px;" onclick="showReviewSection()">📖 LIHAT PEMBAHASAN DETIL SOAL</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: PEMBAHASAN / REVIEW -->
+        <div id="sec-review" style="display:none;">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #eee; padding-bottom:15px; margin-bottom:20px;">
+                    <h2 style="margin:0; color:var(--navy);">PEMBAHASAN SOAL LENGKAP</h2>
+                    <div>
+                        <button class="btn btn-green" style="margin-right:10px;" onclick="downloadPembahasanPDF()">📥 Download Pembahasan PDF</button>
+                        <button class="btn" onclick="showSection('result')">Kembali ke Hasil</button>
+                    </div>
+                </div>
+                
+                <div id="reviewCaptureArea">
+                    <div style="text-align:center; margin-bottom:20px; border-bottom:2px solid var(--navy); padding-bottom:10px;">
+                        <h3 style="margin:0; color:var(--navy);">DOKUMEN PEMBAHASAN DETIL TES KECERDASAN POLRI (SERI 5)</h3>
+                        <p id="reviewNamaPeserta" style="margin:5px 0 0; color:var(--gold); font-weight:bold;">PESERTA: -</p>
+                    </div>
+
+                    <div id="reviewContainerKecerdasan"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Integrasi Google Apps Script (SAMA - TIDAK DIUBAH)
+    const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec";
+
+    let currentSection = "start";
+    let pName = "";
+    let currentSessionId = "";
+    let sessionStartTimeStr = "";
+    let sessionStartTimeMs = 0;
+
+    let timerInterval = null;
+    let timerLeft = 5400; // 90 Menit
+
+    let simulationResult = {
+        kecerdasan: { userAns: {}, benar: 0, skor: 0 }
+    };
+
+    let isResultSubmitted = false;
+
+    function formatTimeObj(dateObj) {
+        let h = String(dateObj.getHours()).padStart(2, '0');
+        let m = String(dateObj.getMinutes()).padStart(2, '0');
+        let s = String(dateObj.getSeconds()).padStart(2, '0');
+        return h + ":" + m + ":" + s;
+    }
+
+    function initSessionOnStart(namaPeserta) {
+        pName = namaPeserta;
+        let existingSession = sessionStorage.getItem("prc_session_id_s5");
+        let existingStartStr = sessionStorage.getItem("prc_start_time_str_s5");
+        let existingStartMs = sessionStorage.getItem("prc_start_time_ms_s5");
+
+        if (!existingSession || !existingStartStr) {
+            let counterKey = "prc_counter_default";
+            let lastNum = parseInt(localStorage.getItem(counterKey) || "0", 10) + 1;
+            localStorage.setItem(counterKey, lastNum);
+            let formattedNum = String(lastNum).padStart(2, '0');
+            
+            currentSessionId = "POLRI-" + formattedNum;
+            
+            let startDate = new Date();
+            sessionStartTimeMs = startDate.getTime();
+            sessionStartTimeStr = formatTimeObj(startDate);
+
+            sessionStorage.setItem("prc_session_id_s5", currentSessionId);
+            sessionStorage.setItem("prc_start_time_str_s5", sessionStartTimeStr);
+            sessionStorage.setItem("prc_start_time_ms_s5", sessionStartTimeMs);
+        } else {
+            currentSessionId = existingSession;
+            sessionStartTimeStr = existingStartStr;
+            sessionStartTimeMs = parseInt(existingStartMs, 10);
+        }
+    }
+
+    // -------------------------------------------------------------
+    // BANK 100 SOAL KECERDASAN TERSTRUKTUR POLRI - SERI 5 (Q001 - Q100)
+    // -------------------------------------------------------------
+    const rawKecerdasan = [
+        {
+                "id": "Q001",
+                "cat": "Verbal — Sinonim",
+                "diff": "Sulit",
+                "q": "EPIGON =",
+                "opts": [
+                        "Peniru gagasan",
+                        "Perintis jalan",
+                        "Pengkritik tajam",
+                        "Pelopor utama",
+                        "Pemimpin karismatik"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Peniru gagasan)</b><br><b>Konsep:</b> Kosakata Psikotes TPA/BKN.<br><b>Analisis:</b> Epigon bermakna orang yang tidak memiliki gagasan baru dan hanya mengikuti jejak atau meniru karya pemikir/seniman terdahulu."
+        },
+        {
+                "id": "Q002",
+                "cat": "Verbal — Sinonim",
+                "diff": "Sulit",
+                "q": "ANULIR =",
+                "opts": [
+                        "Penegasan hukum",
+                        "Pembatalan resmi",
+                        "Perubahan pasal",
+                        "Pengesahan ulang",
+                        "Penundaan sidang"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Pembatalan resmi)</b><br><b>Konsep:</b> Istilah Hukum & Administrasi.<br><b>Analisis:</b> Anulir berarti menganggap tidak sah atau membatalkan suatu keputusan/hasil yang telah ditetapkan."
+        },
+        {
+                "id": "Q003",
+                "cat": "Verbal — Sinonim",
+                "diff": "Sedang",
+                "q": "KREDIBILITAS =",
+                "opts": [
+                        "Kewenangan mutlak",
+                        "Kecepatan bertindak",
+                        "Popularitas tinggi",
+                        "Dapat dipercaya",
+                        "Kemampuan finansial"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Dapat dipercaya)</b><br><b>Konsep:</b> Pengecoh mirip bunyi ('kredit' vs 'kredibel').<br><b>Analisis:</b> Kredibilitas berasal dari kata <i>credible</i> yang berarti kualitas, kapabilitas, atau kekuatan untuk menimbulkan kepercayaan."
+        },
+        {
+                "id": "Q004",
+                "cat": "Verbal — Sinonim",
+                "diff": "Sulit",
+                "q": "AGITASI =",
+                "opts": [
+                        "Persetujuan bersama",
+                        "Hasutan kepada orang banyak",
+                        "Penyelidikan tertutup",
+                        "Perundingan damai",
+                        "Pengawasan ketat"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Hasutan kepada orang banyak)</b><br><b>Konsep:</b> Istilah Sosial-Politik & Keamanan.<br><b>Analisis:</b> Agitasi adalah hasutan kepada orang banyak (untuk mengadakan huru-hara, pemberontakan, dan sebagainya) biasanya dilakukan oleh tokoh/aktivis."
+        },
+        {
+                "id": "Q005",
+                "cat": "Verbal — Sinonim",
+                "diff": "Sulit",
+                "q": "EVOKASI =",
+                "opts": [
+                        "Penilaian akhir",
+                        "Pengurangan hukuman",
+                        "Penggugah rasa",
+                        "Pemindahan penduduk",
+                        "Pengakuan bersalah"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Penggugah rasa)</b><br><b>Konsep:</b> Jebakan bunyi dengan 'evakuasi'.<br><b>Analisis:</b> Evokasi adalah daya penggugah rasa atau pengingatan kembali kenangan/emosi, berbeda dengan evakuasi (pengungsian)."
+        },
+        {
+                "id": "Q006",
+                "cat": "Verbal — Sinonim",
+                "diff": "Sedang",
+                "q": "KONSOLIDASI =",
+                "opts": [
+                        "Pembubaran tim",
+                        "Pemecahan masalah",
+                        "Penyesuaian anggaran",
+                        "Penguatan dan penyatuan",
+                        "Pengalihan tugas"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Penguatan dan penyatuan)</b><br><b>Konsep:</b> Manajemen Organisasi.<br><b>Analisis:</b> Konsolidasi bermakna perbuatan memperteguh atau memperkuat perhubungan, persatuan, dan kesatuan."
+        },
+        {
+                "id": "Q007",
+                "cat": "Verbal — Sinonim",
+                "diff": "Sulit",
+                "q": "PEJORATIF =",
+                "opts": [
+                        "Bermakna baku",
+                        "Bermakna ganda",
+                        "Bermakna pujian",
+                        "Bermakna kiasan",
+                        "Bermakna merendahkan"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Bermakna merendahkan)</b><br><b>Konsep:</b> Linguistik & Psikotes Verbal.<br><b>Analisis:</b> Pejoratif adalah kata atau ungkapan yang mengandung makna menghina, mengejek, atau merendahkan."
+        },
+        {
+                "id": "Q008",
+                "cat": "Verbal — Sinonim",
+                "diff": "Sulit",
+                "q": "PARADOKS =",
+                "opts": [
+                        "Contoh teladan",
+                        "Aturan yang mengikat",
+                        "Kesimpulan sementara",
+                        "Keselarasan sempurna",
+                        "Pernyataan yang tampak bertentangan"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Pernyataan yang tampak bertentangan)</b><br><b>Konsep:</b> Logika & Bahasa.<br><b>Analisis:</b> Paradoks adalah pernyataan yang seolah-olah bertentangan (berlawanan) dengan pendapat umum atau kebenaran, tetapi kenyataannya mengandung kebenaran."
+        },
+        {
+                "id": "Q009",
+                "cat": "Verbal — Antonim",
+                "diff": "Sulit",
+                "q": "NOMADEN ><",
+                "opts": [
+                        "Melintas",
+                        "Mengembara",
+                        "Terasing",
+                        "Berpindah-pindah",
+                        "Menetap"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Menetap)</b><br><b>Konsep:</b> Antonim klasik psikotes.<br><b>Analisis:</b> Nomaden berarti berpindah-pindah dari satu tempat ke tempat lain. Lawan katanya adalah Menetap (sedenter)."
+        },
+        {
+                "id": "Q010",
+                "cat": "Verbal — Antonim",
+                "diff": "Sulit",
+                "q": "SEKULER ><",
+                "opts": [
+                        "Keagamaan",
+                        "Bebas",
+                        "Duniawi",
+                        "Modern",
+                        "Ilmiah"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Keagamaan)</b><br><b>Konsep:</b> Istilah Sosial.<br><b>Analisis:</b> Sekuler bersifat duniawi atau kebendaan (bukan bersifat keagamaan/kerohanian). Lawan katanya adalah Keagamaan / Spiritual."
+        },
+        {
+                "id": "Q011",
+                "cat": "Verbal — Antonim",
+                "diff": "Sulit",
+                "q": "APRIORI ><",
+                "opts": [
+                        "Bersifat mutlak",
+                        "Berprasangka",
+                        "Berdasarkan pengalaman",
+                        "Mendahului fakta",
+                        "Tanpa bukti"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Berdasarkan pengalaman)</b><br><b>Konsep:</b> Filsafat & Psikotes TPA.<br><b>Analisis:</b> Apriori adalah beranggapan sebelum mengetahui (melihat, menyelidiki) keadaan yang sebenarnya. Lawan katanya adalah Aposteriori (berdasarkan pengalaman/pengamatan)."
+        },
+        {
+                "id": "Q012",
+                "cat": "Verbal — Antonim",
+                "diff": "Sedang",
+                "q": "EKSPANSIF ><",
+                "opts": [
+                        "Agresif",
+                        "Menyebar",
+                        "Menyusut",
+                        "Terbuka",
+                        "Meluas"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Menyusut)</b><br><b>Konsep:</b> Dinamika Ukuran/Wilayah.<br><b>Analisis:</b> Ekspansif bersifat meluas atau mudah berkembang. Lawan katanya adalah Menyusut / Kontraktif."
+        },
+        {
+                "id": "Q013",
+                "cat": "Verbal — Antonim",
+                "diff": "Sulit",
+                "q": "ESOTERIS ><",
+                "opts": [
+                        "Mendalam",
+                        "Khusus",
+                        "Rahasia",
+                        "Terbuka untuk umum",
+                        "Terbatas"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Terbuka untuk umum)</b><br><b>Konsep:</b> Kosakata Tingkat Lanjut.<br><b>Analisis:</b> Esoteris berarti bersifat khusus, rahasia, dan hanya dipahami kalangan tertentu. Lawan katanya adalah Eksoteris (terbuka untuk umum)."
+        },
+        {
+                "id": "Q014",
+                "cat": "Verbal — Antonim",
+                "diff": "Sedang",
+                "q": "GRASI ><",
+                "opts": [
+                        "Penangguhan",
+                        "Keringanan",
+                        "Pemberatan hukuman",
+                        "Pembebasan",
+                        "Pengampunan"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Pemberatan hukuman)</b><br><b>Konsep:</b> Istilah Hukum.<br><b>Analisis:</b> Grasi adalah pengampunan berupa perubahan, peringanan, pengurangan, atau penghapusan pelaksanaan pidana dari Presiden. Lawannya adalah Pemberatan hukuman."
+        },
+        {
+                "id": "Q015",
+                "cat": "Verbal — Antonim",
+                "diff": "Sulit",
+                "q": "ULTIMA ><",
+                "opts": [
+                        "Utama",
+                        "Awal",
+                        "Terakhir",
+                        "Final",
+                        "Puncak"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Awal)</b><br><b>Konsep:</b> Pengecoh 'Utama' (mirip tulisan).<br><b>Analisis:</b> Ultima berarti bagian akhir atau final (seperti ultimatum). Lawan katanya adalah Awal / Permulaan."
+        },
+        {
+                "id": "Q016",
+                "cat": "Verbal — Antonim",
+                "diff": "Sedang",
+                "q": "IMPLISIT ><",
+                "opts": [
+                        "Tersurat",
+                        "Mendalam",
+                        "Samar",
+                        "Tersirat",
+                        "Tersembunyi"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Tersurat)</b><br><b>Konsep:</b> Pemahaman Bacaan.<br><b>Analisis:</b> Implisit bermakna terkandung di dalamnya (tersirat). Lawan katanya adalah Eksplisit (tersurat / dinyatakan secara gamblang)."
+        },
+        {
+                "id": "Q017",
+                "cat": "Verbal — Analogi Kata",
+                "diff": "Sulit",
+                "q": "KARDIOLOGI : JANTUNG = NEFROLOGI : ...",
+                "opts": [
+                        "Ginjal",
+                        "Kulit",
+                        "Saraf",
+                        "Hati",
+                        "Paru-paru"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Ginjal)</b><br><b>Hubungan:</b> Cabang ilmu kedokteran dan organ tubuh yang dipelajari.<br><b>Analisis:</b> Kardiologi mempelajari jantung; Nefrologi mempelajari ginjal (pengecoh: Neurologi = saraf)."
+        },
+        {
+                "id": "Q018",
+                "cat": "Verbal — Analogi Kata",
+                "diff": "Sedang",
+                "q": "ALIBI : TERDAKWA = PATEN : ...",
+                "opts": [
+                        "Penemu",
+                        "Pengacara",
+                        "Peneliti",
+                        "Penerbit",
+                        "Pedagang"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Penemu)</b><br><b>Hubungan:</b> Bukti/hak hukum dan subjek pemiliknya.<br><b>Analisis:</b> Alibi adalah bukti pembelaan yang diajukan terdakwa; hak paten adalah hak eksklusif yang diberikan kepada penemu (inventor)."
+        },
+        {
+                "id": "Q019",
+                "cat": "Verbal — Analogi Kata",
+                "diff": "Sulit",
+                "q": "KUMAN : ANTISEPTIK = API : ...",
+                "opts": [
+                        "Kayu",
+                        "Panas",
+                        "Pemadam",
+                        "Asap",
+                        "Air"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Pemadam)</b><br><b>Hubungan:</b> Objek bahaya dan zat/sarana yang mematikannya secara fungsional.<br><b>Analisis:</b> Kuman dibasmi menggunakan antiseptik; api dipadamkan menggunakan pemadam."
+        },
+        {
+                "id": "Q020",
+                "cat": "Verbal — Analogi Kata",
+                "diff": "Sedang",
+                "q": "DIKTATOR : OTORITER = DEMOKRAT : ...",
+                "opts": [
+                        "Tertutup",
+                        "Mutlak",
+                        "Sepihak",
+                        "Kaku",
+                        "Egaliter"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Egaliter)</b><br><b>Hubungan:</b> Tipe pemimpin/penganut paham dan sifat utamanya.<br><b>Analisis:</b> Diktator bersifat otoriter (sewenang-wenang); demokrat bersifat egaliter (mengutamakan kesetaraan/persamaan hak)."
+        },
+        {
+                "id": "Q021",
+                "cat": "Verbal — Analogi Kata",
+                "diff": "Sulit",
+                "q": "EPIDEMI : PENYAKIT = RESESI : ...",
+                "opts": [
+                        "Pertanian",
+                        "Keamanan",
+                        "Ekonomi",
+                        "Pendidikan",
+                        "Kesehatan"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Ekonomi)</b><br><b>Hubungan:</b> Fenomena krisis dan bidang yang mengalaminya.<br><b>Analisis:</b> Epidemi adalah wabah pada bidang penyakit; resesi adalah kelesuan/penurunan pada bidang ekonomi."
+        },
+        {
+                "id": "Q022",
+                "cat": "Verbal — Analogi Kata",
+                "diff": "Sulit",
+                "q": "SUTRADARA : FILM = KONDUKTOR : ...",
+                "opts": [
+                        "Teater",
+                        "Lukisan",
+                        "Kereta Api",
+                        "Listrik",
+                        "Orkestra"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Orkestra)</b><br><b>Hubungan:</b> Pemimpin pengarah pertunjukan dan karya/kelompoknya.<br><b>Analisis:</b> Sutradara mengarahkan pembuatan film; konduktor (dirigen) memimpin pertunjukan orkestra (pengecoh: kondektur kereta)."
+        },
+        {
+                "id": "Q023",
+                "cat": "Verbal — Analogi Kata",
+                "diff": "Sedang",
+                "q": "KERINGAT : KELELAHAN = AIR MATA : ...",
+                "opts": [
+                        "Wajah",
+                        "Kesedihan",
+                        "Hujan",
+                        "Mata",
+                        "Tangisan"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Kesedihan)</b><br><b>Hubungan:</b> Reaksi cairan tubuh dan kondisi psikologis/fisik penyebabnya.<br><b>Analisis:</b> Keringat muncul sebagai tanda kelelahan; air mata muncul sebagai tanda kesedihan."
+        },
+        {
+                "id": "Q024",
+                "cat": "Verbal — Analogi Kata",
+                "diff": "Sulit",
+                "q": "ORBIT : PLANET = REL : ...",
+                "opts": [
+                        "Roda",
+                        "Kereta Api",
+                        "Stasiun",
+                        "Besi",
+                        "Masinis"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Kereta Api)</b><br><b>Hubungan:</b> Lintasan tetap dan objek yang melintas di atasnya.<br><b>Analisis:</b> Orbit adalah lintasan yang dilalui planet; rel adalah lintasan yang dilalui kereta api."
+        },
+        {
+                "id": "Q025",
+                "cat": "Pengelompokan Kata",
+                "diff": "Sulit",
+                "q": "Manakah kata yang TIDAK TERMASUK dalam kelompoknya?",
+                "opts": [
+                        "Hertz",
+                        "Kelvin",
+                        "Ampere",
+                        "Desibel",
+                        "Barometer"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Barometer)</b><br><b>Kriteria:</b> Nama Satuan Ukur vs Nama Alat Ukur.<br><b>Analisis:</b> Desibel (bunyi), Hertz (frekuensi), Ampere (arus listrik), dan Kelvin (suhu) adalah satuan pengukuran. Barometer adalah alat pengukur tekanan udara."
+        },
+        {
+                "id": "Q026",
+                "cat": "Pengelompokan Kata",
+                "diff": "Sedang",
+                "q": "Manakah tokoh yang TIDAK TERMASUK dalam Panitia Sembilan perumus Piagam Jakarta?",
+                "opts": [
+                        "K.H. Wachid Hasyim",
+                        "Drs. Moh. Hatta",
+                        "Ki Hadjar Dewantara",
+                        "Mr. Ahmad Soebardjo",
+                        "Ir. Soekarno"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Ki Hadjar Dewantara)</b><br><b>Kriteria:</b> Anggota Panitia Sembilan (BPUPKI).<br><b>Analisis:</b> Ki Hadjar Dewantara merupakan tokoh Empat Serangkai (Putera), bukan anggota Panitia Sembilan perumus Piagam Jakarta."
+        },
+        {
+                "id": "Q027",
+                "cat": "Pengelompokan Kata",
+                "diff": "Sulit",
+                "q": "Pilihlah kata yang tidak sekelompok berdasarkan jenis tindak pidana menurut KUHP:",
+                "opts": [
+                        "Penipuan",
+                        "Pemerasan",
+                        "Penggelapan",
+                        "Wanprestasi",
+                        "Pencurian"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Wanprestasi)</b><br><b>Kriteria:</b> Hukum Pidana vs Hukum Perdata.<br><b>Analisis:</b> Pencurian, penggelapan, penipuan, dan pemerasan adalah tindak pidana. Wanprestasi (ingkar janji kontrak) masuk dalam ranah hukum perdata."
+        },
+        {
+                "id": "Q028",
+                "cat": "Pengelompokan Kata",
+                "diff": "Sedang",
+                "q": "Manakah unsur kimia yang TIDAK TERMASUK dalam kelompok logam mulia/logam transisi padat pada suhu ruang?",
+                "opts": [
+                        "Raksa (Hg)",
+                        "Platina (Pt)",
+                        "Tembaga (Cu)",
+                        "Perak (Ag)",
+                        "Emas (Au)"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Raksa (Hg))</b><br><b>Kriteria:</b> Wujud zat logam pada suhu kamar.<br><b>Analisis:</b> Emas, perak, platina, dan tembaga berwujud padat pada suhu kamar, sedangkan Raksa (merkuri) adalah satu-satunya logam yang berwujud cair pada suhu ruang."
+        },
+        {
+                "id": "Q029",
+                "cat": "Pengelompokan Kata",
+                "diff": "Sulit",
+                "q": "Manakah kata yang keluar dari kelompok majas perbandingan?",
+                "opts": [
+                        "Hiperbola",
+                        "Simile",
+                        "Metafora",
+                        "Antitesis",
+                        "Personifikasi"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Antitesis)</b><br><b>Kriteria:</b> Klasifikasi Majas Bahasa Indonesia.<br><b>Analisis:</b> Metafora, personifikasi, simile, dan hiperbola sering dikelompokkan dalam majas perbandingan/kiasan, sedangkan Antitesis adalah majas pertentangan yang menyandingkan dua kata berlawanan makna."
+        },
+        {
+                "id": "Q030",
+                "cat": "Pengelompokan Kata",
+                "diff": "Sedang",
+                "q": "Manakah gunung api berikut yang TIDAK terletak di Pulau Jawa?",
+                "opts": [
+                        "Gunung Semeru",
+                        "Gunung Merapi",
+                        "Gunung Slamet",
+                        "Gunung Kerinci",
+                        "Gunung Raung"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Gunung Kerinci)</b><br><b>Kriteria:</b> Geografi Kepulauan Indonesia.<br><b>Analisis:</b> Semeru, Merapi, Slamet, dan Raung berada di Pulau Jawa. Gunung Kerinci adalah gunung tertinggi di Pulau Sumatra (Jambi/Sumbar)."
+        },
+        {
+                "id": "Q031",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sulit",
+                "q": "4, 6, 9, 14, 21, 32, ...",
+                "opts": [
+                        "43",
+                        "45",
+                        "47",
+                        "49",
+                        "51"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (45)</b><br><b>Pola Penambahan Bilangan Prima:</b> +2, +3, +5, +7, +11, +13.<br><b>Hitung:</b> 32 + 13 = 45 (pengecoh 43 berasal dari +11 lagi, 47 dari +15 ganjil)."
+        },
+        {
+                "id": "Q032",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sulit",
+                "q": "1, 2, 6, 24, 120, ...",
+                "opts": [
+                        "720",
+                        "600",
+                        "840",
+                        "240",
+                        "480"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (720)</b><br><b>Pola Faktorial (n!):</b> 1!, 2!, 3!, 4!, 5!, 6! (×2, ×3, ×4, ×5, ×6).<br><b>Hitung:</b> 120 × 6 = 720."
+        },
+        {
+                "id": "Q033",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sulit",
+                "q": "3, 7, 15, 31, 63, ...",
+                "opts": [
+                        "95",
+                        "129",
+                        "125",
+                        "127",
+                        "126"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (127)</b><br><b>Pola 2ⁿ - 1 (atau ×2 + 1):</b> 3×2+1=7, 7×2+1=15, 15×2+1=31, 31×2+1=63.<br><b>Hitung:</b> 63 × 2 + 1 = 127."
+        },
+        {
+                "id": "Q034",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sulit",
+                "q": "12, 4, 15, 8, 18, 16, 21, ...",
+                "opts": [
+                        "28",
+                        "30",
+                        "24",
+                        "36",
+                        "32"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (32)</b><br><b>Pola Dua Larik (Selang-Seling):</b><br>Larik 1 (posisi ganjil): 12, 15, 18, 21 (+3).<br>Larik 2 (posisi genap): 4, 8, 16, 32 (×2).<br><b>Hitung:</b> Suku ke-8 mengikuti larik genap: 16 × 2 = 32."
+        },
+        {
+                "id": "Q035",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sedang",
+                "q": "0, 7, 26, 63, 124, ...",
+                "opts": [
+                        "185",
+                        "243",
+                        "216",
+                        "215",
+                        "217"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (215)</b><br><b>Pola Kubik Dikurangi Satu (n³ - 1):</b><br>1³-1=0, 2³-1=7, 3³-1=26, 4³-1=63, 5³-1=124.<br><b>Hitung:</b> 6³ - 1 = 216 - 1 = 215."
+        },
+        {
+                "id": "Q036",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sulit",
+                "q": "144, 121, 100, 81, 64, ...",
+                "opts": [
+                        "45",
+                        "36",
+                        "50",
+                        "48",
+                        "49"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (49)</b><br><b>Pola Kuadrat Mundur:</b> 12², 11², 10², 9², 8², 7².<br><b>Hitung:</b> 7² = 49."
+        },
+        {
+                "id": "Q037",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sulit",
+                "q": "5, 11, 23, 47, 95, ...",
+                "opts": [
+                        "190",
+                        "191",
+                        "189",
+                        "192",
+                        "195"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (191)</b><br><b>Pola (×2 + 1) atau Beda Pangkat 2:</b> +6, +12, +24, +48, +96.<br><b>Hitung:</b> 95 + 96 = 191."
+        },
+        {
+                "id": "Q038",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sulit",
+                "q": "2, 3, 6, 18, 108, ...",
+                "opts": [
+                        "1296",
+                        "1944",
+                        "216",
+                        "2048",
+                        "648"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (1944)</b><br><b>Pola Perkalian Dua Suku Sebelumnya:</b><br>2 × 3 = 6; 3 × 6 = 18; 6 × 18 = 108.<br><b>Hitung:</b> 18 × 108 = 1944."
+        },
+        {
+                "id": "Q039",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sedang",
+                "q": "90, 88, 84, 76, 60, ...",
+                "opts": [
+                        "28",
+                        "32",
+                        "44",
+                        "36",
+                        "30"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (28)</b><br><b>Pola Pengurangan Eksponensial 2:</b> -2, -4, -8, -16, -32.<br><b>Hitung:</b> 60 - 32 = 28."
+        },
+        {
+                "id": "Q040",
+                "cat": "Numerik — Deret Angka",
+                "diff": "Sulit",
+                "q": "1, 3, 4, 7, 11, 18, 29, ...",
+                "opts": [
+                        "48",
+                        "47",
+                        "41",
+                        "51",
+                        "45"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (47)</b><br><b>Pola Bilangan Lucas (Mirip Fibonacci):</b> Jumlahkan dua suku sebelumnya.<br><b>Hitung:</b> 18 + 29 = 47."
+        },
+        {
+                "id": "Q041",
+                "cat": "Matematika Berpola",
+                "diff": "Sulit",
+                "q": "Perhatikan susunan matriks angka berikut:<br><table class='math-table'><tr><td>8</td><td>3</td><td>19</td></tr><tr><td>7</td><td>5</td><td>19</td></tr><tr><td>9</td><td>4</td><td>?</td></tr></table>Berapakah nilai untuk mengisi (?)",
+                "opts": [
+                        "27",
+                        "24",
+                        "22",
+                        "22",
+                        "32"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (22)</b><br><b>Pola Operasi:</b> (Kolom 1 × 2) + Kolom 2 = Kolom 3.<br><b>Langkah:</b> Baris 1: (8×2)+3 = 19; Baris 2: (7×2)+5 = 19; maka Baris 3: (9×2)+4 = 18 + 4 = 22."
+        },
+        {
+                "id": "Q042",
+                "cat": "Matematika Berpola",
+                "diff": "Sulit",
+                "q": "Perhatikan susunan matriks angka berikut:<br><table class='math-table'><tr><td>48</td><td>6</td><td>16</td></tr><tr><td>63</td><td>9</td><td>14</td></tr><tr><td>72</td><td>8</td><td>?</td></tr></table>Berapakah nilai untuk mengisi (?)",
+                "opts": [
+                        "16",
+                        "9",
+                        "24",
+                        "18",
+                        "12"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (18)</b><br><b>Pola Operasi:</b> (Kolom 1 ÷ Kolom 2) × 2 = Kolom 3.<br><b>Langkah:</b> Baris 1: (48÷6)×2 = 8×2 = 16; Baris 2: (63÷9)×2 = 7×2 = 14; maka Baris 3: (72÷8)×2 = 9×2 = 18."
+        },
+        {
+                "id": "Q043",
+                "cat": "Matematika Berpola",
+                "diff": "Sulit",
+                "q": "Perhatikan matriks 2 × 2 berikut:<br><table class='math-table'><tr><td>9</td><td>4</td></tr><tr><td>6</td><td>30</td></tr></table>Pola tersebut seirama dengan matriks berikut:<br><table class='math-table'><tr><td>8</td><td>5</td></tr><tr><td>7</td><td>?</td></tr></table>Berapakah nilai (?)",
+                "opts": [
+                        "33",
+                        "35",
+                        "28",
+                        "40",
+                        "38"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (33)</b><br><b>Pola Operasi:</b> (Kiri Atas × Kanan Atas) - Kiri Bawah = Kanan Bawah.<br><b>Langkah:</b> (9 × 4) - 6 = 36 - 6 = 30. Maka (8 × 5) - 7 = 40 - 7 = 33."
+        },
+        {
+                "id": "Q044",
+                "cat": "Matematika Berpola",
+                "diff": "Sulit",
+                "q": "Perhatikan pola tabel berikut:<br><table class='math-table'><tr><td>5</td><td>3</td><td>34</td></tr><tr><td>6</td><td>2</td><td>40</td></tr><tr><td>7</td><td>4</td><td>?</td></tr></table>Berapakah angka pengganti (?)",
+                "opts": [
+                        "65",
+                        "61",
+                        "77",
+                        "53",
+                        "49"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (65)</b><br><b>Pola Operasi:</b> (Kolom 1)² + (Kolom 2)² = Kolom 3.<br><b>Langkah:</b> 5² + 3² = 25 + 9 = 34; 6² + 2² = 36 + 4 = 40; maka 7² + 4² = 49 + 16 = 65."
+        },
+        {
+                "id": "Q045",
+                "cat": "Matematika Berpola",
+                "diff": "Sedang",
+                "q": "Perhatikan hubungan angka berikut:<br><table class='math-table'><tr><td>14</td><td>8</td><td>36</td></tr><tr><td>19</td><td>11</td><td>48</td></tr><tr><td>23</td><td>13</td><td>?</td></tr></table>Berapakah nilai (?)",
+                "opts": [
+                        "64",
+                        "72",
+                        "60",
+                        "54",
+                        "48"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (60)</b><br><b>Pola Operasi:</b> (Kolom 1 - Kolom 2) × 6 = Kolom 3.<br><b>Langkah:</b> (14-8)×6 = 36; (19-11)×6 = 48; maka (23-13)×6 = 10 × 6 = 60."
+        },
+        {
+                "id": "Q046",
+                "cat": "Matematika Berpola",
+                "diff": "Sulit",
+                "q": "Perhatikan matriks angka:<br><table class='math-table'><tr><td>49</td><td>25</td><td>12</td></tr><tr><td>64</td><td>36</td><td>14</td></tr><tr><td>81</td><td>16</td><td>?</td></tr></table>Berapakah angka yang tepat untuk (?)",
+                "opts": [
+                        "15",
+                        "13",
+                        "11",
+                        "12",
+                        "17"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (13)</b><br><b>Pola Operasi:</b> √(Kolom 1) + √(Kolom 2) = Kolom 3.<br><b>Langkah:</b> √49 + √25 = 7 + 5 = 12; √64 + √36 = 8 + 6 = 14; maka √81 + √16 = 9 + 4 = 13."
+        },
+        {
+                "id": "Q047",
+                "cat": "Matematika Berpola",
+                "diff": "Sulit",
+                "q": "Perhatikan pola berikut:<br><table class='math-table'><tr><td>3</td><td>4</td><td>5</td></tr><tr><td>5</td><td>12</td><td>13</td></tr><tr><td>8</td><td>15</td><td>?</td></tr></table>Berapakah nilai (?)",
+                "opts": [
+                        "21",
+                        "18",
+                        "16",
+                        "19",
+                        "17"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (17)</b><br><b>Pola Tripel Pythagoras:</b> √(Kolom 1² + Kolom 2²) = Kolom 3.<br><b>Langkah:</b> (3, 4, 5), (5, 12, 13), maka √(8² + 15²) = √(64 + 225) = √289 = 17."
+        },
+        {
+                "id": "Q048",
+                "cat": "Matematika Berpola",
+                "diff": "Sedang",
+                "q": "Perhatikan matriks angka:<br><table class='math-table'><tr><td>12</td><td>15</td><td>9</td></tr><tr><td>18</td><td>21</td><td>13</td></tr><tr><td>24</td><td>27</td><td>?</td></tr></table>Berapakah nilai (?)",
+                "opts": [
+                        "19",
+                        "16",
+                        "18",
+                        "17",
+                        "15"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (17)</b><br><b>Pola Operasi:</b> (Kolom 1 + Kolom 2) ÷ 3 = Kolom 3.<br><b>Langkah:</b> (12+15)÷3 = 9; (18+21)÷3 = 13; maka (24+27)÷3 = 51 ÷ 3 = 17."
+        },
+        {
+                "id": "Q049",
+                "cat": "Numerik — Soal Cerita",
+                "diff": "Sulit",
+                "q": "Keran A dapat mengisi penuh bak air dalam waktu 3 jam, sedangkan Keran B dapat mengisi penuh bak yang sama dalam waktu 6 jam. Jika kedua keran dibuka bersamaan, berapa jam waktu yang diperlukan hingga bak terisi penuh?",
+                "opts": [
+                        "2 jam",
+                        "9 jam",
+                        "4,5 jam",
+                        "1,5 jam",
+                        "2,5 jam"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (2 jam)</b><br><b>Rumus Kerja Gabungan (Psikotes Klasik):</b><br>1/t = 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2 ➔ t = 2 jam."
+        },
+        {
+                "id": "Q050",
+                "cat": "Numerik — Soal Cerita",
+                "diff": "Sulit",
+                "q": "Sebuah barang dinaikkan harganya sebesar 25%. Agar harga barang tersebut kembali ke harga semula, berapa persen harga baru harus diturunkan?",
+                "opts": [
+                        "30%",
+                        "25%",
+                        "20%",
+                        "33,3%",
+                        "15%"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (20%)</b><br><b>Jebakan Psikotes Persentase:</b><br>Misal harga awal = 100. Naik 25% menjadi 125.<br>Untuk kembali ke 100, turun sebesar 25 dari 125 ➔ (25 ÷ 125) × 100% = 20%."
+        },
+        {
+                "id": "Q051",
+                "cat": "Numerik — Soal Cerita",
+                "diff": "Sulit",
+                "q": "Mobil X melaju dari Kota A pukul 07.00 dengan kecepatan 50 km/jam. Satu jam kemudian, Mobil Y menyusul dari Kota A dengan kecepatan 75 km/jam melalui rute yang sama. Pada pukul berapa Mobil Y berhasil menyusul Mobil X?",
+                "opts": [
+                        "11.00",
+                        "09.00",
+                        "09.30",
+                        "10.30",
+                        "10.00"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (10.00)</b><br><b>Rumus Susul-Menyusul:</b><br>Selisih jarak saat Y berangkat (pukul 08.00) = 50 km/jam × 1 jam = 50 km.<br>Waktu menyusul = Selisih jarak ÷ Selisih kecepatan = 50 ÷ (75 - 50) = 50 ÷ 25 = 2 jam.<br>Pukul menyusul = 08.00 + 2 jam = 10.00."
+        },
+        {
+                "id": "Q052",
+                "cat": "Numerik — Soal Cerita",
+                "diff": "Sulit",
+                "q": "Seorang pedagang menjual dua unit barang masing-masing seharga Rp 600.000. Dari barang pertama ia mendapat untung 20%, sedangkan dari barang kedua ia mengalami rugi 20%. Apakah pedagang tersebut untung atau rugi secara keseluruhan, dan berapa besarnya?",
+                "opts": [
+                        "Rugi Rp 25.000",
+                        "Rugi Rp 50.000",
+                        "Untung Rp 50.000",
+                        "Untung Rp 25.000",
+                        "Impas (tidak untung, tidak rugi)"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Rugi Rp 50.000)</b><br><b>Soal Jebakan TPA:</b><br>Modal Barang 1 = 600.000 ÷ 1,2 = Rp 500.000.<br>Modal Barang 2 = 600.000 ÷ 0,8 = Rp 750.000.<br>Total Modal = Rp 1.250.000, sedangkan Total Jual = Rp 1.200.000 ➔ Rugi Rp 50.000."
+        },
+        {
+                "id": "Q053",
+                "cat": "Numerik — Soal Cerita",
+                "diff": "Sedang",
+                "q": "Dalam sebuah ruangan terdapat 8 orang peserta rapat yang saling berjabat tangan satu sama lain masing-masing satu kali. Berapa banyak seluruh jabat tangan yang terjadi?",
+                "opts": [
+                        "56 kali",
+                        "24 kali",
+                        "28 kali",
+                        "32 kali",
+                        "16 kali"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (28 kali)</b><br><b>Kombinasi C(n, 2):</b> n(n - 1) ÷ 2 = (8 × 7) ÷ 2 = 28 jabat tangan."
+        },
+        {
+                "id": "Q054",
+                "cat": "Numerik — Soal Cerita",
+                "diff": "Sulit",
+                "q": "Jumlah dua bilangan bulat adalah 45, sedangkan selisih kedua bilangan tersebut adalah 13. Berapakah hasil kali kedua bilangan tersebut?",
+                "opts": [
+                        "506",
+                        "496",
+                        "448",
+                        "464",
+                        "424"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (464)</b><br><b>Aljabar:</b><br>a + b = 45 dan a - b = 13 ➔ 2a = 58 ➔ a = 29, maka b = 16.<br>Hasil kali = 29 × 16 = 464."
+        },
+        {
+                "id": "Q055",
+                "cat": "Numerik — Soal Cerita",
+                "diff": "Sulit",
+                "q": "Sebuah kotak berisi 5 bola merah, 4 bola biru, dan 3 bola kuning. Jika diambil 1 bola secara acak, berapakah peluang terambilnya bola BUKAN berwarna biru?",
+                "opts": [
+                        "2/3",
+                        "1/3",
+                        "3/4",
+                        "5/12",
+                        "1/2"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (2/3)</b><br><b>Peluang Komplemen:</b><br>Total bola = 5 + 4 + 3 = 12.<br>Bola bukan biru = 5 (merah) + 3 (kuning) = 8.<br>Peluang = 8/12 = 2/3."
+        },
+        {
+                "id": "Q056",
+                "cat": "Numerik — Soal Cerita",
+                "diff": "Sedang",
+                "q": "Jika 3 ekor kucing dapat menangkap 3 ekor tikus dalam waktu 3 menit, berapa menit waktu yang diperlukan oleh 100 ekor kucing untuk menangkap 100 ekor tikus?",
+                "opts": [
+                        "3 menit",
+                        "100 menit",
+                        "1 menit",
+                        "30 menit",
+                        "300 menit"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (3 menit)</b><br><b>Logika Rasio Klasik Psikotes:</b><br>3 kucing menangkap 3 tikus dalam 3 menit berarti 1 kucing membutuhkan waktu 3 menit untuk menangkap 1 tikus. Maka 100 kucing menangkap 100 tikus secara bersamaan tetap membutuhkan waktu 3 menit."
+        },
+        {
+                "id": "Q057",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sulit",
+                "q": "Semua anggota tim khusus pandai menembak dan bela diri. Dika pandai bela diri, tetapi tidak pandai menembak.<br>Kesimpulan yang pasti benar adalah:",
+                "opts": [
+                        "Dika akan segera menjadi anggota tim khusus",
+                        "Dika adalah anggota tim khusus yang sedang berlatih",
+                        "Dika bukan anggota tim khusus",
+                        "Semua yang pandai bela diri adalah anggota tim khusus",
+                        "Sebagian anggota tim khusus tidak pandai menembak"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Dika bukan anggota tim khusus)</b><br><b>Hukum De Morgan / Konjungsi:</b> Syarat anggota tim khusus adalah (Menembak ∧ Bela Diri). Karena Dika tidak memenuhi salah satunya (~Menembak), maka Dika pasti bukan anggota tim khusus."
+        },
+        {
+                "id": "Q058",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sulit",
+                "q": "Negasi (ingkaran) dari pernyataan: 'Semua peserta ujian membawa kartu identitas dan alat tulis' adalah:",
+                "opts": [
+                        "Tidak ada peserta ujian yang membawa kartu identitas atau alat tulis",
+                        "Semua peserta ujian tidak membawa kartu identitas dan alat tulis",
+                        "Semua peserta ujian hanya membawa alat tulis",
+                        "Beberapa peserta ujian tidak membawa kartu identitas atau tidak membawa alat tulis",
+                        "Beberapa peserta ujian membawa kartu identitas tetapi tidak membawa alat tulis"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Beberapa peserta ujian tidak membawa kartu identitas atau tidak membawa alat tulis)</b><br><b>Logika Matematika:</b> Negasi dari kuantor universal 'Semua (P ∧ Q)' adalah kuantor eksistensial 'Beberapa (~P ∨ ~Q)'."
+        },
+        {
+                "id": "Q059",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sulit",
+                "q": "Enam orang duduk mengelilingi meja bundar (P, Q, R, S, T, U). P duduk berhadapan dengan S. Q duduk di antara P dan R. T duduk di sebelah kiri S. Siapakah yang duduk berhadapan dengan Q?",
+                "opts": [
+                        "S",
+                        "T",
+                        "P",
+                        "U",
+                        "R"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (T)</b><br><b>Penalaran Analitik Meja Bundar (6 kursi):</b><br>Urutan searah jarum jam: P (12) - Q (2) - R (4) - S (6) - T (8) - U (10).<br>P (12) berhadapan dengan S (6); Q (2) berhadapan dengan T (8); R (4) berhadapan dengan U (10)."
+        },
+        {
+                "id": "Q060",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sulit",
+                "q": "Jika hari libur, maka Roni pergi memancing atau bersepeda. Hari ini Roni tidak pergi memancing dan tidak pergi bersepeda.<br>Kesimpulan yang sah adalah:",
+                "opts": [
+                        "Roni lebih suka bersepeda",
+                        "Roni sedang sakit di rumah",
+                        "Besok adalah hari libur",
+                        "Hari ini bukan hari libur",
+                        "Hari ini hari libur"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Hari ini bukan hari libur)</b><br><b>Modus Tollens & De Morgan:</b> P ➔ (Q ∨ R). Fakta: ~Q ∧ ~R (ekuivalen dengan ~(Q ∨ R)). Maka kesimpulannya ~P (Hari ini bukan hari libur)."
+        },
+        {
+                "id": "Q061",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sedang",
+                "q": "Sebagian besar pegawai di kantor X menguasai bahasa Inggris. Semua pegawai yang menguasai bahasa Inggris mendapatkan tunjangan khusus. Pak Budi bekerja di kantor X.<br>Kesimpulan yang pasti benar adalah:",
+                "opts": [
+                        "Pak Budi tidak mendapatkan tunjangan khusus",
+                        "Pak Budi pasti mendapatkan tunjangan khusus",
+                        "Pak Budi belum tentu mendapatkan tunjangan khusus",
+                        "Pak Budi menguasai bahasa Inggris",
+                        "Semua pegawai kantor X mendapatkan tunjangan khusus"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Pak Budi belum tentu mendapatkan tunjangan khusus)</b><br><b>Analisis Kuantor:</b> Karena hanya 'sebagian besar' (bukan semua) pegawai kantor X yang menguasai bahasa Inggris, status Pak Budi belum dapat dipastikan."
+        },
+        {
+                "id": "Q062",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sulit",
+                "q": "Dalam sebuah seleksi, pelamar yang lulus tes tulis pasti lulus tes administrasi. Tidak ada pelamar yang lulus tes kesehatan jika tidak lulus tes tulis. Doni lulus tes kesehatan.<br>Kesimpulan yang pasti benar:",
+                "opts": [
+                        "Doni tidak lulus tes administrasi",
+                        "Doni hanya lulus tes kesehatan",
+                        "Doni lulus tes tulis dan tes administrasi",
+                        "Doni gagal di tahap akhir",
+                        "Sebagian yang lulus tes kesehatan tidak lulus tes tulis"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Doni lulus tes tulis dan tes administrasi)</b><br><b>Rantai Silogisme:</b> Lulus Kesehatan ➔ Lulus Tulis ➔ Lulus Administrasi. Karena Doni lulus kesehatan, ia pasti lulus keduanya."
+        },
+        {
+                "id": "Q063",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sulit",
+                "q": "Terdapat 4 mata pelajaran yang diujikan: Matematika, Bahasa Inggris, IPA, dan IPS. Matematika diujikan sebelum IPA. Bahasa Inggris diujikan sesudah IPS tetapi sebelum Matematika.<br>Mata pelajaran manakah yang diujikan paling pertama?",
+                "opts": [
+                        "Bahasa Inggris",
+                        "IPS",
+                        "Matematika",
+                        "IPA",
+                        "Tidak dapat ditentukan"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (IPS)</b><br><b>Penalaran Analitik Urutan:</b><br>IPS ➔ Bahasa Inggris ➔ Matematika ➔ IPA. Urutan pertama adalah IPS."
+        },
+        {
+                "id": "Q064",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sedang",
+                "q": "Semua kendaraan bermotor roda dua dilarang melintas di jalan tol. Sepeda motor adalah kendaraan bermotor roda dua.<br>Kesimpulan:",
+                "opts": [
+                        "Semua yang dilarang masuk tol adalah sepeda motor",
+                        "Sebagian sepeda motor boleh masuk jalan tol",
+                        "Sepeda motor bukan kendaraan bermotor",
+                        "Jalan tol hanya untuk kendaraan roda empat",
+                        "Semua sepeda motor dilarang melintas di jalan tol"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Semua sepeda motor dilarang melintas di jalan tol)</b><br><b>Silogisme Kategorik:</b> Himpunan sepeda motor berada sepenuhnya di dalam himpunan kendaraan bermotor roda dua."
+        },
+        {
+                "id": "Q065",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sulit",
+                "q": "Pernyataan: 'Jika lampu lalu lintas berwarna merah, maka semua kendaraan berhenti.'<br>Manakah kejadian berikut yang MEMBUKTIKAN bahwa pernyataan di atas SALAH?",
+                "opts": [
+                        "Lampu mati dan kendaraan berhenti",
+                        "Lampu berwarna kuning dan kendaraan berhenti",
+                        "Lampu berwarna hijau dan kendaraan melaju",
+                        "Lampu berwarna merah dan semua kendaraan berhenti",
+                        "Lampu berwarna merah dan ada satu kendaraan yang tetap melaju"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Lampu berwarna merah dan ada satu kendaraan yang tetap melaju)</b><br><b>Logika Implikasi (P ➔ Q):</b> Implikasi bernilai salah HANYA JIKA premis P benar (lampu merah) namun konsekuen Q salah (tidak semua kendaraan berhenti / minimal ada satu yang melaju)."
+        },
+        {
+                "id": "Q066",
+                "cat": "Silogisme & Penalaran Logis",
+                "diff": "Sulit",
+                "q": "Semua dokter adalah sarjana. Beberapa dokter adalah dosen.<br>Kesimpulan yang paling tepat:",
+                "opts": [
+                        "Semua dosen adalah dokter",
+                        "Semua sarjana adalah dosen",
+                        "Tidak ada sarjana yang dosen",
+                        "Beberapa sarjana bukan dokter",
+                        "Beberapa dosen adalah sarjana"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Beberapa dosen adalah sarjana)</b><br><b>Silogisme Darapti / Darii:</b> Karena beberapa dokter adalah dosen, dan seluruh dokter adalah sarjana, maka irisan dokter-dosen tersebut pasti merupakan sarjana."
+        },
+        {
+                "id": "Q067",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sulit",
+                "q": "Perhatikan pola deret gambar berikut (rotasi panah 45° searah jarum jam & perubahan warna titik): Utara (hitam) ➔ Timur Laut (emas) ➔ Timur (hitam) ➔ ... Manakah gambar ke-4?<br>",
+                "opts": [
+                        "Opsi E",
+                        "Opsi C",
+                        "Opsi A",
+                        "Opsi B",
+                        "Opsi D"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='25' y1='50' x2='75' y2='50' stroke='#0b2340' stroke-width='5'/><polygon points='82,50 67,40 67,60' fill='#0b2340'/><circle cx='28' cy='72' r='8' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='25' x2='50' y2='75' stroke='#0b2340' stroke-width='5'/><polygon points='50,82 40,67 60,67' fill='#0b2340'/><circle cx='28' cy='72' r='8' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='30' y1='30' x2='72' y2='72' stroke='#0b2340' stroke-width='5'/><polygon points='78,78 60,75 75,60' fill='#0b2340'/><circle cx='28' cy='72' r='8' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='30' y1='30' x2='72' y2='72' stroke='#0b2340' stroke-width='5'/><polygon points='78,78 60,75 75,60' fill='#0b2340'/><circle cx='28' cy='72' r='8' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='70' y1='30' x2='28' y2='72' stroke='#0b2340' stroke-width='5'/><polygon points='22,78 40,75 25,60' fill='#0b2340'/><circle cx='72' cy='28' r='8' fill='#d4a017'/></svg>"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C</b><br><b>Analisis Spasial:</b> Urutan arah panah: Utara (1) ➔ Timur Laut (2) ➔ Timur (3) ➔ Tenggara (4). Pola warna titik bergantian: Hitam (1) ➔ Emas (2) ➔ Hitam (3) ➔ Emas (4). Opsi A memiliki panah ke Tenggara dan titik berwarna emas."
+        },
+        {
+                "id": "Q068",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sulit",
+                "q": "Manakah jaring-jaring / susunan persegi di bawah ini yang dapat dilipat membentuk KUBUS TERTUTUP tanpa tumpang tindih?<br>",
+                "opts": [
+                        "Opsi D",
+                        "Opsi A",
+                        "Opsi E",
+                        "Opsi C",
+                        "Opsi B"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='40' width='16' height='16' fill='#0b2340' stroke='#fff'/><rect x='26' y='40' width='16' height='16' fill='#0b2340' stroke='#fff'/><rect x='42' y='40' width='16' height='16' fill='#0b2340' stroke='#fff'/><rect x='58' y='40' width='16' height='16' fill='#0b2340' stroke='#fff'/><rect x='74' y='40' width='16' height='16' fill='#0b2340' stroke='#fff'/><rect x='42' y='24' width='16' height='16' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='35' y='10' width='20' height='20' fill='#d4a017' stroke='#0b2340' stroke-width='2'/><rect x='15' y='30' width='20' height='20' fill='#0b2340' stroke='#fff' stroke-width='1'/><rect x='35' y='30' width='20' height='20' fill='#0b2340' stroke='#fff' stroke-width='1'/><rect x='55' y='30' width='20' height='20' fill='#0b2340' stroke='#fff' stroke-width='1'/><rect x='75' y='30' width='20' height='20' fill='#0b2340' stroke='#fff' stroke-width='1'/><rect x='55' y='50' width='20' height='20' fill='#d4a017' stroke='#0b2340' stroke-width='2'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='25' y='25' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='45' y='25' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='25' y='45' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='45' y='45' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='65' y='45' width='20' height='20' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='20' y='20' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='40' y='20' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='60' y='20' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='20' y='40' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='40' y='40' width='20' height='20' fill='#0b2340' stroke='#fff'/><rect x='60' y='40' width='20' height='20' fill='#0b2340' stroke='#fff'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='20' height='20' fill='#0b2340' stroke='#fff' stroke-width='1'/><rect x='35' y='15' width='20' height='20' fill='#0b2340' stroke='#fff' stroke-width='1'/><rect x='55' y='15' width='20' height='20' fill='#0b2340' stroke='#fff' stroke-width='1'/><rect x='75' y='15' width='20' height='20' fill='#0b2340' stroke='#fff' stroke-width='1'/><rect x='35' y='35' width='20' height='20' fill='#d4a017' stroke='#0b2340' stroke-width='2'/><rect x='55' y='35' width='20' height='20' fill='#d4a017' stroke='#0b2340' stroke-width='2'/></svg>"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B</b><br><b>Analisis Jaring-Jaring Kubus:</b> Opsi A menggunakan pola 1-4-1 (empat sisi selimut sejajar di tengah, serta satu tutup di atas dan satu alas di bawah) sehingga membentuk kubus sempurna. B tutup dan alasnya berada di sisi yang sama (tumpang tindih), C membentuk blok 2×3, D memiliki 5 sisi sejajar, dan E hanya memiliki 5 sisi."
+        },
+        {
+                "id": "Q069",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sulit",
+                "q": "Manakah gambar yang merupakan hasil PENCERMINAN GANDA (dicerminkan horizontal lalu dicerminkan vertikal — setara rotasi 180°) dari figur berikut?<br><div class='svg-container'><svg width='80' height='80' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><polygon points='20,20 50,20 20,50' fill='#0b2340'/><circle cx='70' cy='70' r='10' fill='#d4a017'/></svg></div>",
+                "opts": [
+                        "Opsi C",
+                        "Opsi D",
+                        "Opsi A",
+                        "Opsi E",
+                        "Opsi B"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><polygon points='20,80 50,80 20,50' fill='#0b2340'/><circle cx='70' cy='30' r='10' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><polygon points='20,20 50,20 20,50' fill='#0b2340'/><circle cx='70' cy='70' r='10' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><polygon points='80,80 50,80 80,50' fill='#0b2340'/><circle cx='30' cy='30' r='10' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><polygon points='80,80 50,80 80,50' fill='#d4a017'/><circle cx='30' cy='30' r='10' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='none' stroke='#0b2340' stroke-width='3'/><polygon points='80,20 50,20 80,50' fill='#0b2340'/><circle cx='30' cy='70' r='10' fill='#d4a017'/></svg>"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C</b><br><b>Analisis Transformasi:</b> Segitiga siku-siku di pojok kiri atas berpindah ke pojok kanan bawah, dan lingkaran emas di kanan bawah berpindah ke kiri atas (Opsi A)."
+        },
+        {
+                "id": "Q070",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sedang",
+                "q": "Manakah figur yang BERBEDA SENDIRI (Odd One Out) berdasarkan hubungan jumlah sisi bangun luar dan jumlah titik di dalamnya?<br>",
+                "opts": [
+                        "Opsi B",
+                        "Opsi A",
+                        "Opsi C",
+                        "Opsi D",
+                        "Opsi E"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,85 15,85' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='48' r='5' fill='#0b2340'/><circle cx='40' cy='70' r='5' fill='#0b2340'/><circle cx='60' cy='70' r='5' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,85 15,85' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='50' r='5' fill='#c0392b'/><circle cx='40' cy='70' r='5' fill='#c0392b'/><circle cx='60' cy='70' r='5' fill='#c0392b'/><circle cx='50' cy='70' r='5' fill='#c0392b'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='20' y='20' width='60' height='60' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='35' cy='35' r='5' fill='#0b2340'/><circle cx='65' cy='35' r='5' fill='#0b2340'/><circle cx='35' cy='65' r='5' fill='#0b2340'/><circle cx='65' cy='65' r='5' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,42 72,85 28,85 15,42' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='35' r='4' fill='#0b2340'/><circle cx='35' cy='50' r='4' fill='#0b2340'/><circle cx='65' cy='50' r='4' fill='#0b2340'/><circle cx='40' cy='70' r='4' fill='#0b2340'/><circle cx='60' cy='70' r='4' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,12 85,31 85,69 50,88 15,69 15,31' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='40' cy='35' r='4' fill='#0b2340'/><circle cx='60' cy='35' r='4' fill='#0b2340'/><circle cx='35' cy='50' r='4' fill='#0b2340'/><circle cx='65' cy='50' r='4' fill='#0b2340'/><circle cx='40' cy='65' r='4' fill='#0b2340'/><circle cx='60' cy='65' r='4' fill='#0b2340'/></svg>"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B</b><br><b>Analisis Aturan Visual:</b> Pada B (3 sisi, 3 titik), C (4 sisi, 4 titik), D (5 sisi, 5 titik), dan E (6 sisi, 6 titik), jumlah titik selalu sama dengan jumlah sisi bangun. Pada Opsi A, segitiga (3 sisi) berisi 4 titik."
+        },
+        {
+                "id": "Q071",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sulit",
+                "q": "Perhatikan operasi irisan (XOR / beda setangkup: bagian yang bertumpuk saling menghilangkan). Jika persegi dengan garis silang (X) digabung dengan persegi yang memiliki satu garis diagonal (\\), bagian mana yang tersisa?<br>",
+                "opts": [
+                        "Opsi A",
+                        "Opsi E",
+                        "Opsi D",
+                        "Opsi C",
+                        "Opsi B"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='85' y1='15' x2='15' y2='85' stroke='#0b2340' stroke-width='4'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='15' x2='50' y2='85' stroke='#0b2340' stroke-width='4'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='15' y1='15' x2='85' y2='85' stroke='#0b2340' stroke-width='4'/><line x1='85' y1='15' x2='15' y2='85' stroke='#0b2340' stroke-width='4'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='15' y='15' width='70' height='70' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='15' y1='15' x2='85' y2='85' stroke='#0b2340' stroke-width='4'/></svg>"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A</b><br><b>Logika Figural XOR:</b> Diagonal (\\) yang sama pada kedua gambar saling meniadakan, sehingga tersisa diagonal (/) pada bingkai persegi (Opsi A)."
+        },
+        {
+                "id": "Q072",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sedang",
+                "q": "Manakah figur yang menunjukkan DUA LINGKARAN SALING BERPOTONGAN (IRISAN) dengan area tengah berwarna emas?<br>",
+                "opts": [
+                        "Opsi A",
+                        "Opsi D",
+                        "Opsi E",
+                        "Opsi B",
+                        "Opsi C"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='38' cy='50' r='25' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='62' cy='50' r='25' fill='none' stroke='#0b2340' stroke-width='3'/><ellipse cx='50' cy='50' rx='12' ry='21' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='20' y='30' width='35' height='40' fill='none' stroke='#0b2340' stroke-width='3'/><rect x='45' y='30' width='35' height='40' fill='none' stroke='#0b2340' stroke-width='3'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='#d4a017'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='25' cy='50' r='20' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='75' cy='50' r='20' fill='none' stroke='#0b2340' stroke-width='3'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='35' fill='none' stroke='#0b2340' stroke-width='3'/><circle cx='50' cy='50' r='15' fill='#d4a017'/></svg>"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A</b><br><b>Analisis Visual:</b> Opsi A menunjukkan diagram Venn dua lingkaran beririsan dengan bagian tengah diarsir emas."
+        },
+        {
+                "id": "Q073",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sulit",
+                "q": "Manakah figur yang memiliki jumlah sudut dalam terbanyak?<br>",
+                "opts": [
+                        "Opsi D",
+                        "Opsi C",
+                        "Opsi A",
+                        "Opsi E",
+                        "Opsi B"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='20' y='20' width='60' height='60' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,42 72,85 28,85 15,42' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,10 61,38 90,38 67,56 76,85 50,68 24,85 33,56 10,38 39,38' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,85 15,85' fill='#0b2340'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,31 85,69 50,85 15,69 15,31' fill='#0b2340'/></svg>"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C</b><br><b>Analisis Geometri Poligon:</b> Bintang segi lima (dekagon non-konveks) memiliki 10 sisi dan 10 titik sudut (5 lancip luar + 5 tumpul dalam), lebih banyak daripada segienam (6), segilima (5), segiempat (4), dan segitiga (3)."
+        },
+        {
+                "id": "Q074",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sedang",
+                "q": "Manakah gambar yang menunjukkan ANAK PANAH MENGARAH KE BARAT DAYA (Kiri Bawah) dari pusat lingkaran?<br>",
+                "opts": [
+                        "Opsi A",
+                        "Opsi D",
+                        "Opsi B",
+                        "Opsi C",
+                        "Opsi E"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='50' x2='26' y2='74' stroke='#c0392b' stroke-width='5'/><polygon points='22,78 38,76 24,62' fill='#c0392b'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='50' x2='26' y2='26' stroke='#c0392b' stroke-width='5'/><polygon points='22,22 38,24 24,38' fill='#c0392b'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='50' x2='74' y2='26' stroke='#c0392b' stroke-width='5'/><polygon points='78,22 62,24 76,38' fill='#c0392b'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='50' x2='74' y2='74' stroke='#c0392b' stroke-width='5'/><polygon points='78,78 62,76 76,62' fill='#c0392b'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='50' x2='50' y2='82' stroke='#c0392b' stroke-width='5'/><polygon points='50,86 42,72 58,72' fill='#c0392b'/></svg>"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A</b><br><b>Orientasi Arah:</b> Dari titik pusat (50,50) mengarah ke kiri bawah (22,78) adalah arah Barat Daya (Opsi A)."
+        },
+        {
+                "id": "Q075",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sulit",
+                "q": "Perhatikan pola penambahan garis pembagi ruang: 1 ruang (lingkaran utuh) ➔ 2 ruang (1 diameter) ➔ 4 ruang (2 diameter silang) ➔ ... Manakah gambar yang membagi lingkaran menjadi 8 SEKTOR SAMA BESAR?<br>",
+                "opts": [
+                        "Opsi B",
+                        "Opsi E",
+                        "Opsi D",
+                        "Opsi C",
+                        "Opsi A"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='12' x2='50' y2='88' stroke='#0b2340' stroke-width='2'/><line x1='12' y1='50' x2='88' y2='50' stroke='#0b2340' stroke-width='2'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='23' y1='23' x2='77' y2='77' stroke='#0b2340' stroke-width='2'/><line x1='77' y1='23' x2='23' y2='77' stroke='#0b2340' stroke-width='2'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='12' x2='50' y2='88' stroke='#0b2340' stroke-width='2'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='50' y1='12' x2='50' y2='88' stroke='#0b2340' stroke-width='2'/><line x1='12' y1='50' x2='88' y2='50' stroke='#0b2340' stroke-width='2'/><line x1='23' y1='23' x2='77' y2='77' stroke='#0b2340' stroke-width='2'/><line x1='77' y1='23' x2='23' y2='77' stroke='#0b2340' stroke-width='2'/></svg>"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E</b><br><b>Analisis Spasial:</b> Empat garis diameter yang berpotongan pada sudut 45° membagi lingkaran menjadi 8 juring/sektor identik (Opsi A)."
+        },
+        {
+                "id": "Q076",
+                "cat": "Logika Spasial — SVG",
+                "diff": "Sedang",
+                "q": "Manakah bangun datar yang memiliki SISI SEJAJAR HANYA SEPASANG (Trapesium)?<br>",
+                "opts": [
+                        "Opsi C",
+                        "Opsi E",
+                        "Opsi B",
+                        "Opsi D",
+                        "Opsi A"
+                ],
+                "isSvgOpt": true,
+                "svgOpts": [
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='25,25 85,25 70,75 10,75' fill='#d4a017' stroke='#0b2340' stroke-width='3'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,80 15,80' fill='#d4a017' stroke='#0b2340' stroke-width='3'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><rect x='20' y='25' width='60' height='50' fill='#d4a017' stroke='#0b2340' stroke-width='3'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='50,15 85,50 50,85 15,50' fill='#d4a017' stroke='#0b2340' stroke-width='3'/></svg>",
+                        "<svg width='60' height='60' viewBox='0 0 100 100'><polygon points='30,25 70,25 88,75 12,75' fill='#d4a017' stroke='#0b2340' stroke-width='3'/></svg>"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E</b><br><b>Sifat Bangun Datar:</b> Trapesium (Opsi A) hanya memiliki tepat sepasang sisi yang sejajar (sisi atas dan sisi bawah)."
+        },
+        {
+                "id": "Q077",
+                "cat": "Arah Mata Angin",
+                "diff": "Sulit",
+                "q": "Tim pengintai berjalan 20 km ke Barat, berbelok ke Selatan sejauh 16 km, lalu berbelok ke Timur sejauh 8 km.<br><div class='svg-container'><svg width='210' height='130' viewBox='0 0 210 130' style='background:#f1f5f9; border-radius:8px;'><polyline points='170,25 50,25 50,105 98,105' fill='none' stroke='#0b2340' stroke-width='3'/><line x1='170' y1='25' x2='98' y2='105' stroke='#c0392b' stroke-width='2' stroke-dasharray='4'/><circle cx='170' cy='25' r='5' fill='#27ae60'/><text x='155' y='16' font-size='9' font-weight='bold'>Start</text><circle cx='98' cy='105' r='5' fill='#c0392b'/><text x='105' y='110' font-size='9' font-weight='bold'>Finish</text><text x='95' y='18' font-size='9'>20km B</text><text x='12' y='68' font-size='9'>16km S</text><text x='62' y='120' font-size='9'>8km T</text></svg></div>Berapakah jarak terpendek (garis lurus) posisi tim sekarang dari titik keberangkatan?",
+                "opts": [
+                        "18 km",
+                        "28 km",
+                        "22 km",
+                        "20 km",
+                        "24 km"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (20 km)</b><br><b>Resultan Vektor:</b><br>Perpindahan Horizontal = 20 km (Barat) - 8 km (Timur) = 12 km ke Barat.<br>Perpindahan Vertikal = 16 km ke Selatan.<br>Jarak lurus = √(12² + 16²) = √(144 + 256) = √400 = 20 km."
+        },
+        {
+                "id": "Q078",
+                "cat": "Arah Mata Angin",
+                "diff": "Sulit",
+                "q": "Pada pukul 15.30 sore hari di lapangan terbuka yang cerah, seorang peserta apel berdiri menghadap ke arah Utara. Ke arah manakah bayangan tubuhnya jatuh di tanah?",
+                "opts": [
+                        "Timur",
+                        "Utara",
+                        "Barat",
+                        "Barat Laut",
+                        "Selatan"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Timur)</b><br><b>Logika Astronomi & Arah:</b> Pada pukul 15.30 (sore hari), matahari berada di sebelah Barat, sehingga bayangan benda selalu jatuh ke arah berlawanan yaitu ke sebelah Timur (di sisi kanan peserta yang menghadap Utara)."
+        },
+        {
+                "id": "Q079",
+                "cat": "Arah Mata Angin",
+                "diff": "Sedang",
+                "q": "Seseorang menghadap ke Timur Laut. Ia berputar 90° berlawanan arah jarum jam, kemudian berputar lagi 180° searah jarum jam.<br><div class='svg-container'><svg width='120' height='120' viewBox='0 0 100 100' style='background:#f1f5f9; border-radius:50%;'><text x='46' y='15' font-size='10' font-weight='bold'>U</text><text x='46' y='95' font-size='10' font-weight='bold'>S</text><text x='6' y='54' font-size='10' font-weight='bold'>B</text><text x='86' y='54' font-size='10' font-weight='bold'>T</text><line x1='50' y1='50' x2='74' y2='26' stroke='#0b2340' stroke-width='2' stroke-dasharray='3'/><line x1='50' y1='50' x2='74' y2='74' stroke='#c0392b' stroke-width='3'/></svg></div>Ke arah manakah ia menghadap sekarang?",
+                "opts": [
+                        "Selatan",
+                        "Barat Laut",
+                        "Barat Daya",
+                        "Tenggara",
+                        "Timur"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Tenggara)</b><br><b>Perhitungan Sudut:</b><br>Awal: Timur Laut (45°).<br>Putar -90° (berlawanan jarum jam) + 180° (searah jarum jam) = bersih +90° searah jarum jam.<br>45° + 90° = 135° (Tenggara)."
+        },
+        {
+                "id": "Q080",
+                "cat": "Arah Mata Angin",
+                "diff": "Sulit",
+                "q": "Kantor Pos berada 6 km di sebelah Timur Stasiun. Bank berada 8 km di sebelah Utara Kantor Pos. Rumah Sakit berada 12 km di sebelah Barat Bank.<br><div class='svg-container'><svg width='200' height='130' viewBox='0 0 200 130' style='background:#f1f5f9; border-radius:8px;'><circle cx='100' cy='95' r='4' fill='#0b2340'/><text x='75' y='110' font-size='8'>Stasiun</text><circle cx='150' cy='95' r='4' fill='#0b2340'/><text x='155' y='98' font-size='8'>Pos</text><circle cx='150' cy='30' r='4' fill='#0b2340'/><text x='155' y='33' font-size='8'>Bank</text><circle cx='50' cy='30' r='4' fill='#c0392b'/><text x='20' y='22' font-size='8' font-weight='bold'>RS</text><polyline points='100,95 150,95 150,30 50,30' fill='none' stroke='#d4a017' stroke-width='2'/></svg></div>Berapakah jarak lurus dari Stasiun ke Rumah Sakit?",
+                "opts": [
+                        "10 km",
+                        "16 km",
+                        "8 km",
+                        "12 km",
+                        "14 km"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (10 km)</b><br><b>Koordinat Kartesius:</b><br>Stasiun = (0,0) ➔ Pos = (6,0) ➔ Bank = (6,8) ➔ RS = (6-12, 8) = (-6, 8).<br>Jarak Stasiun (0,0) ke RS (-6,8) = √((-6)² + 8²) = √(36 + 64) = √100 = 10 km."
+        },
+        {
+                "id": "Q081",
+                "cat": "Arah Mata Angin",
+                "diff": "Sedang",
+                "q": "Jika jarum pendek jam analog menunjuk tepat ke arah Utara pada pukul 12.00, maka pada pukul 04.30 jarum panjang (menit) menunjuk ke arah:",
+                "opts": [
+                        "Timur",
+                        "Selatan",
+                        "Barat",
+                        "Utara",
+                        "Tenggara"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Selatan)</b><br><b>Orientasi Jam & Kompas:</b> Angka 12 = Utara, angka 3 = Timur, angka 6 = Selatan, angka 9 = Barat. Pada pukul 04.30, jarum panjang menunjuk tepat ke angka 6 yaitu arah Selatan."
+        },
+        {
+                "id": "Q082",
+                "cat": "Arah Mata Angin",
+                "diff": "Sedang",
+                "q": "Kota M terletak di sebelah Timur Laut Kota N. Jika seseorang terbang lurus dari Kota M menuju Kota N, maka arah terbang pesawat tersebut adalah:",
+                "opts": [
+                        "Barat Daya",
+                        "Barat Laut",
+                        "Timur Laut",
+                        "Selatan",
+                        "Tenggara"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Barat Daya)</b><br><b>Arah Kebalikan:</b> Lawan arah dari Timur Laut (45°) adalah Barat Daya (225°)."
+        },
+        {
+                "id": "Q083",
+                "cat": "Pengetahuan Umum",
+                "diff": "Sulit",
+                "q": "Dalam sistem ketatanegaraan Indonesia pasca-amandemen UUD 1945, lembaga negara yang berwenang mengusulkan pengangkatan Hakim Agung kepada DPR adalah:",
+                "opts": [
+                        "Mahkamah Konstitusi",
+                        "Kejaksaan Agung",
+                        "Komisi Yudisial",
+                        "Majelis Permusyawaratan Rakyat",
+                        "Kementerian Hukum"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Komisi Yudisial)</b><br><b>Pasal 24B UUD 1945:</b> Komisi Yudisial bersifat mandiri yang berwenang mengusulkan pengangkatan hakim agung dan menjaga kehormatan serta perilaku hakim."
+        },
+        {
+                "id": "Q084",
+                "cat": "Pengetahuan Umum",
+                "diff": "Sedang",
+                "q": "Garis khayal yang membagi wilayah persebaran fauna Indonesia bagian barat (Asiatis) dan bagian tengah (Peralihan) disebut:",
+                "opts": [
+                        "Garis Bujur Timur",
+                        "Garis Khatulistiwa",
+                        "Garis Weber",
+                        "Garis Wallace",
+                        "Garis Lydekker"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Garis Wallace)</b><br><b>Geografi Indonesia:</b> Garis Wallace memisahkan fauna Asiatis dan Peralihan (melintasi Selat Makassar dan Selat Lombok), sedangkan Garis Weber memisahkan Peralihan dan Australis."
+        },
+        {
+                "id": "Q085",
+                "cat": "Pengetahuan Umum",
+                "diff": "Sulit",
+                "q": "Peristiwa Rengasdengklok pada tanggal 16 Agustus 1945 dilatarbelakangi oleh perbedaan pendapat antara golongan tua dan golongan muda mengenai:",
+                "opts": [
+                        "Waktu dan cara pelaksanaan proklamasi kemerdekaan",
+                        "Penyusunan batang tubuh UUD 1945",
+                        "Lokasi pembacaan teks proklamasi",
+                        "Pembentukan tentara keamanan rakyat",
+                        "Pemilihan presiden dan wakil presiden"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Waktu dan cara pelaksanaan proklamasi kemerdekaan)</b><br><b>Sejarah Indonesia:</b> Golongan muda menginginkan proklamasi segera dilakukan tanpa menunggu janji/sidang PPKI bentukan Jepang."
+        },
+        {
+                "id": "Q086",
+                "cat": "Pengetahuan Umum",
+                "diff": "Sedang",
+                "q": "Lembaga khusus Perserikatan Bangsa-Bangsa (PBB) yang menangani bidang pendidikan, ilmu pengetahuan, dan kebudayaan adalah:",
+                "opts": [
+                        "UNHCR",
+                        "UNESCO",
+                        "UNDP",
+                        "UNIDO",
+                        "UNICEF"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (UNESCO)</b><br><b>Organisasi Internasional:</b> United Nations Educational, Scientific and Cultural Organization (UNESCO) bermarkas di Paris."
+        },
+        {
+                "id": "Q087",
+                "cat": "Pengetahuan Umum",
+                "diff": "Sulit",
+                "q": "Sumber dari segala sumber hukum negara Republik Indonesia menurut UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan adalah:",
+                "opts": [
+                        "Peraturan Pemerintah",
+                        "Ketetapan MPR",
+                        "UUD Negara Republik Indonesia Tahun 1945",
+                        "Pancasila",
+                        "Undang-Undang"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Pancasila)</b><br><b>Ilmu Hukum & Tata Negara:</b> Pasal 2 UU No. 12 Tahun 2011 menegaskan Pancasila merupakan sumber segala sumber hukum negara, sedangkan UUD 1945 merupakan hukum dasar dalam peraturan perundang-undangan."
+        },
+        {
+                "id": "Q088",
+                "cat": "Pengetahuan Umum",
+                "diff": "Sedang",
+                "q": "Indonesia memiliki tiga zona waktu resmi (WIB, WITA, WIT). Provinsi berikut ini yang termasuk dalam wilayah Waktu Indonesia Tengah (WITA) adalah:",
+                "opts": [
+                        "Kalimantan Tengah",
+                        "Nusa Tenggara Barat",
+                        "Maluku",
+                        "Kalimantan Barat",
+                        "Papua Barat"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Nusa Tenggara Barat)</b><br><b>Geografi Nasional:</b> NTB, NTT, Bali, Kalimantan Selatan, Kalimantan Timur, Kalimantan Utara, dan seluruh Sulawesi masuk zona WITA (GMT+8)."
+        },
+        {
+                "id": "Q089",
+                "cat": "Pengetahuan Umum",
+                "diff": "Sulit",
+                "q": "Konferensi Asia-Afrika (KAA) pertama kali diselenggarakan pada tahun 1955 di Kota Bandung dan menghasilkan sepuluh prinsip perdamaian dunia yang dikenal sebagai:",
+                "opts": [
+                        "Traktat London",
+                        "Manifesto Politik",
+                        "Piagam Jakarta",
+                        "Deklarasi Juanda",
+                        "Dasasila Bandung"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Dasasila Bandung)</b><br><b>Sejarah Diplomasi Indonesia:</b> Dasasila Bandung dirumuskan dalam Konferensi Asia-Afrika tahun 1955."
+        },
+        {
+                "id": "Q090",
+                "cat": "Pengetahuan Umum",
+                "diff": "Sedang",
+                "q": "Semboyan negara Indonesia 'Bhinneka Tunggal Ika' diambil dari kitab Sutasoma karangan:",
+                "opts": [
+                        "Mpu Tantular",
+                        "Mpu Gandring",
+                        "Mpu Panuluh",
+                        "Mpu Prapanca",
+                        "Mpu Sedah"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Mpu Tantular)</b><br><b>Wawasan Kebangsaan:</b> Kakawin Sutasoma ditulis oleh Mpu Tantular pada masa Kerajaan Majapahit."
+        },
+        {
+                "id": "Q091",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sulit",
+                "q": "Dalam sistem peradilan pidana di Indonesia (KUHAP), tindakan penyidik berupa serangkaian tindakan untuk mencari serta mengumpulkan bukti yang dengan bukti itu membuat terang tentang tindak pidana yang terjadi dan guna menemukan tersangkanya disebut:",
+                "opts": [
+                        "Penyelidikan",
+                        "Pemeriksaan di sidang",
+                        "Eksekusi putusan",
+                        "Penyidikan",
+                        "Penuntutan"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Penyidikan)</b><br><b>Pasal 1 angka 2 KUHAP:</b> Penyelidikan adalah mencari/menemukan suatu peristiwa yang diduga tindak pidana (menentukan dapat tidaknya disidik), sedangkan Penyidikan adalah mengumpulkan bukti untuk membuat terang tindak pidana dan menemukan tersangkanya."
+        },
+        {
+                "id": "Q092",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sedang",
+                "q": "Pedoman kerja setiap anggota Kepolisian Negara Republik Indonesia yang memuat empat ikrar pengabdian dalam melaksanakan tugas adalah:",
+                "opts": [
+                        "Sumpah Prajurit",
+                        "Tri Brata",
+                        "Sapta Marga",
+                        "Panca Setia",
+                        "Catur Prasetya"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Catur Prasetya)</b><br><b>Doktrin Kepolisian:</b> Tri Brata adalah pedoman hidup Polri, sedangkan Catur Prasetya adalah pedoman kerja Polri."
+        },
+        {
+                "id": "Q093",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sulit",
+                "q": "Berdasarkan Pasal 11 UU No. 2 Tahun 2002 tentang Kepolisian Negara Republik Indonesia, Kapolri diangkat dan diberhentikan oleh Presiden dengan persetujuan:",
+                "opts": [
+                        "Mahkamah Agung (MA)",
+                        "Komisi Kepolisian Nasional (Kompolnas)",
+                        "Majelis Permusyawaratan Rakyat (MPR)",
+                        "Dewan Pertimbangan Agung",
+                        "Dewan Perwakilan Rakyat (DPR)"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (Dewan Perwakilan Rakyat (DPR))</b><br><b>UU No. 2 Tahun 2002 Pasal 11 ayat (1):</b> Kapolri diangkat dan diberhentikan oleh Presiden dengan persetujuan Dewan Perwakilan Rakyat."
+        },
+        {
+                "id": "Q094",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sedang",
+                "q": "Lembaga kepolisian non-struktural yang berkedudukan di bawah dan bertanggung jawab kepada Presiden serta bertugas membantu Presiden dalam menetapkan arah kebijakan Polri dan memberikan pertimbangan pengangkatan/pemberhentian Kapolri adalah:",
+                "opts": [
+                        "Ombudsman RI",
+                        "Bareskrim",
+                        "Kompolnas",
+                        "Lemhannas",
+                        "Komnas HAM"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Kompolnas)</b><br><b>Pasal 37-38 UU No. 2 Tahun 2002:</b> Komisi Kepolisian Nasional (Kompolnas) adalah lembaga yang membantu Presiden dalam menetapkan arah kebijakan Polri."
+        },
+        {
+                "id": "Q095",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sulit",
+                "q": "Dalam jajaran kepangkatan Polri, urutan pangkat Perwira Tinggi (Pati) dari yang paling rendah hingga tertinggi yang benar adalah:",
+                "opts": [
+                        "Kombes Pol - Brigjen Pol - Irjen Pol - Komjen Pol",
+                        "Irjen Pol - Brigjen Pol - Komjen Pol - Jenderal Polisi",
+                        "AKBP - Kombes Pol - Brigjen Pol - Irjen Pol",
+                        "Brigjen Pol - Irjen Pol - Komjen Pol - Jenderal Polisi",
+                        "Brigjen Pol - Komjen Pol - Irjen Pol - Jenderal Polisi"
+                ],
+                "ans": 3,
+                "exp": "<b>Jawaban Benar: D (Brigjen Pol - Irjen Pol - Komjen Pol - Jenderal Polisi)</b><br><b>Kepangkatan Pati Polri:</b> Bintang 1 (Brigjen Pol), Bintang 2 (Irjen Pol), Bintang 3 (Komjen Pol), dan Bintang 4 (Jenderal Polisi)."
+        },
+        {
+                "id": "Q096",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sedang",
+                "q": "Satuan elite Polri yang bertugas menanggulangi gangguan keamanan berintensitas tinggi seperti terorisme, kerusuhan massa anarkis, kejahatan bersenjata api/bahan peledak, dan operasi SAR khusus adalah:",
+                "opts": [
+                        "Pusdokkes",
+                        "Korbrimob Polri",
+                        "Ditbinmas",
+                        "Satlantas",
+                        "Ditpolairud"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Korbrimob Polri)</b><br><b>Fungsi Operasional Polri:</b> Korps Brigade Mobil (Korbrimob) merupakan satuan elite Polri untuk penanggulangan ancaman keamanan berkadar tinggi."
+        },
+        {
+                "id": "Q097",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sulit",
+                "q": "Dalam hukum acara pidana (KUHAP), masa penangkapan oleh penyidik Polri terhadap seseorang yang diduga keras melakukan tindak pidana berdasarkan bukti permulaan yang cukup berlaku paling lama:",
+                "opts": [
+                        "1 × 12 jam",
+                        "3 × 24 jam",
+                        "7 × 24 jam",
+                        "20 hari",
+                        "1 × 24 jam"
+                ],
+                "ans": 4,
+                "exp": "<b>Jawaban Benar: E (1 × 24 jam)</b><br><b>Pasal 19 ayat (1) KUHAP:</b> Penangkapan dilakukan untuk paling lama satu hari (1 × 24 jam), kecuali dalam tindak pidana khusus tertentu seperti terorisme atau narkotika yang diatur lex specialis."
+        },
+        {
+                "id": "Q098",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sedang",
+                "q": "Fungsi kepolisian yang mengedepankan upaya pembinaan masyarakat, kemitraan, dan pemberdayaan potensi masyarakat guna mewujudkan kesadaran hukum dan ketertiban lingkungan dijalankan oleh:",
+                "opts": [
+                        "Densus 88",
+                        "Binmas",
+                        "Propam",
+                        "Reskrim",
+                        "Brimob"
+                ],
+                "ans": 1,
+                "exp": "<b>Jawaban Benar: B (Binmas)</b><br><b>Fungsi Preemtif Polri:</b> Pembinaan Masyarakat (Binmas) bertugas melaksanakan pembinaan masyarakat dan pemolisian masyarakat (Polmas)."
+        },
+        {
+                "id": "Q099",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sulit",
+                "q": "Divisi di lingkungan Mabes Polri yang bertugas membina dan menyelenggarakan fungsi pertanggungjawaban profesi serta pengamanan internal (penegakan disiplin dan kode etik anggota Polri) adalah:",
+                "opts": [
+                        "Divpropam Polri",
+                        "Divkum Polri",
+                        "Divhubinter Polri",
+                        "Divhumas Polri",
+                        "Div TIK Polri"
+                ],
+                "ans": 0,
+                "exp": "<b>Jawaban Benar: A (Divpropam Polri)</b><br><b>Pengawasan Internal Polri:</b> Divisi Profesi dan Pengamanan (Divpropam) menangani penegakan disiplin, kode etik profesi, dan pengamanan internal anggota Polri."
+        },
+        {
+                "id": "Q100",
+                "cat": "Pengetahuan POLRI",
+                "diff": "Sedang",
+                "q": "Dalam lambang Polri 'Rastra Sewakottama', terdapat gambar tiga bintang di atas perisai yang melambangkan:",
+                "opts": [
+                        "Tiga Matra Pertahanan",
+                        "Tiga Pilar Kamtibmas",
+                        "Tri Brata",
+                        "Catur Prasetya",
+                        "Tri Dharma"
+                ],
+                "ans": 2,
+                "exp": "<b>Jawaban Benar: C (Tri Brata)</b><br><b>Filosofi Lambang Polri:</b> Tiga bintang bersudut lima di atas perisai melambangkan Tri Brata sebagai pedoman hidup setiap insan Bhayangkara."
+        }
+];
+
+    let currentKIndex = 0;
+    let userAnswers = {};
+
+    function showSection(secId) {
+        document.getElementById("sec-start").style.display = "none";
+        document.getElementById("sec-kecerdasan").style.display = "none";
+        document.getElementById("sec-result").style.display = "none";
+        document.getElementById("sec-review").style.display = "none";
+
+        if (secId === "start") document.getElementById("sec-start").style.display = "block";
+        if (secId === "kecerdasan") document.getElementById("sec-kecerdasan").style.display = "block";
+        if (secId === "result") document.getElementById("sec-result").style.display = "block";
+        if (secId === "review") document.getElementById("sec-review").style.display = "block";
+
+        currentSection = secId;
+    }
+
+    function startFullSimulation() {
+        let nameInput = document.getElementById("inputNama").value.trim();
+        if (!nameInput) {
+            alert("Harap masukkan nama lengkap peserta terlebih dahulu!");
+            return;
+        }
+
+        initSessionOnStart(nameInput);
+        userAnswers = {};
+        currentKIndex = 0;
+
+        showSection("kecerdasan");
+        renderKecerdasanQuestion();
+        renderKecerdasanNav();
+        startTimer();
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            timerLeft--;
+            let m = Math.floor(timerLeft / 60);
+            let s = timerLeft % 60;
+            document.getElementById("timer").innerText = 
+                String(m).padStart(2, '0') + ":" + String(s).padStart(2, '0');
+
+            if (timerLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Waktu ujian telah habis!");
+                finishSimulation();
+            }
+        }, 1000);
+    }
+
+    function renderKecerdasanQuestion() {
+        let qData = rawKecerdasan[currentKIndex];
+        document.getElementById("k-q-no").innerText = "Soal " + (currentKIndex + 1) + " dari " + rawKecerdasan.length;
+        document.getElementById("k-q-cat").innerText = qData.cat + " (" + qData.diff + ")";
+        document.getElementById("k-q-text").innerHTML = qData.q;
+
+        let optContainer = document.getElementById("k-options");
+        optContainer.innerHTML = "";
+
+        if (qData.isSvgOpt && qData.svgOpts) {
+            let grid = document.createElement("div");
+            grid.className = "svg-opt-grid";
+
+            qData.svgOpts.forEach((svgHtml, idx) => {
+                let card = document.createElement("div");
+                card.className = "svg-opt-card";
+                if (userAnswers[currentKIndex] === idx) card.classList.add("selected");
+
+                card.innerHTML = "<div style='font-weight:bold; margin-bottom:4px;'>" + String.fromCharCode(65 + idx) + "</div>" + svgHtml;
+                card.onclick = () => selectKecerdasanAnswer(idx);
+                grid.appendChild(card);
+            });
+            optContainer.appendChild(grid);
+        } else {
+            qData.opts.forEach((optText, idx) => {
+                let optDiv = document.createElement("div");
+                optDiv.className = "opt";
+                if (userAnswers[currentKIndex] === idx) optDiv.classList.add("selected");
+
+                optDiv.innerHTML = "<strong style='min-width:20px;'>" + String.fromCharCode(65 + idx) + ".</strong> <span>" + optText + "</span>";
+                optDiv.onclick = () => selectKecerdasanAnswer(idx);
+                optContainer.appendChild(optDiv);
+            });
+        }
+
+        renderKecerdasanNav();
+    }
+
+    function renderKecerdasanNav() {
+        let navContainer = document.getElementById("k-navGrid");
+        navContainer.innerHTML = "";
+
+        rawKecerdasan.forEach((item, idx) => {
+            let navBtn = document.createElement("div");
+            navBtn.className = "nav-item";
+            if (userAnswers[idx] !== undefined) navBtn.classList.add("filled");
+            if (idx === currentKIndex) navBtn.classList.add("active");
+
+            navBtn.innerText = idx + 1;
+            navBtn.onclick = () => {
+                currentKIndex = idx;
+                renderKecerdasanQuestion();
+            };
+            navContainer.appendChild(navBtn);
+        });
+    }
+
+    function selectKecerdasanAnswer(ansIdx) {
+        userAnswers[currentKIndex] = ansIdx;
+        renderKecerdasanQuestion();
+
+        // AutoNext Logic (Aktif & Berjalan Otomatis)
+        setTimeout(() => {
+            if (currentKIndex < rawKecerdasan.length - 1) {
+                currentKIndex++;
+                renderKecerdasanQuestion();
+            }
+        }, 300);
+    }
+
+    function prevQ_Kecerdasan() {
+        if (currentKIndex > 0) {
+            currentKIndex--;
+            renderKecerdasanQuestion();
+        }
+    }
+
+    function nextQ_Kecerdasan() {
+        if (currentKIndex < rawKecerdasan.length - 1) {
+            currentKIndex++;
+            renderKecerdasanQuestion();
+        }
+    }
+
+    function confirmFinishKecerdasan() {
+        let answeredCount = Object.keys(userAnswers).length;
+        if (confirm("Anda baru menjawab " + answeredCount + " dari 100 soal. Yakin ingin mengakhiri tes sekarang?")) {
+            finishSimulation();
+        }
+    }
+
+    function finishSimulation() {
+        clearInterval(timerInterval);
+
+        let correctCount = 0;
+        let subtestStats = {};
+
+        rawKecerdasan.forEach((q, idx) => {
+            if (!subtestStats[q.cat]) {
+                subtestStats[q.cat] = { total: 0, benar: 0 };
+            }
+            subtestStats[q.cat].total++;
+
+            if (userAnswers[idx] === q.ans) {
+                correctCount++;
+                subtestStats[q.cat].benar++;
+            }
+        });
+
+        let finalScore = Math.round((correctCount / rawKecerdasan.length) * 100);
+
+        simulationResult.kecerdasan.userAns = userAnswers;
+        simulationResult.kecerdasan.benar = correctCount;
+        simulationResult.kecerdasan.skor = finalScore;
+
+        document.getElementById("resNamaPeserta").innerText = "NAMA PESERTA: " + pName.toUpperCase();
+        document.getElementById("resValKecerdasan").innerText = finalScore;
+        document.getElementById("resDetailKecerdasan").innerText = "Jawaban Benar: " + correctCount + " / 100 Soal";
+
+        // Tabel Subtes
+        let subTableHtml = "<table class='subtest-table'><thead><tr><th>No</th><th>Kategori Subtes</th><th>Jumlah Soal</th><th>Benar</th><th>Nilai Kategori</th></tr></thead><tbody>";
+        let subIdx = 1;
+        for (let cat in subtestStats) {
+            let catTotal = subtestStats[cat].total;
+            let catBenar = subtestStats[cat].benar;
+            let catScore = Math.round((catBenar / catTotal) * 100);
+            subTableHtml += `<tr>
+                <td>${subIdx++}</td>
+                <td>${cat}</td>
+                <td>${catTotal}</td>
+                <td><strong style="color:#27ae60;">${catBenar}</strong></td>
+                <td><strong>${catScore}</strong></td>
+            </tr>`;
+        }
+        subTableHtml += "</tbody></table>";
+        document.getElementById("resSubtestTable").innerHTML = subTableHtml;
+
+        showSection("result");
+        sendToGoogleAppsScript(finalScore, correctCount, subtestStats);
+    }
+
+    function sendToGoogleAppsScript(score, totalCorrect, subtestStats) {
+        if (isResultSubmitted) return;
+        isResultSubmitted = true;
+
+        let durationSeconds = 5400 - timerLeft;
+        let durationMin = Math.floor(durationSeconds / 60);
+        let durationSec = durationSeconds % 60;
+        let durasiFormatted = durationMin + " menit " + durationSec + " detik";
+
+        let now = new Date();
+        let timestampStr = now.getFullYear() + "-" + 
+            String(now.getMonth() + 1).padStart(2, '0') + "-" + 
+            String(now.getDate()).padStart(2, '0') + " " + formatTimeObj(now);
+
+        let subtestScores = {};
+        if (subtestStats) {
+            for (let cat in subtestStats) {
+                let catScore = Math.round((subtestStats[cat].benar / subtestStats[cat].total) * 100);
+                subtestScores[cat] = catScore;
+            }
+        }
+
+        let payload = {
+            sessionId: currentSessionId,
+            SessionId: currentSessionId,
+            namaSiswa: pName,
+            NamaSiswa: pName,
+            program: "SELEKSI POLRI",
+            Program: "SELEKSI POLRI",
+            namaTryout: "CAT KECERDASAN POLRI (100 SOAL SERI 5)",
+            NamaTryout: "CAT KECERDASAN POLRI (100 SOAL SERI 5)",
+            startTimeStr: sessionStartTimeStr,
+            waktuPengerjaan: timestampStr,
+            durasi: durasiFormatted,
+            skorAkhir: score,
+            totalBenar: totalCorrect,
+            totalSoal: 100,
+            subtes: subtestScores
+        };
+
+        fetch(APP_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+        })
+        .then(() => console.log("Data hasil tryout Seri 5 berhasil dikirim ke Google Apps Script."))
+        .catch(err => {
+            console.error("Gagal mengirim via POST, menggunakan fallback GET:", err);
+            let searchParams = new URLSearchParams();
+            for (let key in payload) {
+                if (typeof payload[key] === 'object') {
+                    searchParams.append(key, JSON.stringify(payload[key]));
+                } else {
+                    searchParams.append(key, payload[key]);
+                }
+            }
+            fetch(APP_SCRIPT_URL + "?" + searchParams.toString(), { method: "GET", mode: "no-cors" });
+        });
+    }
+
+    function showReviewSection() {
+        document.getElementById("reviewNamaPeserta").innerText = "PESERTA: " + pName.toUpperCase();
+        let container = document.getElementById("reviewContainerKecerdasan");
+        container.innerHTML = "";
+
+        rawKecerdasan.forEach((q, idx) => {
+            let uAns = userAnswers[idx];
+            let isCorrect = uAns === q.ans;
+
+            let itemDiv = document.createElement("div");
+            itemDiv.className = "review-item " + (isCorrect ? "correct" : "incorrect");
+
+            let uAnsText = uAns !== undefined ? String.fromCharCode(65 + uAns) : "Tidak Dijawab";
+            let cAnsText = String.fromCharCode(65 + q.ans);
+
+            itemDiv.innerHTML = `
+                <div style="font-weight:bold; color:var(--navy); margin-bottom:5px;">Soal ${idx + 1} — ${q.cat}</div>
+                <div style="font-size:14px; margin-bottom:10px;">${q.q}</div>
+                <div style="font-size:13px; margin-bottom:5px;">Jawaban Anda: <strong style="color:${isCorrect ? '#27ae60' : '#c0392b'}">${uAnsText}</strong> | Kunci: <strong>${cAnsText}</strong></div>
+                <div class="pembahasan-box">${q.exp}</div>
+            `;
+            container.appendChild(itemDiv);
+        });
+
+        showSection("review");
+    }
+
+    function downloadPembahasanPDF() {
+        const element = document.getElementById("reviewCaptureArea");
+
+        html2canvas(element, { scale: 2 }).then(canvas => {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const imgData = canvas.toDataURL('image/png');
+            const imgWidth = 210 - 20;
+            const pageHeight = 295;
+            const imgHeight = canvas.height * imgWidth / canvas.width;
+            let heightLeft = imgHeight;
+            let position = 10;
+
+            pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+
+            while (heightLeft >= 0) {
+                position = heightLeft - imgHeight + 10;
+                pdf.addPage();
+                pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+            }
+            pdf.save(`Pembahasan_CAT_Kecerdasan_Seri5_${pName.replace(/\s+/g, '_')}.pdf`);
+        });
+    }
+</script>
+</body>
+</html>
