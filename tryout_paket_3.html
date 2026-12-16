@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="id" oncontextmenu="return false" onselectstart="return false">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>CAT PSIKOTES TERPADU - PAKET 3 (KECERDASAN + TKP + KECERMATAN GBR 2 SILUET)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #0b2340;
+            --gold: #d4a017;
+            --gray: #f1f5f9;
+            --bg-soft: #e2e8f0;
+            --danger: #c0392b;
+            --btn-shadow: #cbd5e1;
+        }
+        * { box-sizing: border-box; }
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', 'Inter', sans-serif;
+            background-color: var(--bg-soft);
+            color: #071130;
+            margin: 0;
+            padding: 0;
+        }
+        input, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+        .svg-container svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .opt-card {
+            transition: all 0.14s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .opt-card:hover {
+            border-color: var(--navy);
+            background-color: #f8fafc;
+        }
+        .opt-card.selected {
+            border-color: var(--navy);
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 2px var(--navy);
+        }
+
+        /* Gaya persis gambar_2.html untuk Tes Kecermatan Siluet Hitam-Putih */
+        .acuan-table {
+            border-collapse: collapse;
+            margin: 0 auto 5px auto;
+            table-layout: fixed;
+            width: 100%;
+            max-width: 500px;
+        }
+        .acuan-table td {
+            border: 2px solid var(--navy);
+            height: 75px;
+            text-align: center;
+            background: #fff;
+            vertical-align: middle;
+            padding: 4px;
+            font-size: 42px;
+            line-height: 1;
+        }
+        .acuan-table td span,
+        .soal-box span {
+            display: inline-block;
+            filter: grayscale(100%) brightness(0);
+            -webkit-filter: grayscale(100%) brightness(0);
+        }
+        .acuan-table td.label {
+            background: var(--navy);
+            color: #fff;
+            font-size: 18px;
+            height: 30px;
+            font-weight: bold;
+            font-family: 'Inter', sans-serif;
+        }
+        .soal-box {
+            padding: 12px;
+            background: var(--gray);
+            border-radius: 15px;
+            min-height: 80px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            box-sizing: border-box;
+            font-size: 42px;
+            line-height: 1;
+        }
+        .pilihan-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 10px auto;
+        }
+        .pilihan-btn {
+            background: #fff;
+            border: 2px solid var(--navy);
+            padding: 15px 0;
+            font-size: 22px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--btn-shadow);
+            font-family: 'Inter', sans-serif;
+            color: var(--navy);
+            transition: transform 0.06s ease, background-color 0.12s ease;
+        }
+        .pilihan-btn:hover {
+            background: #eff6ff;
+        }
+        .pilihan-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        @keyframes pulse-warn {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .timer-warn {
+            animation: pulse-warn 1s infinite;
+            color: #ef4444 !important;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER UTAMA -->
+    <header style="background-color:#0b2340; border-bottom:4px solid #d4a017;" class="text-white sticky top-0 z-40 shadow-md no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span style="background-color:#d4a017; color:#0b2340;" class="text-[11px] font-black px-2.5 py-0.5 rounded">
+                        PAKET 3 • PRC
+                    </span>
+                    <h1 class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight font-['Inter']">
+                        CAT PSIKOTES TERPADU - PAKET 3 (KECERDASAN + TKP + KECERMATAN GBR 2)
+                    </h1>
+                </div>
+                <p style="color:#d4a017;" class="text-[11px] font-semibold mt-0.5 font-['Inter']">
+                    Persona Research &amp; Consulting • Kecerdasan &amp; Pengetahuan Umum (50) • TKP 4 Kategori (50) • Kecermatan Siluet A–E (10 Kolom)
+                </p>
+            </div>
+            <div class="flex items-center gap-2.5 font-['Inter']">
+                <span id="headerSubtestBadge" class="hidden bg-slate-800 border border-slate-600 text-xs font-bold px-3 py-1.5 rounded-full text-slate-100">
+                    SIAP
+                </span>
+                <div id="globalTimerBox" style="border-color: rgba(212,160,23,0.45); color:#d4a017;" class="bg-slate-950 border px-3.5 py-1.5 rounded-lg font-mono text-base sm:text-lg font-extrabold">
+                    SIAP
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- OVERLAY HITUNG MUNDUR 3 DETIK PER KOLOM KECERMATAN -->
+    <div id="prepOverlay" style="background: rgba(255,255,255,0.98);" class="fixed inset-0 hidden flex-col items-center justify-center z-50 p-4 text-center font-['Inter']">
+        <div class="text-base sm:text-lg font-semibold text-slate-500 mb-2">
+            FOKUS PADA BENTUK SILUET HITAM...
+        </div>
+        <div id="prepKolomBadge" class="text-xs font-extrabold bg-slate-100 text-slate-800 px-3.5 py-1 rounded-full mb-3">
+            KOLOM 1 / 10
+        </div>
+        <div id="countdownText" style="color:#0b2340; font-size:120px;" class="font-bold leading-none">3</div>
+    </div>
+
+    <!-- MODAL KONFIRMASI KUSTOM (TANPA ALERT / CONFIRM) -->
+    <div id="customModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4 font-['Inter']">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-black text-lg">!</div>
+                <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Konfirmasi</h3>
+            </div>
+            <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+            <div class="flex justify-end gap-2.5">
+                <button id="modalCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    Batal
+                </button>
+                <button id="modalConfirmBtn" type="button" style="background-color:#0b2340;" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white hover:opacity-95 transition">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-5 py-6">
+
+        <!-- =============================================================== -->
+        <!-- 1. HALAMAN LOGIN RINGKAS (TANPA ASAL SEKOLAH / NO PESERTA / URL)-->
+        <!-- =============================================================== -->
+        <section id="secLogin" class="max-w-xl mx-auto font-['Inter']">
+            <div style="border-top: 6px solid #0b2340;" class="bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <span style="background-color:#fef3c7; color:#0b2340; border-color:#d4a017;" class="inline-block border text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+                        PERSONA RESEARCH &amp; CONSULTING • PAKET 3
+                    </span>
+                    <h2 style="color:#0b2340;" class="text-xl sm:text-2xl font-black">
+                        CAT PSIKOTES TERPADU - PAKET 3
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Tes Kecerdasan &amp; Pengetahuan Umum (50 Soal) • Tes Kepribadian TKP (50 Soal) • Tes Kecermatan Gambar 2 Siluet Hitam-Putih (10 Kolom)
+                    </p>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label for="username" class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">
+                            Nama Lengkap Siswa *
+                        </label>
+                        <input type="text" id="username" placeholder="Nama Lengkap Siswa..." autocomplete="off"
+                               class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none text-sm sm:text-base font-semibold text-center" />
+                    </div>
+
+                    <div>
+                        <label for="kategoriSoal" class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">
+                            Pilihan Set Tes Kecermatan Gambar 2
+                        </label>
+                        <select id="kategoriSoal"
+                                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none text-sm font-semibold bg-white text-center">
+                            <option value="set_1">SET 1: Variasi Multikategori A</option>
+                            <option value="set_2">SET 2: Variasi Multikategori B</option>
+                            <option value="set_3">SET 3: Variasi Multikategori C</option>
+                            <option value="set_4">SET 4: Variasi Multikategori D</option>
+                            <option value="set_5">SET 5: Variasi Multikategori E</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="loginErrorMsg" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold text-center"></div>
+
+                <button type="button" id="btnLogin" onclick="startSimulation()" style="background-color:#0b2340;"
+                        class="w-full py-4 rounded-xl hover:opacity-95 text-white font-black text-base shadow-lg transition tracking-wide">
+                    MULAI SIMULASI →
+                </button>
+
+                <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-600">
+                    <div class="bg-slate-50 p-2 rounded-lg">
+                        <strong class="block text-slate-900">Subtes 1 (35m)</strong>
+                        Kecerdasan + PU (50)
+                    </div>
+                    <div class="bg-slate-50 p-2 rounded-lg">
+                        <strong class="block text-slate-900">Subtes 2 (30m)</strong>
+                        Kepribadian TKP (50)
+                    </div>
+                    <div class="bg-slate-50 p-2 rounded-lg">
+                        <strong class="block text-slate-900">Subtes 3 (10×60s)</strong>
+                        Kecermatan GBR 2
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 2. BAR STATUS PESERTA & TAHAP SUBTES                            -->
+        <!-- =============================================================== -->
+        <div id="examProgressBar" class="hidden mb-4 bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print font-['Inter']">
+            <div class="flex items-center gap-2 flex-wrap text-xs font-extrabold">
+                <span id="stepPill_1" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600">1. Kecerdasan &amp; PU (50)</span>
+                <span id="stepPill_2" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600">2. Kepribadian TKP (50)</span>
+                <span id="stepPill_3" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600">3. Kecermatan GBR 2</span>
+            </div>
+            <div class="text-xs font-bold text-slate-600">
+                Siswa: <span id="activeParticipantName" style="color:#0b2340;" class="font-black">-</span>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- 3. SUBTES 1 (KECERDASAN + PU) & SUBTES 2 (TKP)                  -->
+        <!-- =============================================================== -->
+        <section id="secCatExam" class="hidden font-['Inter']">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="qBadgeNumber" style="color:#0b2340;" class="text-sm font-black">Soal 1 / 50</span>
+                            <span id="qBadgeSubtes" style="background-color:#0b2340;" class="text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md">KECERDASAN</span>
+                            <span id="qBadgeTopic" class="bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold px-2.5 py-1 rounded-md">Verbal</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                            Auto-Save Aktif
+                        </span>
+                    </div>
+
+                    <div id="qPromptText" class="text-sm sm:text-base text-slate-900 leading-relaxed font-medium mb-4 whitespace-pre-line"></div>
+
+                    <div id="qStimulusSvgBox" class="hidden mb-5 p-4 bg-slate-50 border-2 border-slate-200 rounded-xl svg-container"></div>
+
+                    <div id="qOptionsContainer" class="space-y-2.5"></div>
+
+                    <div class="mt-7 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <button id="btnPrevQ" type="button" onclick="prevCatQuestion()"
+                                class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 text-slate-800 text-xs sm:text-sm font-bold transition">
+                            ← Sebelumnya
+                        </button>
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <button id="btnNextQ" type="button" onclick="nextCatQuestion()" style="background-color:#0b2340;"
+                                    class="px-5 py-2.5 rounded-xl hover:opacity-95 text-white text-xs sm:text-sm font-bold transition">
+                                Berikutnya →
+                            </button>
+                            <button id="btnProceedNextSubtest" type="button" onclick="confirmFinishCurrentCatSubtest()"
+                                    class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold transition">
+                                Lanjut ke Tes Kepribadian (TKP) →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Navigasi Nomor Soal -->
+                <aside class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200 p-5 sticky top-20">
+                    <div class="text-center text-xs font-black text-slate-800 uppercase tracking-wider mb-3">
+                        Navigasi Nomor Soal (1–50)
+                    </div>
+
+                    <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2.5 rounded-xl mb-3">
+                        <span class="text-xs font-bold text-slate-800">Auto-Next Saat Memilih</span>
+                        <input type="checkbox" id="chkAutoNext" checked class="w-4 h-4 accent-slate-900 cursor-pointer" />
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-2.5 rounded-xl border border-slate-200 mb-3 text-xs">
+                        <div>Dijawab: <strong id="countAnswered" class="text-emerald-600">0</strong></div>
+                        <div>Kosong: <strong id="countEmpty" class="text-rose-600">50</strong></div>
+                        <div>Total: <strong id="countTotal">50</strong></div>
+                    </div>
+
+                    <div id="catNavGrid" class="grid grid-cols-10 gap-1.5 mb-4 max-h-64 overflow-y-auto p-1"></div>
+
+                    <button id="asideProceedBtn" type="button" onclick="confirmFinishCurrentCatSubtest()"
+                            class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wide shadow transition">
+                        Lanjut ke Tes Kepribadian (TKP) →
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 4. SUBTES 3: TES KECERMATAN GAMBAR 2 SILUET HITAM-PUTIH (A - E) -->
+        <!--    PERSIS SEPERTI gambar_2.html                                  -->
+        <!-- =============================================================== -->
+        <section id="secKecermatan" class="hidden max-w-4xl mx-auto">
+            <div style="border-top: 6px solid #0b2340;" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 sm:p-6 min-h-[75vh] flex flex-col">
+                <div class="text-center mb-2 font-['Inter']">
+                    <h2 style="color:#0b2340;" class="text-base sm:text-xl font-extrabold m-0">
+                        TRYOUT TES KECERMATAN GAMBAR SILUET HITAM PUTIH
+                    </h2>
+                    <p class="text-xs text-slate-500 font-semibold mt-1">
+                        Persona Research &amp; Consulting • Pilih huruf <strong>A, B, C, D, atau E</strong> dari simbol siluet yang hilang
+                    </p>
+                </div>
+
+                <!-- Top Row: Kolom Info, Timer 00:60, dan Tombol Selesai / Akhiri Tes -->
+                <div id="topRow" style="background-color:#f1f5f9;" class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 rounded-xl mb-4 font-['Inter']">
+                    <div id="kolomInfo" style="color:#0b2340;" class="font-extrabold text-sm sm:text-base">
+                        KOLOM: 1 / 10
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div id="timer" style="color:#c0392b;" class="font-mono text-2xl font-extrabold">00:60</div>
+                        <button type="button" onclick="confirmFinishKecermatanEarly()"
+                                class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase tracking-wide shadow transition">
+                            ⏹ Selesai / Akhiri Tes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Soal Kecermatan (Acuan A-E, 4 Simbol Tersisa, 5 Tombol Huruf A-E) -->
+                <div id="testArea" class="flex flex-col items-center justify-center flex-grow gap-3">
+                    <table class="acuan-table">
+                        <tr id="rowSimbol"></tr>
+                        <tr id="rowLabel"></tr>
+                    </table>
+
+                    <div class="soal-box" id="soalCont"></div>
+
+                    <div id="pilihan" class="pilihan-grid"></div>
+
+                    <div class="text-center text-[11px] text-slate-500 font-['Inter'] mt-1">
+                        Klik tombol huruf <strong>A, B, C, D, E</strong> atau tekan tombol keyboard <strong>A / B / C / D / E</strong>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 5. HALAMAN REKAP NILAI LENGKAP & PENGIRIMAN GOOGLE SHEETS       -->
+        <!-- =============================================================== -->
+        <section id="secResult" class="hidden font-['Inter']">
+            <div id="captureArea" style="border-top: 6px solid #0b2340;" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 sm:p-8">
+                <div class="text-center border-b-2 border-slate-200 pb-4 mb-5">
+                    <span style="background-color:#fef3c7; color:#0b2340; border-color:#d4a017;" class="inline-block border text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+                        PERSONA RESEARCH &amp; CONSULTING • PAKET 3
+                    </span>
+                    <h2 style="color:#0b2340;" class="text-xl sm:text-2xl font-black">LAPORAN HASIL AKHIR PSIKOTES TERPADU</h2>
+                    <p id="resName" style="color:#0b2340;" class="text-lg sm:text-2xl font-black mt-2 uppercase tracking-wide">-</p>
+                    <p id="resMetaInfo" class="text-xs text-slate-500 mt-1">-</p>
+                </div>
+
+                <!-- Ringkasan 3 Subtes -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="text-xs font-extrabold text-slate-600 uppercase">1. Tes Kecerdasan + PU (50 Soal)</div>
+                        <div class="flex items-baseline justify-between my-2">
+                            <span id="resKecerdasanSkor" style="color:#0b2340;" class="text-3xl font-black">0.0</span>
+                            <span class="text-xs font-bold text-slate-500">Skala 100</span>
+                        </div>
+                        <div id="resKecerdasanSub" class="text-xs text-slate-600 font-semibold">Benar: 0 / 50</div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="text-xs font-extrabold text-slate-600 uppercase">2. Kepribadian / TKP (50 Soal)</div>
+                        <div class="flex items-baseline justify-between my-2">
+                            <span id="resTkpSkor" style="color:#0b2340;" class="text-3xl font-black">0.0</span>
+                            <span class="text-xs font-bold text-slate-500">Skala 100</span>
+                        </div>
+                        <div id="resTkpSub" class="text-xs text-slate-600 font-semibold">Poin: 0 / 250</div>
+                    </div>
+
+                    <div style="background-color:#0b2340; border-bottom:4px solid #d4a017;" class="text-white rounded-xl p-5">
+                        <div style="color:#d4a017;" class="text-xs font-extrabold uppercase">3. Kecermatan GBR 2 (Kontribusi 40%)</div>
+                        <div class="flex items-baseline justify-between my-2">
+                            <span id="resKecKontribusi" style="color:#d4a017;" class="text-3xl font-black">0.00</span>
+                            <span class="text-xs font-bold text-slate-300">/ 40.00</span>
+                        </div>
+                        <div id="resKecWsSub" class="text-xs text-slate-200 font-semibold">WS Gabungan: 0.00</div>
+                    </div>
+                </div>
+
+                <!-- Rincian Sub-bidang Tes Kecerdasan (Verbal, Pengetahuan Umum, Numerik, Spasial/Figural) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+                    <h3 style="color:#0b2340;" class="text-sm font-black uppercase mb-3">
+                        Rincian Per Sub-Bidang Tes Kecerdasan (50 Soal)
+                    </h3>
+                    <div id="kecerdasanDomainGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+                <!-- Rincian 4 Kategori TKP -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+                    <h3 style="color:#0b2340;" class="text-sm font-black uppercase mb-3">
+                        Profil 4 Kategori Tes Kepribadian (TKP)
+                    </h3>
+                    <div id="tkpCategoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                </div>
+
+                <!-- Analitik Kecermatan PANKER, JANKER, TIANKER -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+                    <h3 style="color:#0b2340;" class="text-sm font-black uppercase mb-3">
+                        Analitik Kecermatan (PANKER • JANKER • TIANKER • WS Gabungan • Kontribusi 40%)
+                    </h3>
+                    <div id="summaryBox" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4"></div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                        <strong style="color:#0b2340;">ANALISA HASIL / INTERPRETASI:</strong>
+                        <div id="kesimpulanNarasi" class="mt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Tabel Rekap 10 Kolom & Grafik Chart.js -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-4">
+                    <div class="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 overflow-x-auto">
+                        <h3 style="color:#0b2340;" class="text-xs font-black uppercase mb-2.5">Rekapitulasi Per Kolom (1–10)</h3>
+                        <table class="w-full text-xs border-collapse bg-white">
+                            <thead>
+                                <tr style="background-color:#0b2340;" class="text-white">
+                                    <th class="p-2 border border-slate-400">Kolom</th>
+                                    <th class="p-2 border border-slate-400">Terjawab</th>
+                                    <th class="p-2 border border-slate-400">Benar</th>
+                                    <th class="p-2 border border-slate-400">Salah</th>
+                                    <th class="p-2 border border-slate-400">+/-</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyHasil"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col">
+                        <h3 style="color:#0b2340;" class="text-xs font-black uppercase mb-2.5">Grafik Konsistensi Jawaban Benar</h3>
+                        <div class="relative flex-grow min-h-[210px] bg-white p-3 rounded-xl border border-slate-200">
+                            <canvas id="chartPauli"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Pengiriman Google Sheets -->
+                <div id="saveStatus" class="text-center text-xs font-extrabold py-2"></div>
+
+                <!-- Tombol Aksi & Ekspor -->
+                <div id="reportActionButtons" class="mt-5 pt-4 border-t border-slate-200 space-y-3 no-print">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button id="btnDownload" type="button" onclick="downloadFullPDF()"
+                                class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow transition">
+                            📥 DOWNLOAD HASIL (PDF)
+                        </button>
+                        <button type="button" onclick="backToMenu()" style="background-color:#0b2340;"
+                                class="py-3.5 px-4 rounded-xl hover:opacity-95 text-white text-sm font-extrabold shadow transition">
+                            🔄 PILIH SET LAIN (TANPA LOGIN ULANG)
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="downloadJsonReport()"
+                                    class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                                ⬇️ Unduh JSON
+                            </button>
+                            <button type="button" onclick="downloadCsvReport()"
+                                    class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                                ⬇️ Unduh CSV
+                            </button>
+                            <button type="button" onclick="copyTextSummary()" style="background-color:#d4a017; color:#0b2340;"
+                                    class="px-3.5 py-2 rounded-lg hover:opacity-95 text-xs font-extrabold">
+                                📋 Salin Ringkasan
+                            </button>
+                            <button type="button" onclick="retrySendToGoogleSheets()"
+                                    class="px-3.5 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold">
+                                ↻ Kirim Ulang Sheet
+                            </button>
+                        </div>
+                        <span id="exportToast" class="text-xs font-bold text-emerald-700"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-xs text-slate-600 py-4 border-t border-slate-300 bg-white mt-auto no-print font-['Inter']">
+        &copy; Persona Research &amp; Consulting | WhatsApp:
+        <a href="https://wa.me/6287742515786" target="_blank" rel="noopener noreferrer" class="text-emerald-600 font-bold hover:underline">
+            0877 4251 5786
+        </a>
+    </footer>
+
+<script>
+// ============================================================================
+// KONSTANTA ENDPOINT & STORAGE
+// ============================================================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec";
+const STORAGE_STATE_KEY = "CAT_PSIKOTES_PAKET3_V2_PRC_STATE";
+const STORAGE_FALLBACK_KEY = "CAT_PSIKOTES_PAKET3_V2_PRC_FALLBACK";
+
+// ============================================================================
+// HELPER SVG UNTUK SOAL SPASIAL & FIGURAL (STIMULUS + OPSI A-E)
+// ============================================================================
+function wrapOptionSvg(inner) {
+    return `<svg viewBox="0 0 150 130" width="150" height="130" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="146" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        ${inner}
+    </svg>`;
+}
+
+function renderIsometricCube(topEl, leftEl, rightEl) {
+    return `
+        <polygon points="75,16 124,41 75,66 26,41" fill="#f8fafc" stroke="#0b2340" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="26,41 75,66 75,114 26,89" fill="#e2e8f0" stroke="#0b2340" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="75,66 124,41 124,89 75,114" fill="#cbd5e1" stroke="#0b2340" stroke-width="2.4" stroke-linejoin="round"/>
+        <g transform="translate(75,41)">${topEl}</g>
+        <g transform="translate(50.5,77.5)">${leftEl}</g>
+        <g transform="translate(99.5,77.5)">${rightEl}</g>
+    `;
+}
+
+// ============================================================================
+// SUBTES 1: 50 SOAL TES KECERDASAN + PENGETAHUAN UMUM
+// 1-12: Verbal | 13-22: Pengetahuan Umum | 23-36: Numerik & Deret | 37-50: Spasial & Figural SVG
+// ============================================================================
+const KECERDASAN_BANK = [
+    // --- NOMOR 1 - 12: VERBAL ---
+    { id: "P3-01", domain: "Verbal", topic: "Verbal — Sinonim", prompt: "Sinonim yang paling tepat untuk kata KREDIBEL adalah...", options: ["Meragukan", "Dapat dipercaya", "Berlebihan", "Tersembunyi", "Sementara"], answer: "B" },
+    { id: "P3-02", domain: "Verbal", topic: "Verbal — Sinonim", prompt: "Kata yang memiliki arti paling dekat dengan AKSELERASI adalah...", options: ["Perlambatan", "Percepatan", "Penghentian", "Penundaan", "Keseimbangan"], answer: "B" },
+    { id: "P3-03", domain: "Verbal", topic: "Verbal — Sinonim", prompt: "Makna kata SINKRONISASI dalam koordinasi kerja adalah...", options: ["Penyelarasan", "Pemisahan", "Pertentangan", "Pengabaian", "Penolakan"], answer: "A" },
+    { id: "P3-04", domain: "Verbal", topic: "Verbal — Antonim", prompt: "Lawan kata (antonim) dari kata SPORADIS adalah...", options: ["Jarang", "Teratur dan sering", "Acak", "Terpisah", "Tersebar"], answer: "B" },
+    { id: "P3-05", domain: "Verbal", topic: "Verbal — Antonim", prompt: "Antonim yang paling tepat untuk kata MANDIRI adalah...", options: ["Otonom", "Bergantung", "Tangguh", "Swadaya", "Bebas"], answer: "B" },
+    { id: "P3-06", domain: "Verbal", topic: "Verbal — Antonim", prompt: "Lawan kata dari KONKRET adalah...", options: ["Nyata", "Abstrak", "Padat", "Tegas", "Jelas"], answer: "B" },
+    { id: "P3-07", domain: "Verbal", topic: "Verbal — Analogi", prompt: "TELESKOP : BINTANG = MIKROSKOP : ...", options: ["Planet", "Bakteri", "Gunung", "Awan", "Lautan"], answer: "B" },
+    { id: "P3-08", domain: "Verbal", topic: "Verbal — Analogi", prompt: "HAKIM : PALU = NAHKODA : ...", options: ["Jangkar", "Kemudi", "Pelabuhan", "Ombak", "Mercusuar"], answer: "B" },
+    { id: "P3-09", domain: "Verbal", topic: "Verbal — Analogi", prompt: "DAHAGA : AIR = LELAH : ...", options: ["Lari", "Istirahat", "Beban", "Keringat", "Kerja"], answer: "B" },
+    { id: "P3-10", domain: "Verbal", topic: "Verbal — Silogisme", prompt: "Semua peserta seleksi wajib membawa kartu identitas.\nRaka adalah peserta seleksi.\nKesimpulan yang tepat adalah...", options: ["Raka tidak perlu membawa kartu identitas", "Raka wajib membawa kartu identitas", "Sebagian peserta bukan Raka", "Kartu identitas hanya dimiliki Raka", "Tidak dapat disimpulkan"], answer: "B" },
+    { id: "P3-11", domain: "Verbal", topic: "Verbal — Silogisme", prompt: "Jika curah hujan tinggi, maka debit air sungai meningkat.\nDebit air sungai tidak meningkat.\nSimpulan logisnya adalah...", options: ["Curah hujan tinggi", "Curah hujan tidak tinggi", "Sungai meluap", "Hujan turun sepanjang hari", "Tidak ada hubungan"], answer: "B" },
+    { id: "P3-12", domain: "Verbal", topic: "Verbal — Pemahaman Bacaan", prompt: "Bacaan singkat: \"Pengelolaan sampah berbasis pemilahan dari rumah tangga mampu mengurangi volume limbah di tempat pembuangan akhir sekaligus membuka peluang daur ulang bernilai ekonomi.\"\nPernyataan yang sesuai dengan bacaan adalah...", options: ["Pemilahan sampah di rumah tidak berdampak pada tempat pembuangan akhir", "Pemilahan sampah dari rumah mengurangi volume limbah dan mendukung daur ulang", "Semua limbah rumah tangga tidak dapat didaur ulang", "Daur ulang sampah hanya dilakukan di pabrik besar", "Volume limbah meningkat akibat pemilahan sampah"], answer: "B" },
+
+    // --- NOMOR 13 - 22: PENGETAHUAN UMUM ---
+    { id: "P3-13", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Pancasila & UUD 1945", prompt: "Sila keempat Pancasila dilambangkan dengan gambar Kepala Banteng yang bermakna...", options: ["Ketuhanan dan toleransi beragama", "Musyawarah dan demokrasi dalam mengambil keputusan bersama", "Keadilan ekonomi bagi seluruh rakyat", "Persatuan wilayah kepulauan Nusantara", "Kemanusiaan dan kesetaraan derajat"], answer: "B" },
+    { id: "P3-14", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Kelembagaan Negara", prompt: "Menurut UUD Negara Republik Indonesia Tahun 1945, lembaga negara yang berwenang menguji undang-undang terhadap Undang-Undang Dasar adalah...", options: ["Mahkamah Agung", "Mahkamah Konstitusi", "Komisi Yudisial", "Badan Pemeriksa Keuangan", "Dewan Perwakilan Daerah"], answer: "B" },
+    { id: "P3-15", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Sejarah Nasional", prompt: "Peristiwa Sumpah Pemuda yang mengikrarkan satu tanah air, satu bangsa, dan satu bahasa Indonesia diperingati setiap tanggal...", options: ["17 Agustus", "20 Mei", "28 Oktober", "10 November", "1 Juni"], answer: "C" },
+    { id: "P3-16", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Geografi Indonesia", prompt: "Selat yang memisahkan Pulau Jawa dan Pulau Sumatra adalah...", options: ["Selat Bali", "Selat Sunda", "Selat Makassar", "Selat Malaka", "Selat Lombok"], answer: "B" },
+    { id: "P3-17", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Geografi & Astronomi", prompt: "Garis khayal yang membagi Bumi menjadi belahan utara dan selatan dengan lintang 0 derajat disebut garis...", options: ["Meridian Utama", "Khatulistiwa (Ekuator)", "Balik Utara", "Bujur Timur", "Cakrawala"], answer: "B" },
+    { id: "P3-18", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Organisasi Internasional", prompt: "Perhimpunan Bangsa-Bangsa Asia Tenggara (ASEAN) didirikan pada 8 Agustus 1967 melalui penandatanganan...", options: ["Deklarasi Djuanda", "Deklarasi Bangkok", "Konferensi Asia Afrika", "Piagam Jakarta", "Perjanjian Linggarjati"], answer: "B" },
+    { id: "P3-19", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Sains Dasar", prompt: "Gas utama yang diserap tumbuhan hijau dari udara untuk melakukan proses fotosintesis adalah...", options: ["Oksigen", "Karbon dioksida", "Nitrogen", "Hidrogen", "Helium"], answer: "B" },
+    { id: "P3-20", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Fisika & Bumi", prompt: "Lapisan atmosfer Bumi yang berfungsi menyerap sebagian besar radiasi ultraviolet (UV) berbahaya dari Matahari adalah lapisan...", options: ["Ozon", "Troposfer bawah", "Hidrosfer", "Litosfer", "Inti luar"], answer: "A" },
+    { id: "P3-21", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Ekonomi & Moneter", prompt: "Lembaga independen yang bertugas menetapkan dan melaksanakan kebijakan moneter serta menjaga stabilitas nilai rupiah di Indonesia adalah...", options: ["Otoritas Jasa Keuangan", "Bank Indonesia", "Kementerian Keuangan", "Lembaga Penjamin Simpanan", "Badan Perencanaan Pembangunan Nasional"], answer: "B" },
+    { id: "P3-22", domain: "Pengetahuan Umum", topic: "Pengetahuan Umum — Teknologi Informasi", prompt: "Dalam keamanan digital, metode verifikasi identitas pengguna dengan menggabungkan kata sandi dan kode verifikasi sekali pakai (OTP) disebut...", options: ["Autentikasi Dua Faktor (2FA)", "Defragmentasi Disk", "Kompresi Berkas", "Virtualisasi Jaringan", "Enkripsi Satu Arah"], answer: "A" },
+
+    // --- NOMOR 23 - 36: NUMERIK & DERET ---
+    { id: "P3-23", domain: "Numerik", topic: "Numerik — Deret Angka", prompt: "Tentukan bilangan selanjutnya pada deret:\n3,  7,  15,  31,  63,  ...", options: ["125", "127", "129", "131", "133"], answer: "B" },
+    { id: "P3-24", domain: "Numerik", topic: "Numerik — Deret Angka", prompt: "Lengkapi deret bilangan berikut:\n95,  90,  80,  65,  45,  ...", options: ["15", "20", "25", "30", "35"], answer: "B" },
+    { id: "P3-25", domain: "Numerik", topic: "Numerik — Deret Larik", prompt: "Angka yang tepat menggantikan tanda tanya pada deret:\n2,  10,  4,  20,  8,  30,  16,  ?", options: ["32", "35", "40", "45", "50"], answer: "C" },
+    { id: "P3-26", domain: "Numerik", topic: "Numerik — Deret Kuadrat", prompt: "Lanjutkan pola bilangan berikut:\n4,  9,  16,  25,  36,  49,  ...", options: ["56", "60", "64", "72", "81"], answer: "C" },
+    { id: "P3-27", domain: "Numerik", topic: "Numerik — Deret Angka", prompt: "Bilangan berikutnya pada deret 11,  13,  17,  23,  31,  41,  ... adalah...", options: ["51", "52", "53", "54", "55"], answer: "C" },
+    { id: "P3-28", domain: "Numerik", topic: "Numerik — Deret Pecahan/Desimal", prompt: "Lanjutkan deret berikut:\n128 ;  64 ;  32 ;  16 ;  8 ;  ...", options: ["2", "3", "4", "5", "6"], answer: "C" },
+    { id: "P3-29", domain: "Numerik", topic: "Numerik — Deret Fibonacci", prompt: "Angka yang tepat untuk melengkapi deret 2,  3,  5,  8,  13,  21,  ... adalah...", options: ["31", "32", "33", "34", "35"], answer: "D" },
+    { id: "P3-30", domain: "Numerik", topic: "Numerik — Aritmetika Sosial", prompt: "Harga sebuah tas Rp350.000 mendapat diskon 20%. Berapakah harga yang harus dibayar setelah diskon?", options: ["Rp260.000", "Rp270.000", "Rp280.000", "Rp290.000", "Rp300.000"], answer: "C" },
+    { id: "P3-31", domain: "Numerik", topic: "Numerik — Perbandingan", prompt: "Perbandingan kelereng Budi dan Andi adalah 3 : 5. Jika jumlah kelereng mereka 64 butir, berapa banyak kelereng Andi?", options: ["24 butir", "32 butir", "36 butir", "40 butir", "48 butir"], answer: "D" },
+    { id: "P3-32", domain: "Numerik", topic: "Numerik — Kecepatan & Waktu", prompt: "Sebuah kendaraan menempuh jarak 180 km dalam waktu 2 jam 30 menit. Berapakah kecepatan rata-rata kendaraan tersebut?", options: ["60 km/jam", "68 km/jam", "72 km/jam", "75 km/jam", "80 km/jam"], answer: "C" },
+    { id: "P3-33", domain: "Numerik", topic: "Numerik — Aljabar", prompt: "Jika 4x + 7 = 39, maka nilai dari 2x + 5 adalah...", options: ["17", "19", "21", "23", "25"], answer: "C" },
+    { id: "P3-34", domain: "Numerik", topic: "Numerik — Persentase", prompt: "Dalam sebuah kelas terdapat 40 peserta dan 34 orang dinyatakan lulus seleksi tahap awal. Berapa persentase peserta yang lulus?", options: ["75%", "80%", "82%", "85%", "90%"], answer: "D" },
+    { id: "P3-35", domain: "Numerik", topic: "Numerik — Kerja Tim", prompt: "Mesin A dapat mencetak 150 lembar dalam 5 menit. Berapa lembar yang dicetak oleh 2 mesin identik dalam waktu 8 menit?", options: ["360 lembar", "420 lembar", "450 lembar", "480 lembar", "500 lembar"], answer: "D" },
+    { id: "P3-36", domain: "Numerik", topic: "Numerik — Geometri", prompt: "Keliling sebuah persegi panjang adalah 54 cm. Jika panjangnya 16 cm, berapakah lebar persegi panjang tersebut?", options: ["9 cm", "10 cm", "11 cm", "12 cm", "13 cm"], answer: "C" },
+
+    // --- NOMOR 37 - 50: SPASIAL & LOGIKA FIGURAL SVG (STIMULUS + 5 OPSI SVG) ---
+    {
+        id: "P3-37", domain: "Spasial & Figural", topic: "Spasial — Peta Rute SVG",
+        prompt: "Dari titik START (hijau), petugas berjalan lurus ke Utara, lalu belok ke Timur, kemudian belok ke Selatan berhenti tepat di sebelah Timur Pos Pantau (titik merah). Peta rute manakah (A–E) yang benar?",
+        stimulusSvg: `<svg viewBox="0 0 360 150" width="360" height="150" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="340" height="130" rx="8" fill="#f8fafc" stroke="#0b2340" stroke-width="2"/><path d="M55,35 L300,35 M55,115 L300,115 M65,25 L65,125 M240,25 L240,125" stroke="#cbd5e1" stroke-width="11"/><rect x="182" y="62" width="46" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><text x="205" y="80" text-anchor="middle" font-size="8" font-weight="800">POS PANTAU</text><circle cx="65" cy="115" r="6" fill="#16a34a"/><text x="65" y="135" text-anchor="middle" font-size="9" font-weight="900" fill="#166534">START</text></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<path d="M24,102 L24,30 L108,30 L108,76" fill="none" stroke="#0b2340" stroke-width="4"/><rect x="64" y="62" width="34" height="22" rx="2" fill="#fef3c7" stroke="#b45309"/><circle cx="24" cy="102" r="5" fill="#16a34a"/><circle cx="108" cy="76" r="6" fill="#dc2626"/>`),
+            wrapOptionSvg(`<path d="M24,102 L108,102 L108,30" fill="none" stroke="#0b2340" stroke-width="4"/><rect x="64" y="62" width="34" height="22" rx="2" fill="#fef3c7" stroke="#b45309"/><circle cx="24" cy="102" r="5" fill="#16a34a"/><circle cx="108" cy="30" r="6" fill="#dc2626"/>`),
+            wrapOptionSvg(`<path d="M24,30 L108,30 L108,102" fill="none" stroke="#0b2340" stroke-width="4"/><rect x="64" y="62" width="34" height="22" rx="2" fill="#fef3c7" stroke="#b45309"/><circle cx="24" cy="30" r="5" fill="#16a34a"/><circle cx="108" cy="102" r="6" fill="#dc2626"/>`),
+            wrapOptionSvg(`<path d="M24,102 L24,30 L52,30 L52,76" fill="none" stroke="#0b2340" stroke-width="4"/><rect x="64" y="62" width="34" height="22" rx="2" fill="#fef3c7" stroke="#b45309"/><circle cx="24" cy="102" r="5" fill="#16a34a"/><circle cx="52" cy="76" r="6" fill="#dc2626"/>`),
+            wrapOptionSvg(`<path d="M108,102 L108,30 L24,30" fill="none" stroke="#0b2340" stroke-width="4"/><rect x="64" y="62" width="34" height="22" rx="2" fill="#fef3c7" stroke="#b45309"/><circle cx="108" cy="102" r="5" fill="#16a34a"/><circle cx="24" cy="30" r="6" fill="#dc2626"/>`)
+        ],
+        options: ["Rute A", "Rute B", "Rute C", "Rute D", "Rute E"], answer: "A"
+    },
+    {
+        id: "P3-38", domain: "Spasial & Figural", topic: "Spasial — Peta Rute SVG",
+        prompt: "Berangkat dari titik START (hijau), kurir bergerak ke Timur, belok ke Selatan, lalu berbelok ke Barat. Manakah gambar rute (A–E) yang tepat?",
+        stimulusSvg: `<svg viewBox="0 0 320 125" width="320" height="125" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="300" height="105" rx="8" fill="#f8fafc" stroke="#0b2340" stroke-width="2"/><path d="M45,35 L275,35 M45,90 L275,90 M65,25 L65,100 M250,25 L250,100" stroke="#cbd5e1" stroke-width="10"/><circle cx="65" cy="35" r="6" fill="#16a34a"/><text x="65" y="24" text-anchor="middle" font-size="9" font-weight="900" fill="#166534">START</text></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<path d="M28,32 L122,32 L122,98 L36,98" fill="none" stroke="#0b2340" stroke-width="4"/><circle cx="28" cy="32" r="5" fill="#16a34a"/><circle cx="36" cy="98" r="6" fill="#dc2626"/>`),
+            wrapOptionSvg(`<path d="M28,32 L28,98 L122,98 L122,32" fill="none" stroke="#0b2340" stroke-width="4"/><circle cx="28" cy="32" r="5" fill="#16a34a"/><circle cx="122" cy="32" r="6" fill="#dc2626"/>`),
+            wrapOptionSvg(`<path d="M122,32 L28,32 L28,98 L122,98" fill="none" stroke="#0b2340" stroke-width="4"/><circle cx="122" cy="32" r="5" fill="#16a34a"/><circle cx="122" cy="98" r="6" fill="#dc2626"/>`),
+            wrapOptionSvg(`<path d="M28,98 L122,98 L122,32 L28,32" fill="none" stroke="#0b2340" stroke-width="4"/><circle cx="28" cy="98" r="5" fill="#16a34a"/><circle cx="28" cy="32" r="6" fill="#dc2626"/>`),
+            wrapOptionSvg(`<path d="M28,32 L122,32 L122,22" fill="none" stroke="#0b2340" stroke-width="4"/><circle cx="28" cy="32" r="5" fill="#16a34a"/><circle cx="122" cy="22" r="6" fill="#dc2626"/>`)
+        ],
+        options: ["Rute A", "Rute B", "Rute C", "Rute D", "Rute E"], answer: "A"
+    },
+    {
+        id: "P3-39", domain: "Spasial & Figural", topic: "Spasial — Kompas Mata Angin SVG",
+        prompt: "Seseorang menghadap ke UTARA (U), lalu berputar 135° searah jarum jam. Arah hadap akhirnya ditunjukkan oleh kompas...",
+        stimulusSvg: `<svg viewBox="0 0 210 175" width="210" height="175" xmlns="http://www.w3.org/2000/svg"><g transform="translate(105,90)"><circle r="58" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="-58" x2="0" y2="58" stroke="#cbd5e1" stroke-width="1.5"/><line x1="-58" y1="0" x2="58" y2="0" stroke="#cbd5e1" stroke-width="1.5"/><line x1="-41" y1="-41" x2="41" y2="41" stroke="#cbd5e1" stroke-width="1.5"/><line x1="41" y1="-41" x2="-41" y2="41" stroke="#cbd5e1" stroke-width="1.5"/><text x="0" y="-64" text-anchor="middle" font-size="10" font-weight="900" fill="#0b2340">U</text><text x="66" y="4" text-anchor="middle" font-size="10" font-weight="900">T</text><text x="48" y="54" text-anchor="middle" font-size="10" font-weight="900">TG</text><text x="0" y="72" text-anchor="middle" font-size="10" font-weight="900">S</text></g></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="22" y2="22" stroke="#dc2626" stroke-width="4"/><polygon points="28,28 24,16 16,24" fill="#dc2626"/><text x="34" y="38" font-size="10" font-weight="900" fill="#dc2626">TG</text></g>`),
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="22" y2="-22" stroke="#dc2626" stroke-width="4"/><polygon points="28,-28 16,-24 24,-16" fill="#dc2626"/><text x="34" y="-30" font-size="10" font-weight="900" fill="#dc2626">TL</text></g>`),
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="30" y2="0" stroke="#dc2626" stroke-width="4"/><polygon points="36,0 24,-6 24,6" fill="#dc2626"/><text x="44" y="4" font-size="10" font-weight="900" fill="#dc2626">T</text></g>`),
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="-22" y2="22" stroke="#dc2626" stroke-width="4"/><polygon points="-28,28 -16,24 -24,16" fill="#dc2626"/><text x="-44" y="38" font-size="10" font-weight="900" fill="#dc2626">BD</text></g>`),
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="0" y2="30" stroke="#dc2626" stroke-width="4"/><polygon points="0,36 -6,24 6,24" fill="#dc2626"/><text x="0" y="50" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">S</text></g>`)
+        ],
+        options: ["Kompas A (TG)", "Kompas B (TL)", "Kompas C (Timur)", "Kompas D (BD)", "Kompas E (Selatan)"], answer: "A"
+    },
+    {
+        id: "P3-40", domain: "Spasial & Figural", topic: "Spasial — Kompas Mata Angin SVG",
+        prompt: "Menghadap ke BARAT DAYA (BD), lalu berputar 90° berlawanan arah jarum jam. Arah hadap akhirnya adalah...",
+        stimulusSvg: `<svg viewBox="0 0 210 175" width="210" height="175" xmlns="http://www.w3.org/2000/svg"><g transform="translate(105,90)"><circle r="58" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="-58" x2="0" y2="58" stroke="#cbd5e1" stroke-width="1.5"/><line x1="-58" y1="0" x2="58" y2="0" stroke="#cbd5e1" stroke-width="1.5"/><line x1="-41" y1="-41" x2="41" y2="41" stroke="#cbd5e1" stroke-width="1.5"/><line x1="41" y1="-41" x2="-41" y2="41" stroke="#cbd5e1" stroke-width="1.5"/><text x="-48" y="54" text-anchor="middle" font-size="10" font-weight="900" fill="#0b2340">BD</text><text x="0" y="72" text-anchor="middle" font-size="10" font-weight="900">S</text><text x="48" y="54" text-anchor="middle" font-size="10" font-weight="900">TG</text><text x="-48" y="-44" text-anchor="middle" font-size="10" font-weight="900">BL</text></g></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="22" y2="22" stroke="#dc2626" stroke-width="4"/><polygon points="28,28 24,16 16,24" fill="#dc2626"/><text x="34" y="38" font-size="10" font-weight="900" fill="#dc2626">TG</text></g>`),
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="-22" y2="-22" stroke="#dc2626" stroke-width="4"/><polygon points="-28,-28 -16,-24 -24,-16" fill="#dc2626"/><text x="-44" y="-30" font-size="10" font-weight="900" fill="#dc2626">BL</text></g>`),
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="0" y2="30" stroke="#dc2626" stroke-width="4"/><polygon points="0,36 -6,24 6,24" fill="#dc2626"/><text x="0" y="50" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">S</text></g>`),
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="-30" y2="0" stroke="#dc2626" stroke-width="4"/><polygon points="-36,0 -24,-6 -24,6" fill="#dc2626"/><text x="-48" y="4" font-size="10" font-weight="900" fill="#dc2626">B</text></g>`),
+            wrapOptionSvg(`<g transform="translate(75,65)"><circle r="38" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="0" y1="0" x2="22" y2="-22" stroke="#dc2626" stroke-width="4"/><polygon points="28,-28 16,-24 24,-16" fill="#dc2626"/><text x="34" y="-30" font-size="10" font-weight="900" fill="#dc2626">TL</text></g>`)
+        ],
+        options: ["Kompas A (TG)", "Kompas B (BL)", "Kompas C (Selatan)", "Kompas D (Barat)", "Kompas E (TL)"], answer: "A"
+    },
+    {
+        id: "P3-41", domain: "Spasial & Figural", topic: "Spasial — Kubus Isometrik 3D SVG",
+        prompt: "Kubus 3D memiliki sisi Atas = Belah Ketupat Emas, sisi Kiri = Lingkaran Navy, dan sisi Kanan = Tanda Silang (X). Kubus manakah (A–E) yang sesuai?",
+        stimulusSvg: `<svg viewBox="0 0 220 95" width="220" height="95" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="200" height="75" rx="8" fill="#f8fafc" stroke="#0b2340" stroke-width="1.5"/><text x="110" y="42" text-anchor="middle" font-size="11" font-weight="900" fill="#0b2340">ATAS: ◆ Emas | KIRI: ● Navy</text><text x="110" y="64" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">KANAN: ✕ Hitam</text></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 9,0 0,9 -9,0" fill="#d4a017"/>`, `<circle r="8" fill="#0b2340"/>`, `<line x1="-7" y1="-7" x2="7" y2="7" stroke="#0f172a" stroke-width="3"/><line x1="7" y1="-7" x2="-7" y2="7" stroke="#0f172a" stroke-width="3"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<circle r="8" fill="#0b2340"/>`, `<polygon points="0,-9 9,0 0,9 -9,0" fill="#d4a017"/>`, `<line x1="-7" y1="-7" x2="7" y2="7" stroke="#0f172a" stroke-width="3"/><line x1="7" y1="-7" x2="-7" y2="7" stroke="#0f172a" stroke-width="3"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 9,0 0,9 -9,0" fill="#d4a017"/>`, `<line x1="-7" y1="-7" x2="7" y2="7" stroke="#0f172a" stroke-width="3"/><line x1="7" y1="-7" x2="-7" y2="7" stroke="#0f172a" stroke-width="3"/>`, `<circle r="8" fill="#0b2340"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<line x1="-7" y1="-7" x2="7" y2="7" stroke="#0f172a" stroke-width="3"/><line x1="7" y1="-7" x2="-7" y2="7" stroke="#0f172a" stroke-width="3"/>`, `<circle r="8" fill="#0b2340"/>`, `<polygon points="0,-9 9,0 0,9 -9,0" fill="#d4a017"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 9,0 0,9 -9,0" fill="#d4a017"/>`, `<circle r="8" fill="#0b2340"/>`, `<polygon points="0,-9 9,7 -9,7" fill="#0f172a"/>`))
+        ],
+        options: ["Kubus A", "Kubus B", "Kubus C", "Kubus D", "Kubus E"], answer: "A"
+    },
+    {
+        id: "P3-42", domain: "Spasial & Figural", topic: "Spasial — Jaring Kubus SVG",
+        prompt: "Jika jaring-jaring kubus di bawah dilipat menjadi kubus 3D (dengan Persegi Navy di sisi Kiri, Segitiga Emas di Atas, dan Titik di Kanan), kubus manakah (A–E) yang terbentuk?",
+        stimulusSvg: `<svg viewBox="0 0 220 155" width="220" height="155" xmlns="http://www.w3.org/2000/svg"><rect x="85" y="10" width="46" height="46" fill="#fff" stroke="#0b2340" stroke-width="2"/><polygon points="108,21 120,44 96,44" fill="#d4a017"/><rect x="85" y="56" width="46" height="46" fill="#fff" stroke="#0b2340" stroke-width="2"/><rect x="97" y="68" width="22" height="22" fill="#0b2340"/><rect x="131" y="56" width="46" height="46" fill="#fff" stroke="#0b2340" stroke-width="2"/><circle cx="154" cy="79" r="8" fill="#0f172a"/></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 9,7 -9,7" fill="#d4a017"/>`, `<rect x="-7" y="-7" width="14" height="14" fill="#0b2340"/>`, `<circle r="8" fill="#0f172a"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<rect x="-7" y="-7" width="14" height="14" fill="#0b2340"/>`, `<polygon points="0,-9 9,7 -9,7" fill="#d4a017"/>`, `<circle r="8" fill="#0f172a"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<circle r="8" fill="#0f172a"/>`, `<rect x="-7" y="-7" width="14" height="14" fill="#0b2340"/>`, `<polygon points="0,-9 9,7 -9,7" fill="#d4a017"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 9,7 -9,7" fill="#d4a017"/>`, `<circle r="8" fill="#0f172a"/>`, `<rect x="-7" y="-7" width="14" height="14" fill="#0b2340"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 9,7 -9,7" fill="#d4a017"/>`, `<rect x="-7" y="-7" width="14" height="14" fill="#0b2340"/>`, `<polygon points="0,-9 9,0 0,9 -9,0" fill="#0f172a"/>`))
+        ],
+        options: ["Kubus A", "Kubus B", "Kubus C", "Kubus D", "Kubus E"], answer: "A"
+    },
+    {
+        id: "P3-43", domain: "Spasial & Figural", topic: "Spasial — Kubus Rotasi 3D SVG",
+        prompt: "Perhatikan kubus acuan (Atas = Bintang Emas, Kiri = Garis Horizontal, Kanan = Lingkaran). Jika kubus diputar 90° secara horizontal sehingga sisi Kanan pindah ke Kiri dan sisi Belakang (Segitiga) muncul di Kanan, manakah kubus (A–E) yang benar?",
+        stimulusSvg: `<svg viewBox="0 0 180 140" width="180" height="140" xmlns="http://www.w3.org/2000/svg"><g transform="translate(15,4)">${renderIsometricCube(`<polygon points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="#d4a017"/>`, `<line x1="-8" y1="0" x2="8" y2="0" stroke="#0b2340" stroke-width="3.5"/>`, `<circle r="8" fill="#0b2340"/>`)}</g></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="#d4a017"/>`, `<circle r="8" fill="#0b2340"/>`, `<polygon points="0,-9 9,7 -9,7" fill="#0b2340"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="#d4a017"/>`, `<line x1="-8" y1="0" x2="8" y2="0" stroke="#0b2340" stroke-width="3.5"/>`, `<circle r="8" fill="#0b2340"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<circle r="8" fill="#0b2340"/>`, `<polygon points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="#d4a017"/>`, `<polygon points="0,-9 9,7 -9,7" fill="#0b2340"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 3,-3 9,-3 4,2 6,8 0,4 -6,8 -4,2 -9,-3 -3,-3" fill="#d4a017"/>`, `<polygon points="0,-9 9,7 -9,7" fill="#0b2340"/>`, `<circle r="8" fill="#0b2340"/>`)),
+            wrapOptionSvg(renderIsometricCube(`<polygon points="0,-9 9,7 -9,7" fill="#0b2340"/>`, `<circle r="8" fill="#0b2340"/>`, `<line x1="-8" y1="0" x2="8" y2="0" stroke="#0b2340" stroke-width="3.5"/>`))
+        ],
+        options: ["Kubus A", "Kubus B", "Kubus C", "Kubus D", "Kubus E"], answer: "A"
+    },
+    {
+        id: "P3-44", domain: "Spasial & Figural", topic: "Figural — Rotasi Jarum 45° SVG",
+        prompt: "Jarum berputar 45° searah jarum jam pada setiap langkah: Atas (0°) → Timur Laut (45°) → Kanan (90°). Gambar manakah (A–E) untuk langkah ke-4 (135°)?",
+        stimulusSvg: `<svg viewBox="0 0 460 115" width="460" height="115" xmlns="http://www.w3.org/2000/svg"><g transform="translate(15,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><circle cx="45" cy="45" r="28" fill="none" stroke="#cbd5e1" stroke-width="2"/><line x1="45" y1="45" x2="45" y2="20" stroke="#0b2340" stroke-width="3.5"/><circle cx="45" cy="45" r="4" fill="#d4a017"/></g><g transform="translate(125,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><circle cx="45" cy="45" r="28" fill="none" stroke="#cbd5e1" stroke-width="2"/><line x1="45" y1="45" x2="63" y2="27" stroke="#0b2340" stroke-width="3.5"/><circle cx="45" cy="45" r="4" fill="#d4a017"/></g><g transform="translate(235,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><circle cx="45" cy="45" r="28" fill="none" stroke="#cbd5e1" stroke-width="2"/><line x1="45" y1="45" x2="70" y2="45" stroke="#0b2340" stroke-width="3.5"/><circle cx="45" cy="45" r="4" fill="#d4a017"/></g><g transform="translate(345,12)"><rect width="90" height="90" rx="8" fill="#fef3c7" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="4 3"/><text x="45" y="54" text-anchor="middle" font-size="24" font-weight="900">?</text></g></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<circle cx="75" cy="65" r="32" fill="none" stroke="#cbd5e1" stroke-width="2"/><line x1="75" y1="65" x2="96" y2="86" stroke="#0b2340" stroke-width="4"/><circle cx="75" cy="65" r="4.5" fill="#d4a017"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="32" fill="none" stroke="#cbd5e1" stroke-width="2"/><line x1="75" y1="65" x2="75" y2="95" stroke="#0b2340" stroke-width="4"/><circle cx="75" cy="65" r="4.5" fill="#d4a017"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="32" fill="none" stroke="#cbd5e1" stroke-width="2"/><line x1="75" y1="65" x2="54" y2="86" stroke="#0b2340" stroke-width="4"/><circle cx="75" cy="65" r="4.5" fill="#d4a017"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="32" fill="none" stroke="#cbd5e1" stroke-width="2"/><line x1="75" y1="65" x2="45" y2="65" stroke="#0b2340" stroke-width="4"/><circle cx="75" cy="65" r="4.5" fill="#d4a017"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="32" fill="none" stroke="#cbd5e1" stroke-width="2"/><line x1="75" y1="65" x2="75" y2="35" stroke="#0b2340" stroke-width="4"/><circle cx="75" cy="65" r="4.5" fill="#d4a017"/>`)
+        ],
+        options: ["Gambar A", "Gambar B", "Gambar C", "Gambar D", "Gambar E"], answer: "A"
+    },
+    {
+        id: "P3-45", domain: "Spasial & Figural", topic: "Figural — Pencerminan Horizontal SVG",
+        prompt: "Perhatikan bangun di sebelah kiri sumbu cermin vertikal. Pilih hasil pencerminan yang tepat pada pilihan (A–E):",
+        stimulusSvg: `<svg viewBox="0 0 260 115" width="260" height="115" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="18" width="88" height="80" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><polygon points="36,34 86,58 36,82" fill="#0b2340"/><circle cx="48" cy="58" r="6" fill="#d4a017"/><line x1="130" y1="12" x2="130" y2="104" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3"/><rect x="154" y="18" width="88" height="80" rx="8" fill="#fef3c7" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="4 3"/><text x="198" y="64" text-anchor="middle" font-size="22" font-weight="900">?</text></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<polygon points="114,35 42,65 114,95" fill="#0b2340"/><circle cx="96" cy="65" r="7" fill="#d4a017"/>`),
+            wrapOptionSvg(`<polygon points="42,35 114,65 42,95" fill="#0b2340"/><circle cx="60" cy="65" r="7" fill="#d4a017"/>`),
+            wrapOptionSvg(`<polygon points="114,35 42,65 114,95" fill="none" stroke="#0b2340" stroke-width="3"/><circle cx="96" cy="65" r="7" fill="#d4a017"/>`),
+            wrapOptionSvg(`<polygon points="75,30 110,95 40,95" fill="#0b2340"/><circle cx="75" cy="75" r="7" fill="#d4a017"/>`),
+            wrapOptionSvg(`<polygon points="114,35 42,65 114,95" fill="#0b2340"/><circle cx="62" cy="65" r="7" fill="#d4a017"/>`)
+        ],
+        options: ["Gambar A", "Gambar B", "Gambar C", "Gambar D", "Gambar E"], answer: "A"
+    },
+    {
+        id: "P3-46", domain: "Spasial & Figural", topic: "Figural — Penambahan Sisi Poligon SVG",
+        prompt: "Banyak sisi poligon bertambah 1 di setiap langkah: Segitiga (3) → Segi Empat (4) → Segi Lima (5). Pilih bangun Segi Enam (6 sisi) pada (A–E):",
+        stimulusSvg: `<svg viewBox="0 0 460 115" width="460" height="115" xmlns="http://www.w3.org/2000/svg"><g transform="translate(15,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><polygon points="45,22 68,66 22,66" fill="none" stroke="#0b2340" stroke-width="2.5"/></g><g transform="translate(125,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><rect x="24" y="24" width="42" height="42" fill="none" stroke="#0b2340" stroke-width="2.5"/></g><g transform="translate(235,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><polygon points="45,20 70,38 60,68 30,68 20,38" fill="none" stroke="#0b2340" stroke-width="2.5"/></g><g transform="translate(345,12)"><rect width="90" height="90" rx="8" fill="#fef3c7" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="4 3"/><text x="45" y="54" text-anchor="middle" font-size="24" font-weight="900">?</text></g></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<polygon points="75,30 106,48 106,82 75,100 44,82 44,48" fill="none" stroke="#0b2340" stroke-width="2.8"/>`),
+            wrapOptionSvg(`<polygon points="75,30 108,92 42,92" fill="none" stroke="#0b2340" stroke-width="2.8"/>`),
+            wrapOptionSvg(`<rect x="45" y="35" width="60" height="60" fill="none" stroke="#0b2340" stroke-width="2.8"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="30" fill="none" stroke="#0b2340" stroke-width="2.8"/>`),
+            wrapOptionSvg(`<polygon points="75,30 108,65 75,100 42,65" fill="none" stroke="#0b2340" stroke-width="2.8"/>`)
+        ],
+        options: ["Gambar A", "Gambar B", "Gambar C", "Gambar D", "Gambar E"], answer: "A"
+    },
+    {
+        id: "P3-47", domain: "Spasial & Figural", topic: "Figural — Matriks Penggabungan SVG",
+        prompt: "Kolom ke-3 merupakan gabungan garis dari Kolom ke-1 dan Kolom ke-2. Lengkapi sel tanda tanya (?) pada baris kedua:",
+        stimulusSvg: `<svg viewBox="0 0 330 185" width="330" height="185" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="90" height="75" rx="6" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="30" y1="47.5" x2="80" y2="47.5" stroke="#0b2340" stroke-width="3"/><rect x="115" y="10" width="90" height="75" rx="6" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="160" y1="25" x2="160" y2="70" stroke="#0b2340" stroke-width="3"/><rect x="220" y="10" width="100" height="75" rx="6" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="245" y1="47.5" x2="295" y2="47.5" stroke="#0b2340" stroke-width="3"/><line x1="270" y1="25" x2="270" y2="70" stroke="#0b2340" stroke-width="3"/><rect x="10" y="98" width="90" height="75" rx="6" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="32" y1="115" x2="78" y2="155" stroke="#0b2340" stroke-width="3"/><rect x="115" y="98" width="90" height="75" rx="6" fill="#fff" stroke="#0b2340" stroke-width="2"/><line x1="183" y1="115" x2="137" y2="155" stroke="#0b2340" stroke-width="3"/><rect x="220" y="98" width="100" height="75" rx="6" fill="#fef3c7" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="4 3"/><text x="270" y="143" text-anchor="middle" font-size="22" font-weight="900">?</text></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<line x1="45" y1="35" x2="105" y2="95" stroke="#0b2340" stroke-width="3.5"/><line x1="105" y1="35" x2="45" y2="95" stroke="#0b2340" stroke-width="3.5"/>`),
+            wrapOptionSvg(`<line x1="45" y1="65" x2="105" y2="65" stroke="#0b2340" stroke-width="3.5"/><line x1="75" y1="35" x2="75" y2="95" stroke="#0b2340" stroke-width="3.5"/>`),
+            wrapOptionSvg(`<line x1="45" y1="35" x2="105" y2="95" stroke="#0b2340" stroke-width="3.5"/>`),
+            wrapOptionSvg(`<rect x="45" y="35" width="60" height="60" fill="none" stroke="#0b2340" stroke-width="3"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="26" fill="none" stroke="#0b2340" stroke-width="3"/>`)
+        ],
+        options: ["Gambar A", "Gambar B", "Gambar C", "Gambar D", "Gambar E"], answer: "A"
+    },
+    {
+        id: "P3-48", domain: "Spasial & Figural", topic: "Figural — Pergeseran Titik Emas SVG",
+        prompt: "Titik emas bergeser sepanjang sudut segi tiga: Puncak Atas → Sudut Kanan Bawah → Sudut Kiri Bawah. Gambar manakah (A–E) yang kembali ke Puncak Atas dengan lingkaran tengah?",
+        stimulusSvg: `<svg viewBox="0 0 460 115" width="460" height="115" xmlns="http://www.w3.org/2000/svg"><g transform="translate(15,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><polygon points="45,20 72,70 18,70" fill="none" stroke="#0b2340" stroke-width="2"/><circle cx="45" cy="20" r="5.5" fill="#d4a017"/></g><g transform="translate(125,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><polygon points="45,20 72,70 18,70" fill="none" stroke="#0b2340" stroke-width="2"/><circle cx="72" cy="70" r="5.5" fill="#d4a017"/></g><g transform="translate(235,12)"><rect width="90" height="90" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><polygon points="45,20 72,70 18,70" fill="none" stroke="#0b2340" stroke-width="2"/><circle cx="18" cy="70" r="5.5" fill="#d4a017"/></g><g transform="translate(345,12)"><rect width="90" height="90" rx="8" fill="#fef3c7" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="4 3"/><text x="45" y="54" text-anchor="middle" font-size="24" font-weight="900">?</text></g></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<polygon points="75,28 110,95 40,95" fill="none" stroke="#0b2340" stroke-width="2.5"/><circle cx="75" cy="28" r="6.5" fill="#d4a017"/><circle cx="75" cy="72" r="8" fill="none" stroke="#0b2340" stroke-width="2"/>`),
+            wrapOptionSvg(`<polygon points="75,28 110,95 40,95" fill="none" stroke="#0b2340" stroke-width="2.5"/><circle cx="110" cy="95" r="6.5" fill="#d4a017"/>`),
+            wrapOptionSvg(`<polygon points="75,28 110,95 40,95" fill="none" stroke="#0b2340" stroke-width="2.5"/><circle cx="40" cy="95" r="6.5" fill="#d4a017"/>`),
+            wrapOptionSvg(`<rect x="45" y="35" width="60" height="60" fill="none" stroke="#0b2340" stroke-width="2.5"/><circle cx="75" cy="35" r="6.5" fill="#d4a017"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="30" fill="none" stroke="#0b2340" stroke-width="2.5"/><circle cx="75" cy="35" r="6.5" fill="#d4a017"/>`)
+        ],
+        options: ["Gambar A", "Gambar B", "Gambar C", "Gambar D", "Gambar E"], answer: "A"
+    },
+    {
+        id: "P3-49", domain: "Spasial & Figural", topic: "Figural — Analogi Bangun Konsentris SVG",
+        prompt: "Persegi luar menjadi persegi dalam terarsir. Terapkan transformasi yang sama pada lingkaran:",
+        stimulusSvg: `<svg viewBox="0 0 360 110" width="360" height="110" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="15" width="75" height="80" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><rect x="30" y="32" width="45" height="45" fill="none" stroke="#0b2340" stroke-width="2.5"/><text x="103" y="60" text-anchor="middle" font-size="16" font-weight="900">→</text><rect x="115" y="15" width="80" height="80" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><rect x="130" y="32" width="50" height="45" fill="none" stroke="#0b2340" stroke-width="2"/><rect x="143" y="43" width="24" height="23" fill="#0b2340"/><text x="208" y="60" text-anchor="middle" font-size="16" font-weight="900">::</text><rect x="220" y="15" width="60" height="80" rx="8" fill="#fff" stroke="#0b2340" stroke-width="2"/><circle cx="250" cy="55" r="20" fill="none" stroke="#0b2340" stroke-width="2.5"/><text x="292" y="60" text-anchor="middle" font-size="16" font-weight="900">→</text><rect x="303" y="15" width="46" height="80" rx="8" fill="#fef3c7" stroke="#d4a017" stroke-width="2.5" stroke-dasharray="4 3"/><text x="326" y="60" text-anchor="middle" font-size="20" font-weight="900">?</text></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<circle cx="75" cy="65" r="30" fill="none" stroke="#0b2340" stroke-width="2.5"/><circle cx="75" cy="65" r="14" fill="#0b2340"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="30" fill="#0b2340"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="30" fill="none" stroke="#0b2340" stroke-width="2.5"/><rect x="63" y="53" width="24" height="24" fill="#0b2340"/>`),
+            wrapOptionSvg(`<rect x="45" y="35" width="60" height="60" fill="none" stroke="#0b2340" stroke-width="2.5"/><circle cx="75" cy="65" r="14" fill="#0b2340"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="14" fill="none" stroke="#0b2340" stroke-width="2.5"/>`)
+        ],
+        options: ["Gambar A", "Gambar B", "Gambar C", "Gambar D", "Gambar E"], answer: "A"
+    },
+    {
+        id: "P3-50", domain: "Spasial & Figural", topic: "Figural — Evaluasi Simbol Gabungan SVG",
+        prompt: "Pilih gambar (A–E) yang terdiri atas lingkaran luar navy, segitiga dalam berbingkai, dan titik pusat emas:",
+        stimulusSvg: `<svg viewBox="0 0 230 90" width="230" height="90" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="210" height="70" rx="8" fill="#f8fafc" stroke="#0b2340" stroke-width="1.5"/><text x="115" y="42" text-anchor="middle" font-size="11" font-weight="900" fill="#0b2340">Lingkaran Luar + Segitiga Dalam</text><text x="115" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#b45309">+ Titik Pusat Emas</text></svg>`,
+        isVisualOptions: true,
+        optionsSvg: [
+            wrapOptionSvg(`<circle cx="75" cy="65" r="32" fill="none" stroke="#0b2340" stroke-width="2.8"/><polygon points="75,38 98,82 52,82" fill="none" stroke="#0b2340" stroke-width="2.2"/><circle cx="75" cy="67" r="6" fill="#d4a017"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="32" fill="none" stroke="#0b2340" stroke-width="2.8"/><rect x="55" y="45" width="40" height="40" fill="none" stroke="#0b2340" stroke-width="2.2"/><circle cx="75" cy="65" r="6" fill="#d4a017"/>`),
+            wrapOptionSvg(`<polygon points="75,32 108,92 42,92" fill="none" stroke="#0b2340" stroke-width="2.8"/><circle cx="75" cy="70" r="6" fill="#d4a017"/>`),
+            wrapOptionSvg(`<circle cx="75" cy="65" r="32" fill="none" stroke="#0b2340" stroke-width="2.8"/><polygon points="75,38 98,82 52,82" fill="none" stroke="#0b2340" stroke-width="2.2"/>`),
+            wrapOptionSvg(`<rect x="43" y="33" width="64" height="64" fill="none" stroke="#0b2340" stroke-width="2.8"/><polygon points="75,42 96,82 54,82" fill="none" stroke="#0b2340" stroke-width="2.2"/><circle cx="75" cy="67" r="6" fill="#d4a017"/>`)
+        ],
+        options: ["Gambar A", "Gambar B", "Gambar C", "Gambar D", "Gambar E"], answer: "A"
+    }
+];
+
+// ============================================================================
+// SUBTES 2: 50 SOAL TES KEPRIBADIAN / TKP (4 KATEGORI)
+// ============================================================================
+const TKP_CATEGORIES = [
+    "Prososial",
+    "Kepercayaan Diri",
+    "Penyesuaian Diri",
+    "Pengendalian Diri"
+];
+
+function createTkpQuestion(id, category, prompt, scoredOptionsDesc) {
+    const idxNum = parseInt(id.split("-")[1], 10) || 1;
+    const offset = (idxNum * 2) % 5;
+    const rotated = [];
+    for (let i = 0; i < 5; i++) {
+        rotated.push(scoredOptionsDesc[(i + offset) % 5]);
+    }
+    const letters = ["A", "B", "C", "D", "E"];
+    const scoreMap = {};
+    const options = rotated.map((entry, idx) => {
+        scoreMap[letters[idx]] = entry.s;
+        return entry.t;
+    });
+    return { id, category, prompt, options, scoreMap };
+}
+
+const TKP_BANK = [
+    // --- PROSOSIAL (13 SOAL) ---
+    createTkpQuestion("T3-01", "Prososial", "Seorang rekan kerja baru tampak kesulitan menyusun format laporan bulanan menjelang jam pulang. Tindakan Anda adalah...", [
+        { t: "Menghampiri dengan ramah, membimbing langkah penyusunannya hingga paham, dan memastikan pekerjaannya selesai tepat waktu.", s: 5 },
+        { t: "Memberikan contoh laporan bulan lalu serta menjelaskan poin utamanya secara singkat.", s: 4 },
+        { t: "Menyarankannya bertanya kepada koordinator bagian administrasi.", s: 3 },
+        { t: "Mengirimkan file panduan melalui pesan singkat tanpa mendampingi.", s: 2 },
+        { t: "Langsung pulang karena hal tersebut bukan tanggung jawab pribadi.", s: 1 }
+    ]),
+    createTkpQuestion("T3-02", "Prososial", "Saat antrean pelayanan sedang padat, seorang ibu menggendong balita terlihat kelelahan berdiri. Sikap Anda...", [
+        { t: "Segera menawarkan tempat duduk Anda atau mengarahkannya ke kursi prioritas dengan sopan dan penuh empati.", s: 5 },
+        { t: "Memberi tahu petugas agar membantu menyediakan kursi bagi ibu tersebut.", s: 4 },
+        { t: "Menggeser posisi berdiri agar ia mendapat ruang lebih lega.", s: 3 },
+        { t: "Merasa kasihan namun tetap mempertahankan posisi antrean sendiri.", s: 2 },
+        { t: "Mengabaikan karena semua orang sama-sama menunggu giliran.", s: 1 }
+    ]),
+    createTkpQuestion("T3-03", "Prososial", "Dalam kegiatan tim, salah satu anggota tertinggal progres karena harus mengurus anggota keluarga yang dirawat di rumah sakit. Sikap Anda...", [
+        { t: "Mendoakan kesembuhan keluarganya, lalu berinisiatif membagi porsi tugasnya bersama tim agar beban tetap terkendali.", s: 5 },
+        { t: "Membantu mengerjakan bagian yang paling mendesak hingga ia kembali masuk kerja.", s: 4 },
+        { t: "Melaporkan situasi tersebut kepada ketua tim untuk penjadwalan ulang.", s: 3 },
+        { t: "Menunggu sampai ia kembali masuk untuk menyelesaikan tugasnya sendiri.", s: 2 },
+        { t: "Menganggap urusan keluarga tidak boleh memengaruhi target individu.", s: 1 }
+    ]),
+    createTkpQuestion("T3-04", "Prososial", "Anda menemukan dompet berisi identitas dan sejumlah uang di area parkir umum. Tindakan Anda...", [
+        { t: "Segera menyerahkannya ke pos keamanan/petugas resmi serta membantu menghubungi pemilik berdasarkan identitas yang ada.", s: 5 },
+        { t: "Menitipkan dompet tersebut kepada petugas keamanan terdekat agar dicatat.", s: 4 },
+        { t: "Mengumumkan penemuan barang tersebut di papan informasi sekitar.", s: 3 },
+        { t: "Menyimpannya sementara sambil menunggu ada orang yang mencari.", s: 2 },
+        { t: "Membiarkannya di tempat semula karena khawatir terlibat urusan panjang.", s: 1 }
+    ]),
+    createTkpQuestion("T3-05", "Prososial", "Ketika tim berhasil meraih penghargaan atas proyek bersama, bagaimana cara Anda menyikapi kontribusi rekan lain?", [
+        { t: "Mengapresiasi peran setiap anggota secara terbuka, termasuk rekan yang bekerja di balik layar.", s: 5 },
+        { t: "Mengucapkan selamat kepada seluruh anggota tim dalam rapat evaluasi.", s: 4 },
+        { t: "Menyampaikan terima kasih kepada ketua tim atas koordinasinya.", s: 3 },
+        { t: "Lebih menonjolkan bagian pekerjaan yang Anda kerjakan sendiri.", s: 2 },
+        { t: "Menganggap keberhasilan tersebut murni karena kerja keras pribadi.", s: 1 }
+    ]),
+    createTkpQuestion("T3-06", "Prososial", "Seorang pemohon layanan tampak kebingungan mengisi formulir digital karena keterbatasan pemahaman teknologi. Sikap Anda...", [
+        { t: "Mendampingi langkah demi langkah dengan sabar tanpa merendahkan hingga pengisian formulir selesai.", s: 5 },
+        { t: "Menjelaskan cara pengisian kolom-kolom penting pada layar perangkatnya.", s: 4 },
+        { t: "Mengarahkannya ke meja bantuan teknis yang tersedia.", s: 3 },
+        { t: "Memintanya meminta bantuan keluarga yang lebih paham teknologi.", s: 2 },
+        { t: "Menyuruhnya membaca petunjuk di layar secara mandiri.", s: 1 }
+    ]),
+    createTkpQuestion("T3-07", "Prososial", "Lingkungan sekitar mengadakan donor darah dan penggalangan buku bacaan untuk daerah terpencil. Respons Anda...", [
+        { t: "Turut berpartisipasi menyumbang serta mengajak rekan lain ikut berkontribusi secara sukarela.", s: 5 },
+        { t: "Ikut menyumbangkan buku layak baca sesuai kemampuan.", s: 4 },
+        { t: "Membantu membagikan poster kegiatan di grup komunikasi.", s: 3 },
+        { t: "Hanya melihat-lihat stan kegiatan tanpa berpartisipasi.", s: 2 },
+        { t: "Tidak tertarik karena merasa kegiatan tersebut tidak berdampak langsung.", s: 1 }
+    ]),
+    createTkpQuestion("T3-08", "Prososial", "Rekan satu divisi meminta pendapat Anda mengenai draf proposal yang masih banyak kekurangan. Sikap Anda...", [
+        { t: "Memberikan masukan perbaikan secara konstruktif, santun, dan membantu menunjukkan bagian yang bisa diperkuat.", s: 5 },
+        { t: "Menandai bagian yang perlu direvisi beserta alasan singkatnya.", s: 4 },
+        { t: "Menyarankannya membandingkan draf dengan proposal tahun sebelumnya.", s: 3 },
+        { t: "Mengatakan drafnya sudah cukup baik agar tidak menyinggung perasaannya.", s: 2 },
+        { t: "Menolak membaca karena sibuk dengan pekerjaan sendiri.", s: 1 }
+    ]),
+    createTkpQuestion("T3-09", "Prososial", "Dalam diskusi kelompok, dua anggota terlibat salah paham sehingga suasana menjadi kaku. Tindakan Anda...", [
+        { t: "Menengahi dengan empati, meluruskan maksud masing-masing pihak secara adil, dan memulihkan kebersamaan tim.", s: 5 },
+        { t: "Mengajak kedua pihak beristirahat sejenak agar suasana kembali cair.", s: 4 },
+        { t: "Mengalihkan pembicaraan ke agenda berikutnya.", s: 3 },
+        { t: "Memihak rekan yang lebih dekat secara personal.", s: 2 },
+        { t: "Membiarkan keduanya menyelesaikan masalah sendiri.", s: 1 }
+    ]),
+    createTkpQuestion("T3-10", "Prososial", "Anda memiliki materi pelatihan yang sangat bermanfaat untuk meningkatkan kecepatan kerja tim. Sikap Anda...", [
+        { t: "Membagikan materi tersebut kepada seluruh anggota tim dan membuka sesi diskusi singkat bila ada yang ingin bertanya.", s: 5 },
+        { t: "Mengunggah materi ke folder bersama agar bisa diakses rekan kerja.", s: 4 },
+        { t: "Memberikannya hanya kepada rekan yang menanyakan secara langsung.", s: 3 },
+        { t: "Menyimpannya untuk dipakai sendiri saat evaluasi kinerja.", s: 2 },
+        { t: "Merahasiakan cara kerja tersebut agar unggul dibanding rekan lain.", s: 1 }
+    ]),
+    createTkpQuestion("T3-11", "Prososial", "Ketika melihat fasilitas umum di kantor/kampus seperti keran air dibiarkan terbuka, tindakan Anda...", [
+        { t: "Segera menutup keran tersebut dan memastikan area sekitar aman agar tidak membahayakan pengguna lain.", s: 5 },
+        { t: "Menutup keran tersebut sambil berlalu.", s: 4 },
+        { t: "Melaporkan kepada petugas kebersihan yang lewat.", s: 3 },
+        { t: "Berharap orang berikutnya yang masuk akan menutupnya.", s: 2 },
+        { t: "Mengabaikan karena bukan fasilitas pribadi.", s: 1 }
+    ]),
+    createTkpQuestion("T3-12", "Prososial", "Seorang rekan tampak kewalahan menghadapi banyak pertanyaan klien sekaligus. Langkah Anda...", [
+        { t: "Menawarkan bantuan menangani sebagian pertanyaan klien sesuai prosedur agar layanan tetap cepat dan ramah.", s: 5 },
+        { t: "Membantu mencarikan data yang sedang dibutuhkan rekan tersebut.", s: 4 },
+        { t: "Menenangkan klien yang menunggu agar bersabar.", s: 3 },
+        { t: "Tetap mengerjakan tugas meja sendiri sambil sesekali melirik.", s: 2 },
+        { t: "Menganggap itu risiko bagian tugas yang ia pegang.", s: 1 }
+    ]),
+    createTkpQuestion("T3-13", "Prososial", "Saat mengadakan acara bersama, salah satu peserta memiliki pantangan makanan tertentu. Sikap Anda sebagai panitia...", [
+        { t: "Memastikan tersedia pilihan konsumsi yang aman dan layak baginya sehingga ia merasa dihargai.", s: 5 },
+        { t: "Memberi tahu menu yang mengandung bahan pantangan tersebut sebelum acara.", s: 4 },
+        { t: "Memintanya memilih sendiri menu yang aman dari hidangan umum.", s: 3 },
+        { t: "Menyarankannya membawa bekal pribadi dari rumah.", s: 2 },
+        { t: "Mengabaikan karena menu sudah dipesan seragam untuk semua.", s: 1 }
+    ]),
+
+    // --- KEPERCAYAAN DIRI (12 SOAL) ---
+    createTkpQuestion("T3-14", "Kepercayaan Diri", "Anda ditunjuk mendadak menggantikan ketua tim memaparkan rencana kerja di depan pimpinan. Sikap Anda...", [
+        { t: "Menyiapkan poin utama dengan tenang, tampil meyakinkan, dan menyampaikan paparan secara terstruktur.", s: 5 },
+        { t: "Menyampaikan materi sesuai bahan presentasi yang sudah ada dengan cukup lancar.", s: 4 },
+        { t: "Meminta waktu tambahan beberapa menit untuk membaca seluruh slide.", s: 3 },
+        { t: "Membacakan isi slide kata demi kata karena gugup.", s: 2 },
+        { t: "Menolak tugas tersebut dan meminta jadwal presentasi ditunda.", s: 1 }
+    ]),
+    createTkpQuestion("T3-15", "Kepercayaan Diri", "Ketika ide Anda dipertanyakan dalam forum resmi, bagaimana Anda merespons?", [
+        { t: "Menjelaskan argumen dan data pendukung dengan tenang, jelas, serta terbuka terhadap penyempurnaan.", s: 5 },
+        { t: "Mengulang inti gagasan dengan bahasa yang lebih sederhana.", s: 4 },
+        { t: "Menyerahkan penilaian sepenuhnya kepada pimpinan rapat.", s: 3 },
+        { t: "Langsung mencabut usulan karena takut dianggap keliru.", s: 2 },
+        { t: "Menjawab dengan nada defensif dan emosional.", s: 1 }
+    ]),
+    createTkpQuestion("T3-16", "Kepercayaan Diri", "Anda mendapat penugasan proyek baru yang menggunakan metode analisis yang belum familiar. Sikap Anda...", [
+        { t: "Optimis mampu menguasainya, segera mempelajari konsep dasarnya, dan menyusun rencana kerja terukur.", s: 5 },
+        { t: "Berdiskusi dengan rekan yang pernah memakai metode serupa sebelum memulai.", s: 4 },
+        { t: "Menjalankan bagian yang sudah dipahami sambil menunggu arahan detail.", s: 3 },
+        { t: "Merasa khawatir tidak akan mampu menyelesaikan proyek tersebut.", s: 2 },
+        { t: "Meminta dialihkan ke tugas rutin yang biasa dikerjakan.", s: 1 }
+    ]),
+    createTkpQuestion("T3-17", "Kepercayaan Diri", "Dalam situasi lapangan yang menuntut keputusan cepat tanpa sempat menghubungi atasan, tindakan Anda...", [
+        { t: "Menganalisis risiko secara cepat, mengambil keputusan tegas sesuai koridor aturan, dan siap mempertanggungjawabkannya.", s: 5 },
+        { t: "Mengambil tindakan pencegahan sementara sesuai prosedur standar.", s: 4 },
+        { t: "Berdiskusi singkat dengan rekan sejawat sebelum memutuskan.", s: 3 },
+        { t: "Menunda tindakan sampai atasan berhasil dihubungi.", s: 2 },
+        { t: "Panik dan membiarkan situasi berkembang tanpa keputusan.", s: 1 }
+    ]),
+    createTkpQuestion("T3-18", "Kepercayaan Diri", "Saat mengikuti wawancara seleksi atau uji kompetensi di hadapan panel penguji, sikap Anda...", [
+        { t: "Menjaga kontak mata yang sopan, menjawab pertanyaan secara lugas, jujur, dan menunjukkan kesiapan diri.", s: 5 },
+        { t: "Menjawab setiap pertanyaan sesuai pengalaman yang dimiliki dengan tenang.", s: 4 },
+        { t: "Menjawab singkat agar tidak salah bicara.", s: 3 },
+        { t: "Terlihat canggung dan sering ragu-ragu dalam menjawab.", s: 2 },
+        { t: "Merasa rendah diri membandingkan diri dengan peserta lain.", s: 1 }
+    ]),
+    createTkpQuestion("T3-19", "Kepercayaan Diri", "Anda menemukan solusi sederhana yang dapat memangkas waktu pemrosesan berkas hingga separuhnya. Sikap Anda...", [
+        { t: "Mempresentasikan usulan tersebut beserta simulasi hasilnya kepada atasan agar dapat diterapkan.", s: 5 },
+        { t: "Mencoba usulan tersebut pada tugas sendiri lalu menunjukkan hasilnya.", s: 4 },
+        { t: "Membahas ide tersebut secara santai saat jam istirahat.", s: 3 },
+        { t: "Menyimpan ide karena takut ditolak.", s: 2 },
+        { t: "Tetap memakai cara lama agar tidak menarik perhatian.", s: 1 }
+    ]),
+    createTkpQuestion("T3-20", "Kepercayaan Diri", "Ketika hasil kerja Anda mendapat pujian dari pimpinan di depan tim, respons Anda...", [
+        { t: "Mengucapkan terima kasih dengan rendah hati, menjadikannya motivasi menjaga kualitas, dan mengapresiasi dukungan tim.", s: 5 },
+        { t: "Menyampaikan terima kasih dengan sopan dan tersenyum.", s: 4 },
+        { t: "Mengatakan bahwa hasil tersebut hanya kebetulan berjalan lancar.", s: 3 },
+        { t: "Merasa canggung dan segera mengalihkan topik.", s: 2 },
+        { t: "Membanggakan diri secara berlebihan di hadapan rekan lain.", s: 1 }
+    ]),
+    createTkpQuestion("T3-21", "Kepercayaan Diri", "Anda diminta memimpin diskusi kelompok lintas bagian yang anggotanya lebih senior. Sikap Anda...", [
+        { t: "Memimpin jalannya diskusi secara terarah, menghormati pengalaman senior, dan memastikan keputusan rapat tercapai.", s: 5 },
+        { t: "Menyampaikan agenda rapat dengan sopan dan mempersilakan peserta berpendapat.", s: 4 },
+        { t: "Meminta salah satu peserta senior membantu mengarahkan diskusi.", s: 3 },
+        { t: "Merasa sungkan untuk mengatur alur pembicaraan.", s: 2 },
+        { t: "Menyerahkan pimpinan rapat kepada orang lain.", s: 1 }
+    ]),
+    createTkpQuestion("T3-22", "Kepercayaan Diri", "Saat menyadari ada kekeliruan perhitungan pada laporan yang sudah terkirim, tindakan Anda...", [
+        { t: "Segera menyampaikan koreksi secara terbuka disertai data perbaikan tanpa menutupi kesalahan.", s: 5 },
+        { t: "Mengirimkan versi revisi laporan secepat mungkin.", s: 4 },
+        { t: "Menunggu apakah penerima laporan menyadari kekeliruan tersebut.", s: 3 },
+        { t: "Merasa takut disalahkan sehingga menunda pelaporan.", s: 2 },
+        { t: "Menyalahkan sumber data awal atas kesalahan perhitungan.", s: 1 }
+    ]),
+    createTkpQuestion("T3-23", "Kepercayaan Diri", "Bagaimana sikap Anda ketika diberikan target kinerja yang lebih tinggi dari periode sebelumnya?", [
+        { t: "Menerima dengan keyakinan penuh, menyusun strategi kerja efektif, dan memantau progres secara berkala.", s: 5 },
+        { t: "Berusaha bekerja lebih giat agar mendekati target baru.", s: 4 },
+        { t: "Menjalankan tugas seperti biasa sambil melihat perkembangan.", s: 3 },
+        { t: "Meragukan kemampuan diri sebelum mencoba.", s: 2 },
+        { t: "Mengeluh bahwa target tersebut tidak realistis.", s: 1 }
+    ]),
+    createTkpQuestion("T3-24", "Kepercayaan Diri", "Dalam sebuah pelatihan, instruktur meminta sukarelawan mempraktikkan simulasi di depan kelas. Sikap Anda...", [
+        { t: "Mengangkat tangan dengan sigap untuk mencoba agar memperoleh umpan balik langsung.", s: 5 },
+        { t: "Maju ke depan bila belum ada peserta lain yang mengajukan diri.", s: 4 },
+        { t: "Mencatat langkah simulasi dari bangku peserta.", s: 3 },
+        { t: "Menunduk agar tidak ditunjuk oleh instruktur.", s: 2 },
+        { t: "Menolak jika diminta maju ke depan.", s: 1 }
+    ]),
+    createTkpQuestion("T3-25", "Kepercayaan Diri", "Ketika harus berkomunikasi dengan pimpinan instansi mitra melalui sambungan telepon resmi, sikap Anda...", [
+        { t: "Berbicara dengan artikulasi jelas, sopan, terstruktur, dan mencatat poin kesepakatan dengan tepat.", s: 5 },
+        { t: "Menyampaikan maksud telepon sesuai catatan yang telah disiapkan.", s: 4 },
+        { t: "Memilih mengirim pesan tertulis saja karena kurang yakin berbicara langsung.", s: 3 },
+        { t: "Berbicara terburu-buru karena gugup.", s: 2 },
+        { t: "Meminta rekan lain yang menelepon menggantikan Anda.", s: 1 }
+    ]),
+
+    // --- PENYESUAIAN DIRI (13 SOAL) ---
+    createTkpQuestion("T3-26", "Penyesuaian Diri", "Organisasi menerapkan sistem kerja digital baru menggantikan pencatatan manual yang sudah bertahun-tahun dipakai. Sikap Anda...", [
+        { t: "Antusias mempelajari sistem baru, menyesuaikan kebiasaan kerja dengan cepat, dan membantu rekan yang kesulitan.", s: 5 },
+        { t: "Mempelajari panduan sistem baru dan mulai menggunakannya secara bertahap.", s: 4 },
+        { t: "Menggunakan sistem baru sebatas fitur dasar yang diwajibkan.", s: 3 },
+        { t: "Tetap mencatat manual terlebih dahulu sebelum memindahkan ke sistem.", s: 2 },
+        { t: "Mengeluhkan perubahan sistem karena dianggap memperlambat kerja.", s: 1 }
+    ]),
+    createTkpQuestion("T3-27", "Penyesuaian Diri", "Anda ditugaskan sementara ke daerah dengan budaya komunikasi dan adat istiadat yang berbeda dari daerah asal. Sikap Anda...", [
+        { t: "Menghormati adat setempat, mempelajari tata krama lokal, dan menyesuaikan cara berinteraksi secara luwes.", s: 5 },
+        { t: "Bersikap sopan dan mengamati kebiasaan masyarakat sekitar.", s: 4 },
+        { t: "Berinteraksi seperlunya hanya terkait urusan pekerjaan.", s: 3 },
+        { t: "Merasa canggung dan sulit bergaul dengan warga setempat.", s: 2 },
+        { t: "Menganggap kebiasaan daerah asal lebih baik daripada tempat tugas baru.", s: 1 }
+    ]),
+    createTkpQuestion("T3-28", "Penyesuaian Diri", "Mendadak terjadi perubahan jadwal rapat penting yang bertepatan dengan agenda pribadi non-mendesak. Respons Anda...", [
+        { t: "Menyesuaikan ulang agenda pribadi dengan lapang dada agar dapat hadir penuh dalam rapat tersebut.", s: 5 },
+        { t: "Hadir dalam rapat sesuai jadwal baru setelah mengatur ulang waktu.", s: 4 },
+        { t: "Meminta izin bergabung sedikit terlambat bila diperlukan.", s: 3 },
+        { t: "Mengeluhkan perubahan jadwal yang mendadak kepada rekan kerja.", s: 2 },
+        { t: "Tidak hadir karena sudah memiliki rencana pribadi sebelumnya.", s: 1 }
+    ]),
+    createTkpQuestion("T3-29", "Penyesuaian Diri", "Anda bergabung dalam tim proyek yang anggotanya berasal dari berbagai disiplin ilmu dan gaya kerja berbeda. Sikap Anda...", [
+        { t: "Terbuka memahami sudut pandang tiap bidang dan menyelaraskan ritme kerja demi tujuan bersama.", s: 5 },
+        { t: "Menjalankan peran sesuai keahlian sambil menghargai pendapat anggota lain.", s: 4 },
+        { t: "Bekerja fokus pada bagian masing-masing sesuai pembagian tugas.", s: 3 },
+        { t: "Merasa sulit menyatukan cara kerja dengan latar belakang berbeda.", s: 2 },
+        { t: "Memaksakan standar kerja bidang sendiri kepada seluruh tim.", s: 1 }
+    ]),
+    createTkpQuestion("T3-30", "Penyesuaian Diri", "Karena pemeliharaan jaringan, tim harus bekerja sementara dari ruang kerja alternatif dengan kapasitas terbatas. Sikap Anda...", [
+        { t: "Menata perlengkapan kerja secara ringkas, menjaga kenyamanan bersama, dan tetap produktif.", s: 5 },
+        { t: "Menerima penempatan sementara tersebut dan tetap menyelesaikan tugas.", s: 4 },
+        { t: "Bekerja seadanya menunggu ruang utama kembali normal.", s: 3 },
+        { t: "Merasa tidak nyaman sehingga produktivitas menurun drastis.", s: 2 },
+        { t: "Mengajukan pulang lebih awal karena ruang kerja kurang memadai.", s: 1 }
+    ]),
+    createTkpQuestion("T3-31", "Penyesuaian Diri", "Atasan baru memiliki gaya kepemimpinan yang lebih rinci dan terstruktur dibanding atasan sebelumnya. Sikap Anda...", [
+        { t: "Cepat menyesuaikan format pelaporan dan komunikasi kerja mengikuti standar kepemimpinan yang baru.", s: 5 },
+        { t: "Mematuhi arahan atasan baru meskipun perlu penyesuaian kebiasaan.", s: 4 },
+        { t: "Menjalankan tugas seperti biasa sambil mengamati pola kerja atasan baru.", s: 3 },
+        { t: "Merasa terbebani karena terbiasa dengan gaya atasan lama.", s: 2 },
+        { t: "Sering membanding-bandingkan kebijakan baru dengan kebijakan lama.", s: 1 }
+    ]),
+    createTkpQuestion("T3-32", "Penyesuaian Diri", "Standar operasional pelayanan diperbarui untuk mempercepat waktu tunggu masyarakat. Langkah Anda...", [
+        { t: "Segera mempelajari alur baru, berlatih menerapkannya dengan tepat, dan memastikan pelayanan berjalan lancar.", s: 5 },
+        { t: "Membaca edaran pembaruan standar dan menerapkannya saat bertugas.", s: 4 },
+        { t: "Bertanya kepada rekan bila menemukan kasus baru di lapangan.", s: 3 },
+        { t: "Sesekali masih menggunakan alur lama karena lupa.", s: 2 },
+        { t: "Menganggap standar lama sudah cukup baik sehingga tidak perlu diubah.", s: 1 }
+    ]),
+    createTkpQuestion("T3-33", "Penyesuaian Diri", "Dalam perjalanan dinas, cuaca buruk menyebabkan rute perjalanan harus dialihkan dan waktu tempuh bertambah. Sikap Anda...", [
+        { t: "Tetap tenang menyesuaikan jadwal kegiatan dan menginformasikan estimasi waktu tiba secara jelas.", s: 5 },
+        { t: "Menerima perubahan rute demi keselamatan perjalanan.", s: 4 },
+        { t: "Beristirahat selama perjalanan sambil menunggu tiba di tujuan.", s: 3 },
+        { t: "Merasa kesal karena rencana waktu menjadi berantakan.", s: 2 },
+        { t: "Mengeluh sepanjang perjalanan kepada rekan serombongan.", s: 1 }
+    ]),
+    createTkpQuestion("T3-34", "Penyesuaian Diri", "Peran Anda dalam tim digeser dari bagian penyusunan konsep menjadi bagian verifikasi lapangan. Respons Anda...", [
+        { t: "Menyambut peran baru sebagai kesempatan memperluas wawasan dan segera beradaptasi dengan tugas lapangan.", s: 5 },
+        { t: "Menjalankan tugas verifikasi lapangan sesuai petunjuk teknis.", s: 4 },
+        { t: "Meminta pendampingan pada hari-hari pertama bertugas.", s: 3 },
+        { t: "Merasa kurang cocok bekerja di lapangan.", s: 2 },
+        { t: "Menolak perpindahan peran tersebut.", s: 1 }
+    ]),
+    createTkpQuestion("T3-35", "Penyesuaian Diri", "Ketika teknologi kecerdasan buatan dan otomasi mulai diterapkan dalam pengolahan data kantor, sikap Anda...", [
+        { t: "Belajar memanfaatkan perangkat tersebut secara bijak dan akurat untuk meningkatkan kualitas analisis kerja.", s: 5 },
+        { t: "Mengikuti pelatihan dasar penggunaan perangkat baru tersebut.", s: 4 },
+        { t: "Menggunakannya hanya bila diperintahkan oleh atasan.", s: 3 },
+        { t: "Khawatir perangkat baru akan menggantikan peran manusia.", s: 2 },
+        { t: "Menolak penggunaan teknologi baru dalam pekerjaan.", s: 1 }
+    ]),
+    createTkpQuestion("T3-36", "Penyesuaian Diri", "Kelompok kerja Anda kedatangan anggota baru yang memiliki ritme kerja sangat cepat dan lugas. Sikap Anda...", [
+        { t: "Menyelaraskan komunikasi dan pembagian alur kerja agar kecepatan dan ketelitian tim tetap seimbang.", s: 5 },
+        { t: "Menghargai gaya kerjanya dan menjaga koordinasi rutin.", s: 4 },
+        { t: "Bekerja sesuai kecepatan masing-masing selama hasil sesuai target.", s: 3 },
+        { t: "Merasa tertekan melihat rekan baru bekerja lebih cepat.", s: 2 },
+        { t: "Menghindari kerja sama satu paket dengannya.", s: 1 }
+    ]),
+    createTkpQuestion("T3-37", "Penyesuaian Diri", "Kebijakan efisiensi anggaran mengharuskan tim memaksimalkan sarana yang ada tanpa pengadaan baru. Tindakan Anda...", [
+        { t: "Beradaptasi dengan mengoptimalkan penggunaan aset yang tersedia secara kreatif dan tertib.", s: 5 },
+        { t: "Menghemat pemakaian perlengkapan kerja sehari-hari.", s: 4 },
+        { t: "Menyesuaikan rencana kegiatan mengikuti pagu anggaran yang tersedia.", s: 3 },
+        { t: "Mengurangi frekuensi kegiatan karena keterbatasan sarana.", s: 2 },
+        { t: "Menunda pekerjaan dengan alasan fasilitas kurang mendukung.", s: 1 }
+    ]),
+    createTkpQuestion("T3-38", "Penyesuaian Diri", "Saat menghadapi perubahan format evaluasi kinerja di akhir tahun, sikap Anda...", [
+        { t: "Mempelajari indikator penilaian baru dan menyusun dokumentasi capaian kerja secara rapi sesuai format.", s: 5 },
+        { t: "Mengisi formulir evaluasi baru sesuai petunjuk yang diberikan.", s: 4 },
+        { t: "Menanyakan contoh pengisian kepada bagian kepegawaian.", s: 3 },
+        { t: "Merasa repot karena harus menyusun ulang bukti kerja.", s: 2 },
+        { t: "Mengumpulkan berkas seadanya dengan format lama.", s: 1 }
+    ]),
+
+    // --- PENGENDALIAN DIRI (12 SOAL) ---
+    createTkpQuestion("T3-39", "Pengendalian Diri", "Seorang pengunjung meluapkan kemarahan dengan kata-kata kasar karena berkasnya belum memenuhi syarat. Sikap Anda...", [
+        { t: "Tetap tenang, tidak terpancing emosi, mendengarkan keluhannya dengan sabar, lalu menjelaskan solusi kelengkapan berkas secara santun.", s: 5 },
+        { t: "Menjaga nada bicara tetap rendah dan menjelaskan aturan yang berlaku.", s: 4 },
+        { t: "Mempersilakannya duduk tenang terlebih dahulu sebelum berdialog.", s: 3 },
+        { t: "Menahan amarah dalam diam dengan wajah tegang.", s: 2 },
+        { t: "Membalas dengan nada tinggi karena merasa tidak dihargai.", s: 1 }
+    ]),
+    createTkpQuestion("T3-40", "Pengendalian Diri", "Menjelang batas waktu pengumpulan laporan, komputer mengalami gangguan teknis sehingga sebagian data harus diulang. Respons Anda...", [
+        { t: "Menarik napas untuk menenangkan diri, segera memulihkan cadangan data, dan menyusun ulang bagian yang hilang secara fokus.", s: 5 },
+        { t: "Segera mengetik ulang bagian yang hilang agar tetap selesai tepat waktu.", s: 4 },
+        { t: "Meminta bantuan teknisi sambil menenangkan pikiran.", s: 3 },
+        { t: "Merasa panik sehingga banyak melakukan kesalahan ketik.", s: 2 },
+        { t: "Memukul meja karena kesal dan menghentikan pekerjaan.", s: 1 }
+    ]),
+    createTkpQuestion("T3-41", "Pengendalian Diri", "Dalam rapat koordinasi, pendapat Anda dipotong dan dianggap kurang relevan oleh salah satu peserta. Sikap Anda...", [
+        { t: "Menjaga ketenangan sikap, menyimak hingga ia selesai berbicara, lalu menjelaskan sudut pandang Anda secara objektif.", s: 5 },
+        { t: "Menahan diri untuk tidak membalas komentar secara emosional.", s: 4 },
+        { t: "Mencatat poin keberatan tersebut untuk dibahas di akhir rapat.", s: 3 },
+        { t: "Menunjukkan raut wajah kecewa dan berhenti berpartisipasi.", s: 2 },
+        { t: "Langsung berdebat keras mempertahankan pendapat.", s: 1 }
+    ]),
+    createTkpQuestion("T3-42", "Pengendalian Diri", "Anda mendapat tawaran imbalan pribadi dari pihak luar agar mempercepat urutan proses administrasi. Sikap Anda...", [
+        { t: "Menolak dengan tegas namun sopan, menjaga integritas diri, dan memproses berkas sesuai urutan antrean resmi.", s: 5 },
+        { t: "Menolak pemberian tersebut dan tetap bekerja sesuai prosedur.", s: 4 },
+        { t: "Menjelaskan bahwa layanan tidak dipungut biaya tambahan.", s: 3 },
+        { t: "Merasa bimbang sejenak sebelum akhirnya menolak.", s: 2 },
+        { t: "Menerima tawaran tersebut demi keuntungan pribadi.", s: 1 }
+    ]),
+    createTkpQuestion("T3-43", "Pengendalian Diri", "Ketika lelah setelah bekerja seharian dan anggota keluarga/rekan menanyakan hal berulang kali, sikap Anda...", [
+        { t: "Mengendalikan rasa lelah, tetap menjawab dengan sabar dan ramah, lalu meminta waktu beristirahat sejenak bila perlu.", s: 5 },
+        { t: "Menjawab pertanyaan tersebut secara singkat dan sopan.", s: 4 },
+        { t: "Menyarankan untuk membahasnya kembali setelah Anda beristirahat.", s: 3 },
+        { t: "Menjawab dengan nada ketus karena kelelahan.", s: 2 },
+        { t: "Melampiaskan rasa lelah dengan marah-marah.", s: 1 }
+    ]),
+    createTkpQuestion("T3-44", "Pengendalian Diri", "Hasil evaluasi menunjukkan nilai tim Anda berada di urutan tengah meskipun sudah bekerja keras. Sikap Anda...", [
+        { t: "Mengelola kekecewaan secara dewasa, menganalisis aspek yang perlu diperbaiki, dan memotivasi diri untuk lebih baik.", s: 5 },
+        { t: "Menerima hasil evaluasi dengan lapang dada.", s: 4 },
+        { t: "Meminta masukan rinci dari tim penilai sebagai bahan belajar.", s: 3 },
+        { t: "Merasa murung dan kehilangan semangat kerja beberapa hari.", s: 2 },
+        { t: "Menuduh tim penilai bersikap tidak objektif.", s: 1 }
+    ]),
+    createTkpQuestion("T3-45", "Pengendalian Diri", "Saat mengemudi di jalan yang macet parah menuju lokasi ujian atau pertemuan penting, sikap Anda...", [
+        { t: "Tetap sabar mematuhi rambu lalu lintas, menjaga emosi tetap stabil, dan mengabari pihak terkait secara sopan bila berpotensi terlambat.", s: 5 },
+        { t: "Menjaga jarak aman dan mendengarkan audio yang menenangkan.", s: 4 },
+        { t: "Mencari jalur alternatif yang resmi dan aman.", s: 3 },
+        { t: "Sering membunyikan klakson karena tidak sabar.", s: 2 },
+        { t: "Menerobos bahu jalan agar cepat sampai.", s: 1 }
+    ]),
+    createTkpQuestion("T3-46", "Pengendalian Diri", "Rekan kerja secara tidak sengaja menumpahkan minuman di dekat berkas kerja Anda. Respons Anda...", [
+        { t: "Tetap tenang, segera mengamankan berkas, dan membantu membersihkan meja tanpa memarahi rekan tersebut.", s: 5 },
+        { t: "Mengamankan berkas dengan cepat dan menerima permintaan maafnya.", s: 4 },
+        { t: "Meminta rekan tersebut segera mengelap meja.", s: 3 },
+        { t: "Menggerutu kesal sambil membersihkan berkas.", s: 2 },
+        { t: "Memarahinya di depan rekan-rekan lain.", s: 1 }
+    ]),
+    createTkpQuestion("T3-47", "Pengendalian Diri", "Di media sosial beredar komentar negatif yang menyudutkan instansi tempat Anda bernaung. Sikap Anda...", [
+        { t: "Menahan diri untuk tidak terpancing berdebat emosional di kolom komentar dan meneruskan informasi ke bagian kehumasan resmi.", s: 5 },
+        { t: "Tidak ikut memperkeruh suasana dengan komentar balasan.", s: 4 },
+        { t: "Memastikan kebenaran informasi sebelum bersikap.", s: 3 },
+        { t: "Merasa kesal dan membagikan unggahan tersebut ke grup pribadi.", s: 2 },
+        { t: "Membalas komentar warganet dengan kata-kata kasar.", s: 1 }
+    ]),
+    createTkpQuestion("T3-48", "Pengendalian Diri", "Ketika pekerjaan menuntut ketelitian tinggi dalam waktu lama sehingga muncul rasa jenuh, tindakan Anda...", [
+        { t: "Melakukan peregangan singkat 1–2 menit untuk menyegarkan fokus lalu kembali memeriksa pekerjaan dengan teliti.", s: 5 },
+        { t: "Tetap bertahan menyelesaikan tugas hingga tuntas sebelum istirahat.", s: 4 },
+        { t: "Minum air putih sejenak untuk menjaga konsentrasi.", s: 3 },
+        { t: "Mengerjakan secara terburu-buru agar cepat selesai.", s: 2 },
+        { t: "Meninggalkan pekerjaan sebelum selesai karena bosan.", s: 1 }
+    ]),
+    createTkpQuestion("T3-49", "Pengendalian Diri", "Atasan memberikan revisi berulang kali pada konsep acara yang sudah Anda susun. Sikap Anda...", [
+        { t: "Menjaga kesabaran dan profesionalisme, mencatat setiap masukan revisi dengan cermat, dan menyempurnakan konsep.", s: 5 },
+        { t: "Melakukan revisi sesuai arahan atasan dengan tenang.", s: 4 },
+        { t: "Menanyakan batasan akhir revisi agar jadwal persiapan tetap terjaga.", s: 3 },
+        { t: "Merasa kesal dalam hati karena merasa kerja keras tidak dihargai.", s: 2 },
+        { t: "Mengeluh di depan rekan kerja bahwa atasan terlalu banyak menuntut.", s: 1 }
+    ]),
+    createTkpQuestion("T3-50", "Pengendalian Diri", "Saat menghadapi situasi darurat kecil seperti padamnya listrik saat acara berlangsung, langkah Anda...", [
+        { t: "Tetap tenang mengendalikan situasi, menenangkan peserta agar tidak panik, dan berkoordinasi menyalakan daya cadangan.", s: 5 },
+        { t: "Segera menghubungi petugas teknisi gedung untuk penanganan.", s: 4 },
+        { t: "Menunggu di tempat hingga listrik kembali menyala.", s: 3 },
+        { t: "Terlihat gugup dan bingung harus berbuat apa.", s: 2 },
+        { t: "Ikut panik dan meninggalkan ruangan acara.", s: 1 }
+    ])
+];
+
+// ============================================================================
+// SUBTES 3: TES KECERMATAN GAMBAR 2 SILUET HITAM PUTIH
+// PERSIS SEPERTI gambar_2.html (5 SET × 10 KOLOM + VISUAL_EMOJI_MAP)
+// ============================================================================
+const BANK_DATABASE = {
+    set_1: [
+        ["🚗", "✈️", "⚓", "⚡", "🎸"],
+        ["🍎", "🍌", "🍄", "🌵", "☂️"],
+        ["🌙", "⭐", "🔑", "💡", "⏰"],
+        ["🛹", "🥊", "🎯", "🔔", "👑"],
+        ["💻", "📱", "🎧", "🏹", "🧭"],
+        ["👕", "🧢", "🕶️", "🎒", "🧦"],
+        ["🍔", "🍕", "🍦", "☕", "🍩"],
+        ["🎹", "🥁", "🎻", "🎷", "🎺"],
+        ["⬛", "⚪", "🔺", "➕", "♠️"],
+        ["🐍", "🐢", "🦅", "🐟", "🐸"]
+    ],
+    set_2: [
+        ["🚜", "🚢", "🚁", "🚲", "🚀"],
+        ["🍓", "🍍", "🥑", "🌽", "🌶️"],
+        ["☁️", "❄️", "🌪️", "🔥", "🌈"],
+        ["🏊‍♂️", "🏋️‍♂️", "🎳", "🏆", "➗"],
+        ["🔌", "🖥️", "🔦", "🔋", "🧲"],
+        ["👔", "🧥", "👟", "👜", "🥿"],
+        ["🌭", "🍿", "🥪", "🍗", "🥐"],
+        ["🪗", "🪘", "📯", "🎼", "🎙️"],
+        ["🔶", "🛑", "⭐", "❤️", "♾️"],
+        ["🐙", "🦀", "🦒", "🦋", "🦉"]
+    ],
+    set_3: [
+        ["⛵", "🚁", "🚂", "✈️", "🚲"],
+        ["🍋", "🍇", "🥕", "🍄", "🥑"],
+        ["🌍", "🛰️", "🛸", "🔭", "☄️"],
+        ["🎯", "🏹", "🥊", "🛹", "🏆"],
+        ["TV", "☎️", "💡", "⏰", "🔌"],
+        ["💍", "🎩", "👑", "☂️", "🎒"],
+        ["🥨", "🍕", "🍦", " waffle ", "🍩"],
+        ["🎻", "🥁", "🎺", "🎹", "🎧"],
+        ["♠️", "⬛", "🔺", "⚪", "➕"],
+        ["🦁", "🐘", "🐍", "🐻", "🐧"]
+    ],
+    set_4: [
+        ["缆车", "⛵", "🚨", "🛵", "🚢"],
+        ["🍆", "🥕", "🥦", "🌽", "🍓"],
+        ["🌋", "🏔️", "⛺", "🌅", "🌊"],
+        ["🏹", "🎗️", "🥊", "🎯", "🏆"],
+        ["🔦", "🔍", "🔑", "🕯️", "⏰"],
+        ["👝", "☂️", "👓", "🧦", "🎓"],
+        ["🍜", "🍕", "🍡", "🍣", "🍦"],
+        ["🎹", "🎷", "🎤", "🥁", "🪗"],
+        ["♾️", "⬛", "🌙", "➕", "✖️"],
+        ["🦩", "🐧", "🦇", "🦅", "🦉"]
+    ],
+    set_5: [
+        ["🛺", "🚅", "🚂", "🚇", "🚁"],
+        ["🍇", "🥑", "🍍", "🍄", "🍌"],
+        ["☄️", "🪐", "☀️", "☁️", "🌙"],
+        ["🏉", "🎳", "🥊", "🎯", "🏸"],
+        ["📡", "💾", "📷", "⌨️", "🖱️"],
+        ["🥿", "☂️", "🎒", "👔", "👢"],
+        ["🍪", "🥧", "🎂", "🍨", "🍮"],
+        ["🎷", "🪘", "🎼", "🪕", "🎹"],
+        ["⬛", "🛑", "⭐", "🔺", "⚪"],
+        ["Zebra", "🦛", "🦏", "🐘", "🦒"]
+    ]
+};
+
+const VISUAL_EMOJI_MAP = {
+    "Pretzel": "🥨", "缆车": "🚠", " waffle ": "🧇", "Sushi": "🍣", "Bento": "🍱", "Ramen": "🍜",
+    "Flamingo": "🦩", "Penguin": "🐧", "Subway": "🚇", "Zebra": "🦓", "BulletTrain": "🚅", "Trolley": "🚋",
+    "Kiwi": "🥝", "Melon": "🍈", "Plum": "🫐", "Fig": "🍇", "Comet": "☄️", "Meteor": "🌠",
+    "Badminton": "🏸", "Volleyball": "🏐", "Rugby": "🏉", "Golf": "⚙️", "Bowling": "🎳",
+    "Keyboard": "⌨️", "Mouse": "🖱️", "Router": "📡", "HardDisk": "💾", "Webcam": "📷",
+    "Belt": "🦺", "Tie": "👔", "Boots": "👢", "Slippers": "🥿", "Umbrella": "☂️",
+    "IceCream": "🍨", "Pudding": "🍮", "Cookie": "🍪", "Pie": "🥧", "Cake": "🎂",
+    "Harp": "🪕", "Accordion": "🪗", "Clarinet": "🎷", "Tambourine": "🪘", "Xylophone": "🎼",
+    "Triangle": "🔺", "Circle": "⚪", "Square": "⬛", "Hexagon": "🛑", "Octagon": "💠",
+    "Elephant": "🐘", "Giraffe": "🦒", "Hippo": "🦛", "Rhino": "🦏"
+};
+
+function getVisualChar(c) {
+    return VISUAL_EMOJI_MAP[c] || c;
+}
+
+// ============================================================================
+// STATE & VARIABEL GLOBAL
+// ============================================================================
+let pName = "";
+let currentSessionId = "";
+let selectedSetKey = "set_1";
+let activeStage = "LOGIN"; // LOGIN | KECERDASAN | TKP | KECERMATAN | RESULT
+let catCurrentIndex = 0;
+let answersKecerdasan = {};
+let answersTkp = {};
+
+let catTimerInterval = null;
+let catSecondsLeft = 0;
+let isAutoNextLocked = false;
+
+// State Tes Kecermatan (persis gambar_2.html)
+let MASTER_BANK = [];
+let currentIdx = 0;
+let timerLeft = 60;
+let interval = null;
+let prepInterval = null;
+let results = [];
+let activeChars = [];
+let currentCorrectLabel = "";
+let chartInstance = null;
+let isDataSubmitted = false;
+let lastPayload = null;
+let modalConfirmCb = null;
+
+window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("modalCancelBtn").onclick = closeModal;
+    document.getElementById("modalConfirmBtn").onclick = () => {
+        const cb = modalConfirmCb;
+        closeModal();
+        if (typeof cb === "function") cb();
+    };
+    window.addEventListener("keydown", handleGlobalKeydown);
+});
+
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function saveLocalProgress() {
+    try {
+        localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify({
+            pName,
+            currentSessionId,
+            selectedSetKey,
+            answersKecerdasan,
+            answersTkp,
+            results
+        }));
+    } catch (_) {}
+}
+
+function saveFallbackPayload(payload) {
+    try {
+        localStorage.setItem(STORAGE_FALLBACK_KEY, JSON.stringify(payload));
+    } catch (_) {}
+}
+
+function showModal(title, message, onConfirm, confirmText = "Ya, Lanjutkan") {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalMessage").textContent = message;
+    document.getElementById("modalConfirmBtn").textContent = confirmText;
+    modalConfirmCb = onConfirm;
+    const m = document.getElementById("customModal");
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+}
+
+function closeModal() {
+    const m = document.getElementById("customModal");
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+    modalConfirmCb = null;
+}
+
+function stopAllTimers() {
+    if (catTimerInterval) { clearInterval(catTimerInterval); catTimerInterval = null; }
+    if (interval) { clearInterval(interval); interval = null; }
+    if (prepInterval) { clearInterval(prepInterval); prepInterval = null; }
+    document.getElementById("prepOverlay").classList.add("hidden");
+    document.getElementById("prepOverlay").classList.remove("flex");
+    document.getElementById("globalTimerBox").classList.remove("timer-warn");
+}
+
+// ============================================================================
+// 1. MULAI SIMULASI DARI LOGIN RINGKAS
+// ============================================================================
+function startSimulation() {
+    const inputEl = document.getElementById("username");
+    const errEl = document.getElementById("loginErrorMsg");
+    const rawName = inputEl.value.trim();
+
+    if (!rawName) {
+        errEl.textContent = "Nama Lengkap Siswa wajib diisi!";
+        errEl.classList.remove("hidden");
+        inputEl.focus();
+        return;
+    }
+    errEl.classList.add("hidden");
+
+    pName = rawName.toUpperCase();
+    selectedSetKey = document.getElementById("kategoriSoal").value;
+    currentSessionId = "SES-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+    isDataSubmitted = false;
+
+    answersKecerdasan = {};
+    answersTkp = {};
+    results = Array.from({ length: 10 }, () => ({ t: 0, b: 0, s: 0 }));
+
+    // Persis gambar_2.html: urut 10 kolom sesuai BANK_DATABASE[katKey] dengan getVisualChar
+    MASTER_BANK = BANK_DATABASE[selectedSetKey].map(set => set.map(getVisualChar));
+    saveLocalProgress();
+
+    document.getElementById("activeParticipantName").textContent = pName;
+    document.getElementById("secLogin").classList.add("hidden");
+    document.getElementById("examProgressBar").classList.remove("hidden");
+    document.getElementById("headerSubtestBadge").classList.remove("hidden");
+
+    enterKecerdasanSubtest();
+}
+
+function updateStepPills(stage) {
+    const stages = ["KECERDASAN", "TKP", "KECERMATAN"];
+    stages.forEach((st, idx) => {
+        const pill = document.getElementById(`stepPill_${idx + 1}`);
+        if (st === stage) {
+            pill.className = "px-3 py-1.5 rounded-lg text-white font-extrabold";
+            pill.style.backgroundColor = "#0b2340";
+        } else if (stages.indexOf(stage) > idx) {
+            pill.className = "px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold";
+            pill.style.backgroundColor = "";
+        } else {
+            pill.className = "px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-bold";
+            pill.style.backgroundColor = "";
+        }
+    });
+}
+
+// ============================================================================
+// 2. SUBTES 1 (KECERDASAN + PU 35 MENIT) & SUBTES 2 (TKP 30 MENIT)
+// ============================================================================
+function enterKecerdasanSubtest() {
+    stopAllTimers();
+    activeStage = "KECERDASAN";
+    catCurrentIndex = 0;
+    updateStepPills("KECERDASAN");
+
+    document.getElementById("headerSubtestBadge").textContent = "SUBTES 1: KECERDASAN + PU";
+    document.getElementById("secCatExam").classList.remove("hidden");
+    document.getElementById("secKecermatan").classList.add("hidden");
+    document.getElementById("secResult").classList.add("hidden");
+
+    document.getElementById("btnProceedNextSubtest").textContent = "Lanjut ke Tes Kepribadian (TKP) →";
+    document.getElementById("asideProceedBtn").textContent = "Lanjut ke Tes Kepribadian (TKP) →";
+
+    renderCatQuestion(0);
+    startCatTimer(35 * 60);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function enterTkpSubtest() {
+    stopAllTimers();
+    activeStage = "TKP";
+    catCurrentIndex = 0;
+    updateStepPills("TKP");
+
+    document.getElementById("headerSubtestBadge").textContent = "SUBTES 2: KEPRIBADIAN (TKP)";
+    document.getElementById("secCatExam").classList.remove("hidden");
+    document.getElementById("secKecermatan").classList.add("hidden");
+    document.getElementById("secResult").classList.add("hidden");
+
+    document.getElementById("btnProceedNextSubtest").textContent = "Lanjut ke Tes Kecermatan GBR 2 →";
+    document.getElementById("asideProceedBtn").textContent = "Lanjut ke Tes Kecermatan GBR 2 →";
+
+    renderCatQuestion(0);
+    startCatTimer(30 * 60);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function getActiveCatBank() {
+    return activeStage === "KECERDASAN" ? KECERDASAN_BANK : TKP_BANK;
+}
+
+function getActiveCatAnswers() {
+    return activeStage === "KECERDASAN" ? answersKecerdasan : answersTkp;
+}
+
+function renderCatQuestion(idx) {
+    const bank = getActiveCatBank();
+    const ansMap = getActiveCatAnswers();
+    catCurrentIndex = idx;
+    const q = bank[idx];
+    const selectedLetter = ansMap[q.id];
+    const letters = ["A", "B", "C", "D", "E"];
+
+    document.getElementById("qBadgeNumber").textContent = `Soal ${idx + 1} / ${bank.length}`;
+    document.getElementById("qBadgeSubtes").textContent = activeStage === "KECERDASAN" ? "KECERDASAN" : "TKP";
+    document.getElementById("qBadgeTopic").textContent = q.topic || `Kategori: ${q.category}`;
+    document.getElementById("qPromptText").textContent = q.prompt;
+
+    const stimBox = document.getElementById("qStimulusSvgBox");
+    if (q.stimulusSvg) {
+        stimBox.innerHTML = q.stimulusSvg;
+        stimBox.classList.remove("hidden");
+    } else {
+        stimBox.innerHTML = "";
+        stimBox.classList.add("hidden");
+    }
+
+    const optContainer = document.getElementById("qOptionsContainer");
+    optContainer.innerHTML = "";
+
+    if (q.isVisualOptions && Array.isArray(q.optionsSvg)) {
+        optContainer.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3";
+        q.optionsSvg.forEach((svgCode, i) => {
+            const letter = letters[i];
+            const isSelected = selectedLetter === letter;
+            const card = document.createElement("div");
+            card.className = `opt-card border-2 rounded-xl p-2.5 flex flex-col items-center justify-between bg-white ${isSelected ? "selected" : "border-slate-200"}`;
+            card.innerHTML = `
+                <div class="w-full flex items-center justify-between mb-1.5">
+                    <span class="w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center ${isSelected ? "text-white" : "bg-slate-100 text-slate-800 border border-slate-300"}"
+                          style="${isSelected ? "background-color:#0b2340;" : ""}">${letter}</span>
+                    <span class="text-[10px] font-bold text-slate-400">${q.options[i]}</span>
+                </div>
+                <div class="svg-container w-full">${svgCode}</div>
+            `;
+            card.onclick = () => selectCatOption(letter);
+            optContainer.appendChild(card);
+        });
+    } else {
+        optContainer.className = "space-y-2.5";
+        q.options.forEach((text, i) => {
+            const letter = letters[i];
+            const isSelected = selectedLetter === letter;
+            const row = document.createElement("div");
+            row.className = `opt-card border-2 rounded-xl p-3.5 flex items-start gap-3 bg-white ${isSelected ? "selected" : "border-slate-200"}`;
+            row.innerHTML = `
+                <span class="min-w-[28px] h-7 rounded-lg text-xs font-black flex items-center justify-center flex-shrink-0 ${isSelected ? "text-white" : "bg-slate-100 text-slate-800 border border-slate-300"}"
+                      style="${isSelected ? "background-color:#0b2340;" : ""}">${letter}</span>
+                <span class="text-sm leading-snug pt-0.5">${text}</span>
+            `;
+            row.onclick = () => selectCatOption(letter);
+            optContainer.appendChild(row);
+        });
+    }
+
+    document.getElementById("btnPrevQ").disabled = idx === 0;
+    document.getElementById("btnNextQ").textContent = idx === bank.length - 1 ? "Selesai Subtes ✓" : "Berikutnya →";
+    renderCatNavGrid();
+}
+
+function selectCatOption(letter) {
+    if (isAutoNextLocked) return;
+    const bank = getActiveCatBank();
+    const ansMap = getActiveCatAnswers();
+    const q = bank[catCurrentIndex];
+
+    ansMap[q.id] = letter;
+    saveLocalProgress();
+    renderCatQuestion(catCurrentIndex);
+
+    const autoNext = document.getElementById("chkAutoNext").checked;
+    if (autoNext && catCurrentIndex < bank.length - 1) {
+        isAutoNextLocked = true;
+        setTimeout(() => {
+            isAutoNextLocked = false;
+            if (catCurrentIndex < bank.length - 1) {
+                renderCatQuestion(catCurrentIndex + 1);
+            }
+        }, 200);
+    }
+}
+
+function renderCatNavGrid() {
+    const bank = getActiveCatBank();
+    const ansMap = getActiveCatAnswers();
+    const grid = document.getElementById("catNavGrid");
+    let answered = 0;
+
+    grid.innerHTML = bank.map((q, i) => {
+        const filled = Boolean(ansMap[q.id]);
+        if (filled) answered++;
+        const isCurrent = i === catCurrentIndex;
+        let cls = "h-7 rounded text-[11px] font-extrabold flex items-center justify-center border cursor-pointer ";
+        cls += filled ? "text-white border-slate-900 " : "bg-white text-slate-700 border-slate-300 hover:border-slate-900 ";
+        if (isCurrent) cls += "ring-2 ring-amber-500 ";
+        const bgStyle = filled ? "background-color:#0b2340;" : "";
+        return `<button type="button" onclick="renderCatQuestion(${i})" style="${bgStyle}" class="${cls}">${i + 1}</button>`;
+    }).join("");
+
+    document.getElementById("countAnswered").textContent = answered;
+    document.getElementById("countEmpty").textContent = bank.length - answered;
+    document.getElementById("countTotal").textContent = bank.length;
+}
+
+function prevCatQuestion() {
+    if (!isAutoNextLocked && catCurrentIndex > 0) renderCatQuestion(catCurrentIndex - 1);
+}
+
+function nextCatQuestion() {
+    if (isAutoNextLocked) return;
+    const bank = getActiveCatBank();
+    if (catCurrentIndex < bank.length - 1) {
+        renderCatQuestion(catCurrentIndex + 1);
+    } else {
+        confirmFinishCurrentCatSubtest();
+    }
+}
+
+function startCatTimer(totalSec) {
+    stopAllTimers();
+    catSecondsLeft = totalSec;
+    updateGlobalTimer(catSecondsLeft);
+    catTimerInterval = setInterval(() => {
+        catSecondsLeft--;
+        updateGlobalTimer(catSecondsLeft);
+        if (catSecondsLeft <= 0) {
+            stopAllTimers();
+            proceedAfterCatSubtest();
+        }
+    }, 1000);
+}
+
+function updateGlobalTimer(sec) {
+    const m = Math.floor(Math.max(0, sec) / 60);
+    const s = Math.max(0, sec) % 60;
+    const box = document.getElementById("globalTimerBox");
+    box.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    box.classList.toggle("timer-warn", sec > 0 && sec <= 60);
+}
+
+function confirmFinishCurrentCatSubtest() {
+    const bank = getActiveCatBank();
+    const ansMap = getActiveCatAnswers();
+    const empty = bank.length - Object.keys(ansMap).length;
+    const nextLabel = activeStage === "KECERDASAN" ? "Tes Kepribadian (TKP)" : "Tes Kecermatan Gambar 2";
+    const msg = empty > 0
+        ? `Masih ada ${empty} soal yang belum dijawab. Lanjut ke ${nextLabel} sekarang?`
+        : `Semua ${bank.length} soal telah dijawab. Lanjut ke ${nextLabel}?`;
+
+    showModal(`Lanjut ke ${nextLabel}`, msg, proceedAfterCatSubtest, "Ya, Lanjutkan");
+}
+
+function proceedAfterCatSubtest() {
+    stopAllTimers();
+    if (activeStage === "KECERDASAN") {
+        enterTkpSubtest();
+    } else if (activeStage === "TKP") {
+        enterKecermatanSubtest();
+    }
+}
+
+// ============================================================================
+// 3. SUBTES 3: TES KECERMATAN GAMBAR 2 SILUET HITAM PUTIH
+//    PERSIS MENGIKUTI ALUR & MEKANIKA gambar_2.html (5 TOMBOL HURUF A-E)
+// ============================================================================
+function enterKecermatanSubtest() {
+    stopAllTimers();
+    activeStage = "KECERMATAN";
+    currentIdx = 0;
+    results = Array.from({ length: 10 }, () => ({ t: 0, b: 0, s: 0 }));
+    updateStepPills("KECERMATAN");
+
+    document.getElementById("headerSubtestBadge").textContent = "SUBTES 3: KECERMATAN GBR 2";
+    document.getElementById("secCatExam").classList.add("hidden");
+    document.getElementById("secKecermatan").classList.remove("hidden");
+    document.getElementById("secResult").classList.add("hidden");
+
+    triggerCountdown();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function triggerCountdown() {
+    if (interval) { clearInterval(interval); interval = null; }
+    if (prepInterval) { clearInterval(prepInterval); prepInterval = null; }
+
+    document.getElementById("testArea").style.display = "none";
+    document.getElementById("kolomInfo").textContent = `KOLOM: ${currentIdx + 1} / 10`;
+    document.getElementById("prepKolomBadge").textContent = `KOLOM ${currentIdx + 1} / 10`;
+
+    const overlay = document.getElementById("prepOverlay");
+    const countText = document.getElementById("countdownText");
+    overlay.classList.remove("hidden");
+    overlay.classList.add("flex");
+
+    let count = 3;
+    countText.textContent = String(count);
+
+    prepInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+            countText.textContent = String(count);
+        } else {
+            clearInterval(prepInterval);
+            prepInterval = null;
+            overlay.classList.add("hidden");
+            overlay.classList.remove("flex");
+            startCol();
+        }
+    }, 1000);
+}
+
+function startCol() {
+    activeChars = [...MASTER_BANK[currentIdx]];
+    timerLeft = 60;
+    if (!results[currentIdx]) {
+        results[currentIdx] = { t: 0, b: 0, s: 0 };
+    }
+
+    document.getElementById("topRow").style.display = "flex";
+    document.getElementById("testArea").style.display = "flex";
+    document.getElementById("kolomInfo").textContent = `KOLOM: ${currentIdx + 1} / 10`;
+
+    // Tabel Acuan 5 Simbol Siluet + Label A B C D E
+    let hSimbol = "";
+    let hLabel = "";
+    activeChars.forEach((c, i) => {
+        hSimbol += `<td><span>${c}</span></td>`;
+        hLabel += `<td class="label">${String.fromCharCode(65 + i)}</td>`;
+    });
+    document.getElementById("rowSimbol").innerHTML = hSimbol;
+    document.getElementById("rowLabel").innerHTML = hLabel;
+
+    nextSoal();
+    updateKecTimerUI();
+
+    if (interval) clearInterval(interval);
+    interval = setInterval(() => {
+        timerLeft--;
+        updateKecTimerUI();
+        if (timerLeft <= 0) {
+            clearInterval(interval);
+            interval = null;
+            currentIdx++;
+            if (currentIdx < 10) {
+                triggerCountdown();
+            } else {
+                showFinal();
+            }
+        }
+    }, 1000);
+}
+
+function updateKecTimerUI() {
+    const fmt = `00:${String(Math.max(0, timerLeft)).padStart(2, "0")}`;
+    document.getElementById("timer").textContent = fmt;
+    document.getElementById("globalTimerBox").textContent = `K${currentIdx + 1} • ${fmt}`;
+}
+
+function nextSoal() {
+    const missingIdx = Math.floor(Math.random() * 5);
+    currentCorrectLabel = String.fromCharCode(65 + missingIdx);
+
+    const remainingChars = activeChars.filter((_, i) => i !== missingIdx);
+    const display = shuffleArray(remainingChars);
+
+    const soalCont = document.getElementById("soalCont");
+    soalCont.innerHTML = display.map(s => `<span>${s}</span>`).join("");
+
+    // 5 Tombol Huruf A, B, C, D, E persis seperti gambar_2.html
+    const cont = document.getElementById("pilihan");
+    cont.innerHTML = "";
+    ["A", "B", "C", "D", "E"].forEach(l => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pilihan-btn";
+        btn.textContent = l;
+        btn.onclick = () => submitKecAnswer(l);
+        cont.appendChild(btn);
+    });
+}
+
+function submitKecAnswer(letter) {
+    if (activeStage !== "KECERMATAN" || !currentCorrectLabel) return;
+    results[currentIdx].t++;
+    if (letter === currentCorrectLabel) {
+        results[currentIdx].b++;
+    } else {
+        results[currentIdx].s++;
+    }
+    saveLocalProgress();
+    nextSoal();
+}
+
+function handleGlobalKeydown(e) {
+    if (e.ctrlKey && ["c", "u", "s", "i"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        return;
+    }
+    if (activeStage === "KECERMATAN") {
+        const overlayOpen = !document.getElementById("prepOverlay").classList.contains("hidden");
+        if (overlayOpen) return;
+        const k = e.key.toUpperCase();
+        if (["A", "B", "C", "D", "E"].includes(k)) {
+            submitKecAnswer(k);
+        }
+    }
+}
+
+function confirmFinishKecermatanEarly() {
+    const totalT = results.reduce((a, b) => a + b.t, 0);
+    const totalB = results.reduce((a, b) => a + b.b, 0);
+    showModal(
+        "Selesai / Akhiri Tes Kecermatan",
+        `Anda sedang berada di Kolom ${currentIdx + 1}/10 (${totalT} terjawab, ${totalB} benar). Akhiri tes sekarang dan tampilkan Laporan Hasil Akhir lengkap?`,
+        () => {
+            stopAllTimers();
+            showFinal();
+        },
+        "Ya, Selesai & Rekap"
+    );
+}
+
+// ============================================================================
+// KONVERSI KATEGORI DAN WS SESUAI STANDAR PRC (PERSIS gambar_2.html)
+// ============================================================================
+function getPankerCategory(val) {
+    if (val >= 30) return { kat: "Sangat Baik", ws: 100, cls: "bg-emerald-100 text-emerald-800" };
+    if (val >= 26) return { kat: "Baik", ws: 80, cls: "bg-emerald-100 text-emerald-800" };
+    if (val >= 22) return { kat: "Sedang", ws: 60, cls: "bg-emerald-100 text-emerald-800" };
+    if (val >= 18) return { kat: "Kurang", ws: 40, cls: "bg-rose-100 text-rose-800" };
+    return { kat: "Kurang Sekali", ws: 20, cls: "bg-rose-100 text-rose-800" };
+}
+
+function getJankerCategory(val) {
+    if (val <= 2) return { kat: "Sangat Baik", ws: 100, cls: "bg-emerald-100 text-emerald-800" };
+    if (val <= 4) return { kat: "Baik", ws: 80, cls: "bg-emerald-100 text-emerald-800" };
+    if (val <= 6) return { kat: "Sedang", ws: 60, cls: "bg-emerald-100 text-emerald-800" };
+    if (val <= 8) return { kat: "Kurang", ws: 40, cls: "bg-rose-100 text-rose-800" };
+    return { kat: "Kurang Sekali", ws: 20, cls: "bg-rose-100 text-rose-800" };
+}
+
+function getTiankerCategory(val) {
+    if (val <= 2) return { kat: "Sangat Baik", ws: 100, cls: "bg-emerald-100 text-emerald-800" };
+    if (val <= 5) return { kat: "Baik", ws: 80, cls: "bg-emerald-100 text-emerald-800" };
+    if (val <= 10) return { kat: "Sedang", ws: 60, cls: "bg-emerald-100 text-emerald-800" };
+    if (val <= 20) return { kat: "Kurang", ws: 40, cls: "bg-rose-100 text-rose-800" };
+    return { kat: "Kurang Sekali", ws: 20, cls: "bg-rose-100 text-rose-800" };
+}
+
+// ============================================================================
+// 4. REKAP NILAI LENGKAP & PENGIRIMAN GOOGLE SHEETS
+// ============================================================================
+async function showFinal() {
+    stopAllTimers();
+    activeStage = "RESULT";
+
+    document.getElementById("examProgressBar").classList.add("hidden");
+    document.getElementById("secCatExam").classList.add("hidden");
+    document.getElementById("secKecermatan").classList.add("hidden");
+    document.getElementById("secResult").classList.remove("hidden");
+    document.getElementById("headerSubtestBadge").textContent = "LAPORAN HASIL AKHIR";
+    document.getElementById("globalTimerBox").textContent = "SELESAI";
+
+    // A. Hitung Kecerdasan + Rincian Sub-bidang
+    const domainStats = {
+        "Verbal": { correct: 0, total: 0 },
+        "Pengetahuan Umum": { correct: 0, total: 0 },
+        "Numerik": { correct: 0, total: 0 },
+        "Spasial & Figural": { correct: 0, total: 0 }
+    };
+    let kecerdasanCorrect = 0;
+    KECERDASAN_BANK.forEach(q => {
+        domainStats[q.domain].total++;
+        if (answersKecerdasan[q.id] === q.answer) {
+            kecerdasanCorrect++;
+            domainStats[q.domain].correct++;
+        }
+    });
+    const kecerdasanScore = Number(((kecerdasanCorrect / KECERDASAN_BANK.length) * 100).toFixed(1));
+
+    // B. Hitung TKP + Rincian 4 Kategori
+    const tkpStats = {};
+    TKP_CATEGORIES.forEach(cat => { tkpStats[cat] = { score: 0, max: 0, count: 0 }; });
+    let tkpTotalPoints = 0;
+    TKP_BANK.forEach(q => {
+        const ans = answersTkp[q.id];
+        const pts = ans && q.scoreMap[ans] ? q.scoreMap[ans] : 0;
+        tkpTotalPoints += pts;
+        tkpStats[q.category].score += pts;
+        tkpStats[q.category].max += 5;
+        tkpStats[q.category].count += 1;
+    });
+    const tkpMaxPoints = TKP_BANK.length * 5; // 250
+    const tkpScore = Number(((tkpTotalPoints / tkpMaxPoints) * 100).toFixed(1));
+
+    // C. Hitung Kecermatan PANKER, JANKER, TIANKER, WS Gabungan, Kontribusi (40%)
+    //    Aman walau user menekan "Selesai / Akhiri Tes" lebih awal
+    const safeResults = Array.from({ length: 10 }, (_, idx) => results[idx] || { t: 0, b: 0, s: 0 });
+    const benarArr = safeResults.map(r => r.b);
+    const totalB = safeResults.reduce((a, b) => a + b.b, 0);
+    const totalS = safeResults.reduce((a, b) => a + b.s, 0);
+    const totalT = safeResults.reduce((a, b) => a + b.t, 0);
+
+    const pankerVal = Math.min(...benarArr);
+    const pankerObj = getPankerCategory(pankerVal);
+
+    const diffArr = [];
+    for (let i = 1; i < benarArr.length; i++) {
+        diffArr.push(Math.abs(benarArr[i] - benarArr[i - 1]));
+    }
+    const jankerVal = Math.max(...diffArr);
+    const jankerObj = getJankerCategory(jankerVal);
+
+    const tiankerVal = totalS;
+    const tiankerObj = getTiankerCategory(tiankerVal);
+
+    const wsGabung = ((pankerObj.ws + jankerObj.ws + tiankerObj.ws) / 3).toFixed(2);
+    const nilaiKontribusi = ((parseFloat(wsGabung) / 100) * 40).toFixed(2);
+
+    const katSelect = document.getElementById("kategoriSoal");
+    const katLabel = katSelect ? katSelect.options[katSelect.selectedIndex].text : "Kecermatan GBR 2";
+    const nowText = new Date().toLocaleString("id-ID");
+
+    document.getElementById("resName").textContent = pName;
+    document.getElementById("resMetaInfo").textContent = `Session ID: ${currentSessionId} • ${katLabel} • ${nowText}`;
+
+    document.getElementById("resKecerdasanSkor").textContent = kecerdasanScore.toFixed(1);
+    document.getElementById("resKecerdasanSub").textContent = `Benar: ${kecerdasanCorrect} / ${KECERDASAN_BANK.length} soal`;
+
+    document.getElementById("resTkpSkor").textContent = tkpScore.toFixed(1);
+    document.getElementById("resTkpSub").textContent = `Poin TKP: ${tkpTotalPoints} / ${tkpMaxPoints}`;
+
+    document.getElementById("resKecKontribusi").textContent = nilaiKontribusi;
+    document.getElementById("resKecWsSub").textContent = `WS Gabungan: ${wsGabung} • Benar: ${totalB}/${totalT}`;
+
+    // Render Rincian Sub-bidang Kecerdasan
+    document.getElementById("kecerdasanDomainGrid").innerHTML = Object.entries(domainStats).map(([dom, st]) => {
+        const pct = Math.round((st.correct / st.total) * 100);
+        return `
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <div class="text-[11px] font-extrabold text-slate-500 uppercase">${dom}</div>
+                <div class="flex items-baseline justify-between my-1">
+                    <span style="color:#0b2340;" class="text-xl font-black">${st.correct} / ${st.total}</span>
+                    <span class="text-xs font-extrabold text-blue-900">${pct}%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div style="background-color:#0b2340; width:${pct}%;" class="h-full rounded-full"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    // Render Rincian 4 Kategori TKP
+    document.getElementById("tkpCategoryGrid").innerHTML = TKP_CATEGORIES.map(cat => {
+        const st = tkpStats[cat];
+        const pct = Math.round((st.score / st.max) * 100);
+        const barColor = pct >= 75 ? "bg-emerald-600" : (pct >= 55 ? "bg-amber-500" : "bg-rose-600");
+        return `
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center text-xs font-extrabold text-slate-800 mb-1.5">
+                    <span>${cat} <span class="text-slate-400 font-semibold">(${st.count} soal)</span></span>
+                    <span style="color:#0b2340;" class="font-black">${st.score} / ${st.max} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="${barColor} h-full rounded-full" style="width:${pct}%"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    // Render Kartu PANKER, JANKER, TIANKER, WS Gabungan, Kontribusi (40%)
+    document.getElementById("summaryBox").innerHTML = `
+        <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+            <b class="block text-[10px] text-slate-500 uppercase mb-1">KECEPATAN (PANKER)</b>
+            <div style="color:#0b2340;" class="text-2xl font-black">${pankerVal}</div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold mt-1 ${pankerObj.cls}">${pankerObj.kat} (${pankerObj.ws})</span>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+            <b class="block text-[10px] text-slate-500 uppercase mb-1">KEAJEGAN (JANKER)</b>
+            <div style="color:#0b2340;" class="text-2xl font-black">${jankerVal}</div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold mt-1 ${jankerObj.cls}">${jankerObj.kat} (${jankerObj.ws})</span>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+            <b class="block text-[10px] text-slate-500 uppercase mb-1">KETELITIAN (TIANKER)</b>
+            <div style="color:#0b2340;" class="text-2xl font-black">${tiankerVal}</div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold mt-1 ${tiankerObj.cls}">${tiankerObj.kat} (${tiankerObj.ws})</span>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+            <b class="block text-[10px] text-slate-500 uppercase mb-1">SKOR WS GABUNGAN</b>
+            <div style="color:#0b2340;" class="text-2xl font-black">${wsGabung}</div>
+            <span class="inline-block text-[10px] font-bold text-slate-500 mt-1">Rata-rata 3 WS</span>
+        </div>
+        <div style="background-color:#0b2340;" class="col-span-2 sm:col-span-1 text-white p-3 rounded-xl text-center">
+            <b class="block text-[10px] text-slate-200 uppercase mb-1">NILAI KONTRIBUSI (40%)</b>
+            <div style="color:#d4a017;" class="text-2xl font-black">${nilaiKontribusi}</div>
+            <span class="inline-block text-[10px] font-bold text-slate-300 mt-1">Maks 40.00</span>
+        </div>
+    `;
+
+    let narasi = `Berdasarkan hasil simulasi Paket 3, saudara <b>${pName}</b> memperoleh skor Tes Kecerdasan + Pengetahuan Umum sebesar <b>${kecerdasanScore.toFixed(1)}</b> (${kecerdasanCorrect}/50 benar) dan Tes Kepribadian (TKP) sebesar <b>${tkpScore.toFixed(1)}</b> (${tkpTotalPoints}/250 poin). `;
+    narasi += `Pada Tes Kecermatan, saudara memperoleh Kecepatan Kerja (PANKER) terendah <b>${pankerVal}</b> (${pankerObj.kat}), kestabilan kerja (JANKER) <b>${jankerVal}</b> (${jankerObj.kat}), dan tingkat kesalahan (TIANKER) sebanyak <b>${tiankerVal}</b> kesalahan (${tiankerObj.kat}), dengan Nilai Kontribusi Kecermatan sebesar <b>${nilaiKontribusi}</b> dari bobot maksimal 40.00.`;
+    document.getElementById("kesimpulanNarasi").innerHTML = narasi;
+
+    // Tabel Per Kolom 1-10
+    let h = "";
+    safeResults.forEach((r, i) => {
+        const fluk = i === 0 ? 0 : r.t - safeResults[i - 1].t;
+        h += `<tr class="even:bg-slate-50 text-center">
+            <td class="p-2 border border-slate-300 font-bold">${i + 1}</td>
+            <td class="p-2 border border-slate-300">${r.t}</td>
+            <td class="p-2 border border-slate-300 font-bold text-emerald-700">${r.b}</td>
+            <td class="p-2 border border-slate-300 font-bold text-rose-700">${r.s}</td>
+            <td class="p-2 border border-slate-300 font-mono">${fluk > 0 ? "+" + fluk : fluk}</td>
+        </tr>`;
+    });
+    document.getElementById("tbodyHasil").innerHTML = h;
+
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(document.getElementById("chartPauli"), {
+        type: "line",
+        data: {
+            labels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            datasets: [{
+                label: "Jawaban Benar",
+                data: benarArr,
+                borderColor: "#0b2340",
+                tension: 0.3,
+                fill: true,
+                backgroundColor: "rgba(11,35,64,0.1)"
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // Susun rincian payload (menggabungkan struktur gambar_2.html & rekap lengkap Paket 3)
+    const detailKecermatan = `SET: ${katLabel}\n` +
+        safeResults.map((r, i) => `Kolom ${i + 1}: Benar ${r.b}, Salah ${r.s}`).join("\n") +
+        `\npanker = ${pankerVal}\njanker = ${jankerVal}\ntianker = ${tiankerVal}\ntotal nilai = ${wsGabung}\nnilai akhir = ${nilaiKontribusi}`;
+
+    const detailKecerdasan = `SKOR = ${kecerdasanScore.toFixed(1)} (${kecerdasanCorrect}/50) | ` +
+        Object.entries(domainStats).map(([k, v]) => `${k} = ${v.correct}/${v.total}`).join(" | ");
+
+    const detailKepribadian = `SKOR = ${tkpScore.toFixed(1)} (${tkpTotalPoints}/${tkpMaxPoints}) | ` +
+        TKP_CATEGORIES.map(c => `${c} = ${tkpStats[c].score}/${tkpStats[c].max}`).join(" | ");
+
+    lastPayload = {
+        SessionID: currentSessionId,
+        NamaSiswa: pName,
+        Program: "CAT Psikotes Paket 3 + Kecermatan GBR 2",
+        NamaTryout: katLabel,
+        Tanggal: new Date().toLocaleDateString("id-ID"),
+        WaktuMulai: new Date().toLocaleTimeString("id-ID"),
+        WaktuSelesai: new Date().toLocaleTimeString("id-ID"),
+        Durasi: "75 Menit",
+        Kecerdasan: detailKecerdasan,
+        Kepribadian: detailKepribadian,
+        Kecermatan: detailKecermatan,
+        NilaiAkhir: parseFloat(nilaiKontribusi)
+    };
+
+    saveFallbackPayload(lastPayload);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (!isDataSubmitted) {
+        isDataSubmitted = true;
+        await sendDataToGoogleSheets(lastPayload);
+    }
+}
+
+async function sendDataToGoogleSheets(payload) {
+    const statusDiv = document.getElementById("saveStatus");
+    if (statusDiv) {
+        statusDiv.style.color = "#0b2340";
+        statusDiv.textContent = "⏳ Menyimpan hasil tes ke Google Sheets...";
+    }
+
+    try {
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+        });
+
+        if (statusDiv) {
+            statusDiv.style.color = "#166534";
+            statusDiv.textContent = "✅ Data hasil tes telah dikirimkan ke Google Sheets.";
+        }
+    } catch (err) {
+        console.error("Pengiriman gagal:", err);
+        if (statusDiv) {
+            statusDiv.style.color = "#d97706";
+            statusDiv.textContent = "⚠️ Status pengiriman ke spreadsheet belum dapat dipastikan secara otomatis. Hasil tetap dapat didownload melalui PDF di bawah.";
+        }
+    }
+}
+
+function retrySendToGoogleSheets() {
+    let payload = lastPayload;
+    if (!payload) {
+        try {
+            const raw = localStorage.getItem(STORAGE_FALLBACK_KEY);
+            if (raw) payload = JSON.parse(raw);
+        } catch (_) {}
+    }
+    if (payload) {
+        sendDataToGoogleSheets({ ...payload, WaktuSelesai: new Date().toLocaleTimeString("id-ID") });
+    }
+}
+
+// ============================================================================
+// EKSPOR PDF, JSON, CSV, SALIN RINGKASAN & PILIH SET LAIN
+// ============================================================================
+async function downloadFullPDF() {
+    const actionBar = document.getElementById("reportActionButtons");
+    actionBar.style.display = "none";
+    try {
+        const element = document.getElementById("captureArea");
+        const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("p", "mm", "a4");
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const imgH = (canvas.height * pageW) / canvas.width;
+
+        let heightLeft = imgH;
+        let position = 0;
+        const imgData = canvas.toDataURL("image/png");
+
+        pdf.addImage(imgData, "PNG", 0, position, pageW, imgH);
+        heightLeft -= pageH;
+        while (heightLeft > 0) {
+            position = heightLeft - imgH;
+            pdf.addPage();
+            pdf.addImage(imgData, "PNG", 0, position, pageW, imgH);
+            heightLeft -= pageH;
+        }
+        pdf.save(`Hasil_Psikotes_Paket3_${pName || "Siswa"}.pdf`);
+    } finally {
+        actionBar.style.display = "block";
+    }
+}
+
+function showExportToast(msg) {
+    const el = document.getElementById("exportToast");
+    if (el) {
+        el.textContent = msg;
+        setTimeout(() => { el.textContent = ""; }, 3500);
+    }
+}
+
+function triggerDownload(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadJsonReport() {
+    if (!lastPayload) return;
+    const fname = `Rekap_Paket3_${pName}_${currentSessionId}.json`;
+    triggerDownload(fname, JSON.stringify({ ...lastPayload, rekapKolom: results }, null, 2), "application/json;charset=utf-8");
+    showExportToast(`✓ ${fname} diunduh.`);
+}
+
+function downloadCsvReport() {
+    if (!lastPayload) return;
+    const headers = ["SessionID", "NamaSiswa", "Program", "NamaTryout", "Tanggal", "Kecerdasan", "Kepribadian", "Kecermatan", "NilaiAkhir"];
+    const row = headers.map(h => `"${String(lastPayload[h] ?? "").replace(/"/g, '""')}"`);
+    const fname = `Rekap_Paket3_${pName}_${currentSessionId}.csv`;
+    triggerDownload(fname, `${headers.join(",")}\n${row.join(",")}`, "text/csv;charset=utf-8");
+    showExportToast(`✓ ${fname} diunduh.`);
+}
+
+function copyTextSummary() {
+    if (!lastPayload) return;
+    const summary = [
+        `HASIL CAT PSIKOTES TERPADU - PAKET 3 (PRC)`,
+        `Session ID : ${lastPayload.SessionID}`,
+        `Nama Siswa : ${lastPayload.NamaSiswa}`,
+        `Set Soal   : ${lastPayload.NamaTryout}`,
+        `Kecerdasan : ${lastPayload.Kecerdasan}`,
+        `Kepribadian: ${lastPayload.Kepribadian}`,
+        `Kecermatan :\n${lastPayload.Kecermatan}`,
+        `Nilai Akhir: ${lastPayload.NilaiAkhir}`
+    ].join("\n");
+
+    let ok = false;
+    try {
+        const ta = document.createElement("textarea");
+        ta.value = summary;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+    } catch (_) {}
+
+    if (ok) {
+        showExportToast("✓ Ringkasan hasil disalin ke clipboard.");
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary)
+            .then(() => showExportToast("✓ Ringkasan hasil disalin ke clipboard."))
+            .catch(() => showExportToast("• Gunakan Unduh JSON / CSV."));
+    }
+}
+
+function backToMenu() {
+    stopAllTimers();
+    activeStage = "LOGIN";
+    currentIdx = 0;
+    results = [];
+    answersKecerdasan = {};
+    answersTkp = {};
+    isDataSubmitted = false;
+
+    document.getElementById("secResult").classList.add("hidden");
+    document.getElementById("secCatExam").classList.add("hidden");
+    document.getElementById("secKecermatan").classList.add("hidden");
+    document.getElementById("examProgressBar").classList.add("hidden");
+    document.getElementById("headerSubtestBadge").classList.add("hidden");
+    document.getElementById("globalTimerBox").textContent = "SIAP";
+    document.getElementById("secLogin").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
