@@ -546,7 +546,7 @@
 // ============================================================================
 // KONFIGURASI ENDPOINT GOOGLE APPS SCRIPT
 // ============================================================================
-const APPS_SCRIPT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxRW0SbZqbDVW0jvNzRmdLhSRinwDv9axtIGdzosB13SyeQMe9gmilAvsO1KbvdvEW4Tg/exec";
+const APPS_SCRIPT_ENDPOINT = "https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec";
 const STORAGE_KEY_P2_V3 = "CAT_PSIKOTES_PAKET2_PRC_V3_STATE";
 const PENDING_GAS_KEY_V3 = "CAT_PSIKOTES_PAKET2_PRC_V3_PENDING_GAS";
 
@@ -1448,7 +1448,8 @@ let appState = {
     kecColIndex: 0,
     kecResults: Array.from({ length: 10 }, () => ({ t: 0, b: 0, s: 0 })),
     completedSubtests: { KECERDASAN: false, TKP: false, KECERMATAN: false },
-    lastPayload: null
+    lastPayload: null,
+    startedAt: null
 };
 
 let catTimerId = null;
@@ -1575,6 +1576,7 @@ function startAssessment() {
     appState.userName = nama.toUpperCase();
     appState.institution = instansi.toUpperCase();
     appState.sessionId = createSessionId();
+    appState.startedAt = new Date();
     appState.kecSetKey = kecSetKey;
     appState.answersKecerdasan = {};
     appState.answersTkp = {};
@@ -2170,16 +2172,36 @@ function showFinalReport() {
         `REKAP SELISIH = ${diffArr.map((d, i) => `K${i+1}-K${i+2}:${d}`).join(", ")}`
     ].join(" | ");
 
+    const waktuSelesai = new Date();
+    const waktuMulai = appState.startedAt || waktuSelesai;
+    const durasiDetik = Math.max(0, Math.round((waktuSelesai - waktuMulai) / 1000));
+    const durasiTeks = `${Math.floor(durasiDetik / 60)} menit ${durasiDetik % 60} detik`;
+    const kecerdasanText = `${kecScore} (${kecCorrect}/50)`;
+    const kepribadianText = `${tkpScore} (${tkpPoints}/${tkpMax})`;
+    const kecermatanText = rincianKecermatan;
+    const namaTryoutText = `CAT PSIKOTES PAKET 2 V3 (${appState.runMode} • ${appState.kecSetKey.toUpperCase()})`;
+
     appState.lastPayload = {
-        Timestamp: new Date().toISOString(),
+        // Kolom standar MASTER HasilTryout
         SessionID: appState.sessionId,
         NamaSiswa: appState.userName,
+        Program: "UMUM",
+        NamaTryout: namaTryoutText,
+        Tanggal: waktuSelesai.toLocaleString("id-ID"),
+        WaktuMulai: waktuMulai.toLocaleString("id-ID"),
+        WaktuSelesai: waktuSelesai.toLocaleString("id-ID"),
+        Durasi: durasiTeks,
+        Kecerdasan: kecerdasanText,
+        Kepribadian: kepribadianText,
+        Kecermatan: kecermatanText,
+        TIU: "",
+        TWK: "",
+        TKP: kepribadianText,
+        PengetahuanUmum: "",
+        NilaiAkhir: nilaiKontribusi,
+        Timestamp: waktuSelesai.toISOString(),
         AsalSekolahInstansi: appState.institution,
-        Program: "PERSONA_PSIKOTES_PAKET_2_V3",
-        NamaTryout: `CAT PSIKOTES PAKET 2 V3 (${appState.runMode} • ${appState.kecSetKey.toUpperCase()})`,
-        Tanggal: nowStr,
-        Kecerdasan: `${kecScore} (${kecCorrect}/50)`,
-        KepribadianTKP: `${tkpScore} (${tkpPoints}/${tkpMax})`,
+        KepribadianTKP: kepribadianText,
         TKP_Kategori: tkpSummaryText,
         TKP_Prososial: `${catBreakdown["Prososial"].score}/${catBreakdown["Prososial"].max} (${catBreakdown["Prososial"].pct}%)`,
         TKP_KepercayaanDiri: `${catBreakdown["Kepercayaan Diri"].score}/${catBreakdown["Kepercayaan Diri"].max} (${catBreakdown["Kepercayaan Diri"].pct}%)`,
@@ -2275,30 +2297,32 @@ function renderKecermatanTableAndChart(benarArr, diffArr) {
 
 async function dispatchAppsScript(payload) {
     const statusEl = document.getElementById("gasSyncStatus");
+    if (!payload || !payload.SessionID || !payload.NamaSiswa) {
+        statusEl.className = "text-xs font-bold text-rose-700";
+        statusEl.textContent = "⚠️ Data belum lengkap: nama peserta atau Session ID tidak tersedia.";
+        return;
+    }
+
     statusEl.className = "text-xs font-bold text-amber-700";
-    statusEl.textContent = `⏳ Mengirim rekap nilai (Session ID: ${payload.SessionID}) ke Google Apps Script...`;
+    statusEl.textContent = `⏳ Mengirim rekap (Session ID: ${payload.SessionID}) ke MASTER...`;
 
     try {
-        const res = await fetch(APPS_SCRIPT_ENDPOINT, {
+        // no-cors mencegah browser memblokir POST lintas-origin.
+        // Responsnya opaque, sehingga keberhasilan simpan harus dicek di Google Sheet.
+        await fetch(APPS_SCRIPT_ENDPOINT, {
             method: "POST",
+            mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
-            redirect: "follow"
+            body: JSON.stringify(payload)
         });
-        const txt = await res.text();
-        let parsed = null;
-        try { parsed = JSON.parse(txt); } catch (_) {}
 
-        if (parsed && parsed.status && parsed.status !== "success") {
-            throw new Error(parsed.message || "Respons Apps Script menyatakan gagal.");
-        }
-        clearPendingGasFallback();
-        statusEl.className = "text-xs font-bold text-emerald-700";
-        statusEl.textContent = `✅ Rekap nilai terkirim ke Google Apps Script (${payload.SessionID}).`;
+        savePendingGasFallback(payload);
+        statusEl.className = "text-xs font-bold text-amber-700";
+        statusEl.textContent = `📨 Permintaan kirim sudah dikirim (${payload.SessionID}). Periksa tab HasilTryout di Google Sheets untuk memastikan data masuk. Jika belum muncul, tekan Kirim Ulang.`;
     } catch (err) {
         savePendingGasFallback(payload);
         statusEl.className = "text-xs font-bold text-rose-700";
-        statusEl.textContent = `⚠️ Gagal mengirim langsung (${err.message}). Tersimpan lokal sebagai fallback; tekan Kirim Ulang.`;
+        statusEl.textContent = `⚠️ Pengiriman gagal (${err.message}). Data tetap tersimpan sementara di perangkat; tekan Kirim Ulang.`;
     }
 }
 
