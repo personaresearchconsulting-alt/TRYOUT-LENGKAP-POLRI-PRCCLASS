@@ -1324,6 +1324,7 @@ let currentCorrectLabel = "";
 let chartInstance = null;
 let isDataSubmitted = false;
 let lastPayload = null;
+let examStartedAt = null;
 let modalConfirmCb = null;
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -1409,6 +1410,7 @@ function startSimulation() {
     pName = rawName.toUpperCase();
     selectedSetKey = document.getElementById("kategoriSoal").value;
     currentSessionId = "SES-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+    examStartedAt = new Date();
     isDataSubmitted = false;
 
     answersKecerdasan = {};
@@ -2047,38 +2049,89 @@ async function showFinal() {
     const detailKepribadian = `SKOR = ${tkpScore.toFixed(1)} (${tkpTotalPoints}/${tkpMaxPoints}) | ` +
         TKP_CATEGORIES.map(c => `${c} = ${tkpStats[c].score}/${tkpStats[c].max}`).join(" | ");
 
+    // Payload kompatibel dengan field MASTER PRC; nilai tes tetap memakai
+    // hasil perhitungan asli di atas tanpa mengubah rumus scoring.
+    const waktuSelesaiSubmit = new Date();
+    const pengetahuanUmumStats = domainStats["Pengetahuan Umum"] || null;
+    const detailPengetahuanUmum = pengetahuanUmumStats
+        ? `${pengetahuanUmumStats.correct}/${pengetahuanUmumStats.total}`
+        : "";
+
     lastPayload = {
         SessionID: currentSessionId,
         NamaSiswa: pName,
-        Program: "CAT Psikotes Paket 3 + Kecermatan GBR 2",
-        NamaTryout: katLabel,
-        Tanggal: new Date().toLocaleDateString("id-ID"),
-        WaktuMulai: new Date().toLocaleTimeString("id-ID"),
-        WaktuSelesai: new Date().toLocaleTimeString("id-ID"),
+        Program: "UMUM",
+        NamaTryout: "CAT PSIKOTES TERPADU - PAKET 3",
+        Tanggal: waktuSelesaiSubmit.toLocaleDateString("id-ID"),
+        WaktuMulai: examStartedAt ? examStartedAt.toLocaleTimeString("id-ID") : "",
+        WaktuSelesai: waktuSelesaiSubmit.toLocaleTimeString("id-ID"),
         Durasi: "75 Menit",
         Kecerdasan: detailKecerdasan,
         Kepribadian: detailKepribadian,
         Kecermatan: detailKecermatan,
-        NilaiAkhir: parseFloat(nilaiKontribusi)
+        TIU: "",
+        TWK: "",
+        TKP: detailKepribadian,
+        PengetahuanUmum: detailPengetahuanUmum,
+        NilaiAkhir: parseFloat(nilaiKontribusi),
+
+        // Alias lower-camel-case untuk kompatibilitas pemetaan MASTER.
+        sessionId: currentSessionId,
+        namaSiswa: pName,
+        program: "UMUM",
+        namaTryout: "CAT PSIKOTES TERPADU - PAKET 3",
+        tanggal: waktuSelesaiSubmit.toLocaleDateString("id-ID"),
+        waktuMulai: examStartedAt ? examStartedAt.toLocaleTimeString("id-ID") : "",
+        waktuSelesai: waktuSelesaiSubmit.toLocaleTimeString("id-ID"),
+        durasi: "75 Menit",
+        kecerdasan: detailKecerdasan,
+        kepribadian: detailKepribadian,
+        kecermatan: detailKecermatan,
+        tiu: "",
+        twk: "",
+        tkp: detailKepribadian,
+        pengetahuanUmum: detailPengetahuanUmum,
+        nilaiAkhir: parseFloat(nilaiKontribusi)
     };
 
     saveFallbackPayload(lastPayload);
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (!isDataSubmitted) {
-        isDataSubmitted = true;
-        await sendDataToGoogleSheets(lastPayload);
+        if (!pName || !currentSessionId) {
+            const statusDiv = document.getElementById("saveStatus");
+            if (statusDiv) {
+                statusDiv.style.color = "#b91c1c";
+                statusDiv.textContent = "⚠️ Nama peserta atau Session ID tidak tersedia. Hasil tidak dikirim.";
+            }
+        } else {
+            isDataSubmitted = true;
+            await sendDataToGoogleSheets(lastPayload);
+        }
     }
 }
 
 async function sendDataToGoogleSheets(payload) {
     const statusDiv = document.getElementById("saveStatus");
+
+    if (!payload || !(payload.NamaSiswa || payload.namaSiswa) ||
+        !(payload.SessionID || payload.sessionId)) {
+        if (statusDiv) {
+            statusDiv.style.color = "#b91c1c";
+            statusDiv.textContent = "⚠️ Nama peserta atau Session ID kosong. Hasil tidak dikirim.";
+        }
+        return false;
+    }
+
     if (statusDiv) {
         statusDiv.style.color = "#0b2340";
-        statusDiv.textContent = "⏳ Menyimpan hasil tes ke Google Sheets...";
+        statusDiv.textContent = "⏳ Mengirim hasil tes ke Google Sheets...";
     }
 
     try {
+        // text/plain menghindari preflight OPTIONS pada Web App Apps Script.
+        // no-cors membuat respons tidak dapat dibaca browser; status ini
+        // berarti request terkirim, bukan bukti bahwa baris sudah tersimpan.
         await fetch(SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
@@ -2087,15 +2140,17 @@ async function sendDataToGoogleSheets(payload) {
         });
 
         if (statusDiv) {
-            statusDiv.style.color = "#166534";
-            statusDiv.textContent = "✅ Data hasil tes telah dikirimkan ke Google Sheets.";
+            statusDiv.style.color = "#0b2340";
+            statusDiv.textContent = "⏳ Permintaan pengiriman sudah dikirim. Periksa sheet HasilTryout untuk memastikan data tersimpan.";
         }
+        return true;
     } catch (err) {
         console.error("Pengiriman gagal:", err);
         if (statusDiv) {
             statusDiv.style.color = "#d97706";
-            statusDiv.textContent = "⚠️ Status pengiriman ke spreadsheet belum dapat dipastikan secara otomatis. Hasil tetap dapat didownload melalui PDF di bawah.";
+            statusDiv.textContent = "⚠️ Pengiriman gagal. Periksa koneksi, lalu gunakan tombol Kirim Ulang Sheet.";
         }
+        return false;
     }
 }
 
