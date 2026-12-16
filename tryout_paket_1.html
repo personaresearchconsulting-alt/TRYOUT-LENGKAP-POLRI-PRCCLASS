@@ -452,7 +452,7 @@
 // ============================================================================
 // KONFIGURASI ENDPOINT GOOGLE APPS SCRIPT BAWAAN (TERSEMBUNYI DARI FORM DEPAN)
 // ============================================================================
-const APPS_SCRIPT_ENDPOINT = "https://script.google.com/macros/s/AKfycbx_PERSONA_RESEARCH_PAKET1_ENDPOINT/exec";
+const APPS_SCRIPT_ENDPOINT = "https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec";
 
 // ============================================================================
 // HELPER SVG UNTUK SOAL & PILIHAN JAWABAN (A, B, C, D, E)
@@ -947,6 +947,7 @@ let appState = {
     userName: "",
     institution: "",
     sessionId: "",
+    startedAt: null,
     runMode: "ALL",
     activeSubtest: "KECERDASAN",
     catIndex: 0,
@@ -1056,6 +1057,7 @@ function startAssessment() {
     appState.userName = nama.toUpperCase();
     appState.institution = instansi.toUpperCase();
     appState.sessionId = generateUniqueSessionId();
+    appState.startedAt = new Date();
     appState.answersKecerdasan = {};
     appState.answersKepribadian = {};
     appState.kecResults = Array.from({ length: 10 }, () => ({ total: 0, correct: 0, wrong: 0 }));
@@ -1481,18 +1483,35 @@ function showFinalReport() {
     renderKecermatanChart();
     renderDimensionBars(dimStats);
 
+    const finishedAt = new Date();
+    const startedAt = appState.startedAt || finishedAt;
+    const durationSeconds = Math.max(0, Math.round((finishedAt - startedAt) / 1000));
+    const durationText = `${Math.floor(durationSeconds / 60)} menit ${durationSeconds % 60} detik`;
+
     appState.lastPayload = {
-        Timestamp: new Date().toISOString(),
+        // Kolom standar MASTER
         SessionID: appState.sessionId,
         NamaSiswa: appState.userName,
-        AsalSekolahInstansi: appState.institution,
-        Program: "PERSONA_PSIKOTES_PAKET_1",
+        Program: "UMUM",
         NamaTryout: `CAT PSIKOTES PAKET 1 (${appState.runMode})`,
-        Tanggal: nowStr,
+        Tanggal: finishedAt.toLocaleDateString("id-ID"),
+        WaktuMulai: startedAt.toLocaleString("id-ID"),
+        WaktuSelesai: finishedAt.toLocaleString("id-ID"),
+        Durasi: durationText,
         Kecerdasan: `${kecScore} (${kecCorrect}/50)`,
         Kepribadian: `${kprScore} (${kprPoints}/${kprMax})`,
         Kecermatan: `Benar:${totalCorrectKec}/${totalKec} | Akurasi:${kecAcc}% | Speed:${kecSpeed}/kolom`,
-        NilaiAkhir: finalScore
+        TIU: "",
+        TWK: "",
+        TKP: `${kprScore} (${kprPoints}/${kprMax})`,
+        PengetahuanUmum: "",
+        NilaiAkhir: finalScore,
+
+        // Data tambahan tetap disertakan
+        Timestamp: finishedAt.toISOString(),
+        AsalSekolahInstansi: appState.institution,
+        SessionMode: appState.runMode,
+        KecermatanDetail: JSON.stringify(appState.kecResults)
     };
 
     dispatchAppsScript(appState.lastPayload);
@@ -1546,21 +1565,29 @@ function renderDimensionBars(dimStats) {
 
 async function dispatchAppsScript(payload) {
     const statusEl = document.getElementById("gasSyncStatus");
+
+    if (!payload || !payload.SessionID || !payload.NamaSiswa) {
+        statusEl.className = "text-xs font-bold text-rose-700";
+        statusEl.textContent = "⚠️ Data peserta atau Session ID tidak lengkap. Rekap belum dikirim.";
+        return;
+    }
+
     statusEl.className = "text-xs font-bold text-amber-700";
-    statusEl.textContent = `⏳ Mengirim rekap nilai (Session ID: ${payload.SessionID}) ke Google Apps Script...`;
+    statusEl.textContent = `⏳ Permintaan pengiriman rekap (${payload.SessionID}) sedang dikirim...`;
 
     try {
         await fetch(APPS_SCRIPT_ENDPOINT, {
             method: "POST",
+            mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
-            redirect: "follow"
+            body: JSON.stringify(payload)
         });
-        statusEl.className = "text-xs font-bold text-emerald-700";
-        statusEl.textContent = `✅ Rekap nilai terkirim ke Google Apps Script (${payload.SessionID}).`;
+
+        statusEl.className = "text-xs font-bold text-amber-700";
+        statusEl.textContent = `📨 Permintaan pengiriman untuk ${payload.SessionID} telah dikirim. Periksa sheet HasilTryout untuk memastikan data tersimpan.`;
     } catch (err) {
         statusEl.className = "text-xs font-bold text-rose-700";
-        statusEl.textContent = `⚠️ Status pengiriman: ${err.message}. Anda dapat menekan tombol Kirim Ulang.`;
+        statusEl.textContent = `⚠️ Pengiriman gagal: ${err.message}. Tekan tombol Kirim Ulang ke Sheet.`;
     }
 }
 
